@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>L'Almanach de Vesper — Villa Notilus</title>
-<meta name="description" content="Chaque jour, une page d'almanach pour les enfants : le saint du jour, la lune, une blague, un conseil de Vesper et l'histoire de Théo et Mete en 1886.">
+<title>L'Éphéméride de Vesper — Villa Notilus</title>
+<meta name="description" content="Chaque jour, une page d'éphéméride pour les enfants : le saint du jour, la lune, une blague, un conseil de Vesper et l'histoire de Théo et Mete en 1886.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Nunito:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
@@ -137,17 +137,40 @@ body{padding-bottom:calc(var(--menu-bas-hauteur) + env(safe-area-inset-bottom,0p
 .horaires .heure{display:block;color:var(--or);font-family:'Fredoka',sans-serif;font-size:26px;margin-top:4px}
 @media(max-width:420px){.horaires{grid-template-columns:1fr 1fr}}
 
+
+/* Bandeau haut fixe Villa Notilus + boutons plus petits (22 déc. 2026) */
+.bandeau-notilus{position:fixed;top:0;left:0;right:0;z-index:80;display:flex;align-items:center;justify-content:center;gap:10px;padding:7px 12px;background:linear-gradient(180deg,#171b42f5,#0b1026ee);border-bottom:2px solid #f5c86b66;backdrop-filter:blur(8px)}
+.bandeau-notilus a{font-family:'Fredoka','Nunito',system-ui,sans-serif;font-size:clamp(19px,3.4vw,26px);font-weight:600;letter-spacing:.06em;color:#ffe9b8;text-decoration:none;text-shadow:0 1px 6px #0009}
+.bandeau-notilus .petite-etoile{color:#f5c86b;font-size:13px}
+body{padding-top:52px}
+.menu-bas-fixe a{min-height:48px!important;padding:7px 10px!important;font-size:15px!important}
+.menu-bas-fixe .icone{font-size:18px!important}
+:root{--menu-bas-hauteur:66px!important}
+@media (max-width:700px){.menu-bas-fixe a{min-height:52px!important;font-size:min(13px,3vw)!important}.menu-bas-fixe .icone{font-size:17px!important}:root{--menu-bas-hauteur:68px!important}}
+.coquillages-promenade{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.coquillages-promenade span{position:absolute;font-size:15px;opacity:.5;animation:promenade 26s linear infinite}
+.coquillages-promenade span:nth-child(1){left:4%;top:18%}
+.coquillages-promenade span:nth-child(2){left:92%;top:30%;animation-delay:-9s;font-size:12px}
+.coquillages-promenade span:nth-child(3){left:8%;top:72%;animation-delay:-17s;font-size:11px}
+@keyframes promenade{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-16px) rotate(8deg)}}
+@media (prefers-reduced-motion:reduce){.coquillages-promenade span{animation:none}}
+.adresse-etoiles{text-align:center;color:#c9c2ec;font-size:13px;letter-spacing:.04em;margin:26px 0 8px}
 </style>
-</head>
-<body>
+<style id="style-btn-malvoyants">
+.bandeau-notilus{flex-wrap:wrap}
+.btn-malvoyants{font-family:'Fredoka','Nunito',system-ui,sans-serif;display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:7px 16px;border-radius:999px;border:2px solid #ffe9b8;background:#f5c86b;color:#241a05!important;font-size:15px!important;font-weight:700;letter-spacing:0!important;text-decoration:none}
+.btn-malvoyants:focus-visible{outline:4px solid #ffffff;outline-offset:2px}
+@media (max-width:700px){body{padding-top:104px!important}.btn-malvoyants{font-size:14px!important;min-height:42px}}
+</style></head>
+<body><div class="bandeau-notilus"><span class="petite-etoile" aria-hidden="true">✦</span><a href="index.html" aria-label="Portail Villa Notilus">Villa Notilus</a><span class="petite-etoile" aria-hidden="true">✦</span><a class="btn-malvoyants" href="malvoyants.html" aria-label="Version malvoyants et non-voyants : écouter la Villa Notilus"><span aria-hidden="true">🔊</span> Version malvoyants et non-voyants</a></div><div class="coquillages-promenade" aria-hidden="true"><span>🐚</span><span>🫧</span><span>🐚</span></div>
 <header>
-  <h1>L'Almanach de Vesper</h1>
+  <h1>L'Éphéméride de Vesper</h1>
   <span class="date-jour" id="date-jour"></span>
-  <p class="ou-es-tu">Tu es ici : L'Almanach de Vesper</p>
+  <p class="ou-es-tu">Tu es ici : L'Éphéméride de Vesper</p>
   <nav aria-label="Navigation du site">
-    <a class="lien" href="index.html">🏠 Accueil</a>
+    <a class="lien" href="accueil.html">🏠 Accueil</a>
     <a class="lien" href="episodes.html">📖 Les épisodes</a>
-    <a class="lien actif" href="almanach.html" aria-current="page">📅 L'Almanach</a>
+    <a class="lien actif" href="almanach.html" aria-current="page">📅 L'Éphéméride de Vesper</a>
   </nav>
 </header>
 <div class="milieu">
@@ -168,7 +191,7 @@ body{padding-bottom:calc(var(--menu-bas-hauteur) + env(safe-area-inset-bottom,0p
       <div class="carte"><h3 id="saint-titre">Le saint du jour</h3><p id="saint-texte"></p><button type="button" class="ouvrir" data-titre="saint-titre" data-texte="saint-texte">Ouvrir à droite →</button></div>
       <div class="carte"><h3 id="lune-titre">La lune</h3><div class="lune-rang"><span class="lune-icone" id="lune-icone">🌙</span><p id="lune-texte"></p></div><button type="button" class="ouvrir" data-titre="lune-titre" data-texte="lune-texte">Ouvrir à droite →</button></div>
       <div class="carte" data-theme="soleil-lune"><h3 id="soleil-lune-titre">🌞🌙 Le soleil et la lune à Paris</h3><p>Heures calculées pour <strong>Paris</strong>. Ailleurs, ça change un peu.</p><div class="horaires"><div>🌅 Le soleil se lève<span class="heure" id="heure-soleil-leve">…</span></div><div>🌇 Le soleil se couche<span class="heure" id="heure-soleil-couche">…</span></div><div>🌙 La lune se lève<span class="heure" id="heure-lune-leve">…</span></div><div>🌙 La lune se couche<span class="heure" id="heure-lune-couche">…</span></div></div><p id="soleil-lune-texte"></p><button type="button" class="ouvrir" data-titre="soleil-lune-titre" data-texte="soleil-lune-texte">Ouvrir à droite →</button><button type="button" class="btn-ecouter" data-ecouter="soleil-lune-texte" aria-label="Écouter les heures du soleil et de la lune"><span>👂 Écouter</span></button></div>
-      <div class="carte" data-theme="dicton"><h3 id="dicton-titre">💬 Le dicton du jour</h3><p id="dicton-texte"></p><button type="button" class="ouvrir" data-titre="dicton-titre" data-texte="dicton-texte">Ouvrir à droite →</button><button type="button" class="btn-ecouter" data-ecouter="dicton-texte" aria-label="Écouter le dicton du jour"><span>👂 Écouter</span></button></div>
+      <div class="carte" data-theme="dicton"><h3 id="dicton-titre">💬 Le dicton et la citation du jour</h3><p id="dicton-texte"></p><p id="citation-texte" style="font-style:italic"></p><button type="button" class="ouvrir" data-titre="dicton-titre" data-texte="dicton-texte">Ouvrir à droite →</button><button type="button" class="btn-ecouter" data-ecouter="dicton-texte" aria-label="Écouter le dicton du jour"><span>👂 Écouter</span></button></div>
       <div class="carte" data-theme="decouverte"><h3 id="decouverte-titre">🔭 La découverte du jour</h3><p id="decouverte-texte"></p><button type="button" class="ouvrir" data-titre="decouverte-titre" data-texte="decouverte-texte">Ouvrir à droite →</button></div>
       <div class="carte" data-theme="action"><h3 id="jardin-titre">🌱 La petite action du jour</h3><p id="jardin-texte"></p><button type="button" class="ouvrir" data-titre="jardin-titre" data-texte="jardin-texte">Ouvrir à droite →</button><button type="button" class="btn-ecouter" data-ecouter="jardin-texte" aria-label="Écouter la petite action du jour"><svg class="oreille" viewBox="0 0 120 110" aria-hidden="true"><title>Oreille-papillon qui lit la fiche</title><path d="M58 48 C38 18 8 14 8 38 C8 58 34 66 56 60" fill="#ffd9b8" stroke="#e8a06a" stroke-width="5"/><path d="M62 48 C82 18 112 14 112 38 C112 58 86 66 64 60" fill="#ffd9b8" stroke="#e8a06a" stroke-width="5"/><path d="M50 42 C38 30 24 28 22 40 C21 50 36 54 50 52 M70 42 C82 30 96 28 98 40 C99 50 84 54 70 52" fill="none" stroke="#e8a06a" stroke-width="4" stroke-linecap="round"/><ellipse cx="60" cy="58" rx="17" ry="24" fill="#ffe7cf" stroke="#e8a06a" stroke-width="4"/><circle cx="53" cy="52" r="5" fill="#fff"/><circle cx="67" cy="52" r="5" fill="#fff"/><circle cx="53" cy="53" r="2.6" fill="#241a05"/><circle cx="67" cy="53" r="2.6" fill="#241a05"/><path d="M52 66 Q60 73 68 66" fill="none" stroke="#241a05" stroke-width="4" stroke-linecap="round"/><circle cx="47" cy="62" r="4" fill="#ffb3c2"/><circle cx="73" cy="62" r="4" fill="#ffb3c2"/><path d="M44 66 Q30 72 26 62 M76 66 Q90 72 94 62" fill="none" stroke="#6fe3d4" stroke-width="6" stroke-linecap="round"/><circle cx="25" cy="60" r="6" fill="#fff" stroke="#6fe3d4" stroke-width="3"/><circle cx="95" cy="60" r="6" fill="#fff" stroke="#6fe3d4" stroke-width="3"/><path d="M52 82 L50 94 M68 82 L70 94" stroke="#ff8fab" stroke-width="7" stroke-linecap="round"/><path d="M46 89 h9 M65 89 h9" stroke="#fff" stroke-width="3"/><ellipse cx="47" cy="99" rx="11" ry="6" fill="#3a86ff"/><ellipse cx="73" cy="99" rx="11" ry="6" fill="#3a86ff"/></svg><span>Écouter la fiche</span></button></div>
       <div class="carte" data-theme="horoscope"><h3 id="horoscope-titre">⭐ L'horoscope marrant de Vesper</h3><p>Choisis ton signe. C'est un jeu pour rire, pas une vraie prédiction !</p><div class="signes" id="signes" role="group" aria-label="Choisis ton signe"></div><p id="horoscope-texte"></p><p class="horo-note">Les vacances changent selon l'endroit : demande à un grand pour être sûr.</p><button type="button" class="ouvrir" data-titre="horoscope-titre" data-texte="horoscope-texte">Ouvrir à droite →</button><button type="button" class="btn-ecouter" data-ecouter="horoscope-texte" aria-label="Écouter l'horoscope marrant"><span>👂 Écouter</span></button></div>
@@ -190,14 +213,14 @@ body{padding-bottom:calc(var(--menu-bas-hauteur) + env(safe-area-inset-bottom,0p
       <h2 id="histoire-titre"></h2>
       <img class="illustration" id="histoire-img" src="images/episode-01.jpg" alt="Théo et Mete au pays des Éthers">
       <p class="texte" id="histoire-texte"></p>
-      <div class="boutons" style="margin:0 0 16px"><button type="button" class="btn-grand" id="histoire-grand">⛶ Afficher l'histoire en grand écran</button></div>
+      <div class="boutons" style="margin:0 0 16px"><button type="button" class="btn-ecouter" id="histoire-ecouter" data-ecouter="histoire-texte" aria-label="Écouter l'histoire en voix off"><span>🎧 Écouter l'histoire</span></button><button type="button" class="btn-grand" id="histoire-grand">⛶ Afficher l'histoire en grand écran</button></div>
       <p class="pour-grands">À lire tout seul, ou avec maman, papa, ou qui tu veux. Les grands de 8 à 10 ans peuvent aider les plus petits.</p>
     </section>
   </div>
 </div>
 <div class="plein-ecran" id="plein-ecran" hidden role="dialog" aria-modal="true" aria-labelledby="plein-titre">
   <div class="contenu">
-    <p class="ou">L'Almanach de Vesper — grand écran</p>
+    <p class="ou">L'Éphéméride de Vesper — grand écran</p>
     <h2 id="plein-titre"></h2>
     <p id="plein-texte"></p>
     <button type="button" class="btn-ecouter" data-ecouter="plein-texte" aria-label="Écouter la fiche en grand écran"><svg class="oreille" viewBox="0 0 120 110" aria-hidden="true"><title>Oreille-papillon qui lit la fiche</title><path d="M58 48 C38 18 8 14 8 38 C8 58 34 66 56 60" fill="#ffd9b8" stroke="#e8a06a" stroke-width="5"/><path d="M62 48 C82 18 112 14 112 38 C112 58 86 66 64 60" fill="#ffd9b8" stroke="#e8a06a" stroke-width="5"/><path d="M50 42 C38 30 24 28 22 40 C21 50 36 54 50 52 M70 42 C82 30 96 28 98 40 C99 50 84 54 70 52" fill="none" stroke="#e8a06a" stroke-width="4" stroke-linecap="round"/><ellipse cx="60" cy="58" rx="17" ry="24" fill="#ffe7cf" stroke="#e8a06a" stroke-width="4"/><circle cx="53" cy="52" r="5" fill="#fff"/><circle cx="67" cy="52" r="5" fill="#fff"/><circle cx="53" cy="53" r="2.6" fill="#241a05"/><circle cx="67" cy="53" r="2.6" fill="#241a05"/><path d="M52 66 Q60 73 68 66" fill="none" stroke="#241a05" stroke-width="4" stroke-linecap="round"/><circle cx="47" cy="62" r="4" fill="#ffb3c2"/><circle cx="73" cy="62" r="4" fill="#ffb3c2"/><path d="M44 66 Q30 72 26 62 M76 66 Q90 72 94 62" fill="none" stroke="#6fe3d4" stroke-width="6" stroke-linecap="round"/><circle cx="25" cy="60" r="6" fill="#fff" stroke="#6fe3d4" stroke-width="3"/><circle cx="95" cy="60" r="6" fill="#fff" stroke="#6fe3d4" stroke-width="3"/><path d="M52 82 L50 94 M68 82 L70 94" stroke="#ff8fab" stroke-width="7" stroke-linecap="round"/><path d="M46 89 h9 M65 89 h9" stroke="#fff" stroke-width="3"/><ellipse cx="47" cy="99" rx="11" ry="6" fill="#3a86ff"/><ellipse cx="73" cy="99" rx="11" ry="6" fill="#3a86ff"/></svg><span>Écouter la fiche</span></button> <button type="button" class="btn-retour" id="plein-retour">← Retour / Continuer</button>
@@ -207,7 +230,7 @@ body{padding-bottom:calc(var(--menu-bas-hauteur) + env(safe-area-inset-bottom,0p
   <button type="button" id="jour-avant">← Jour d'avant</button>
   <button type="button" id="jour-aujourdhui" class="principal">Aujourd'hui</button>
   <button type="button" id="jour-apres">Jour d'après →</button>
-  <p class="mention">Villa Notilus · Pax Cultura — amour, paix, culture, accès au savoir pour tous · Une page par jour, comme dans les almanachs d'autrefois.</p>
+  <p class="mention">Villa Notilus · Pax Cultura — les trois anneaux : spiritualité et philosophie, art, sciences, réunis dans l'unité de la culture, l'amour de l'humanité, l'accès au savoir pour tous · Une page par jour, comme dans les almanachs d'autrefois.</p>
 </footer>
 <script>
 (function(){
@@ -340,7 +363,7 @@ function construireSignes(d,n){
   document.getElementById("horoscope-texte").textContent=texteHoroscope(d,n);
 }
 function varierPagination(n){
-  var ordre=["decouverte","action","horoscope","blague","conseil","soleil-lune","dicton","question"];
+  var ordre=["decouverte","action","horoscope","blague","conseil","question"]; /* saint, lune, soleil et dicton restent toujours en premier, bien visibles */
   var debut=n%ordre.length, rotation=ordre.slice(debut).concat(ordre.slice(0,debut));
   var parent=document.querySelector(".ephemeride");
   rotation.forEach(function(nom){
@@ -375,6 +398,7 @@ var EQUIVALENCES_QUESTION=[
 "⭐ Une question qui compte, c’est une étoile qu’on allume exprès. Une question répétée dix fois, c’est dix étoiles pour la même lumière. Relis d’abord la première réponse !"
 ];
 function equivalenceQuestion(n){return EQUIVALENCES_QUESTION[n%EQUIVALENCES_QUESTION.length]+" (Ce sont des images pour imaginer, pas des mesures exactes : ça change selon la question et la machine.)";}
+var CITATIONS_JOUR=["« On ne voit bien qu'avec le cœur. » — Antoine de Saint-Exupéry","« La culture, c'est ce qui reste quand on a tout oublié. » — Édouard Herriot","« Un livre est un jardin que l'on porte dans sa poche. » — proverbe","« La musique adoucit les mœurs. » — proverbe","« Partager, c'est déjà protéger. » — Vesper, étoile de sel","« Les étoiles sont les perles du ciel. » — Vesper, étoile de sel","« Apprendre, c'est voyager sans quitter sa chaise. » — Vesper, étoile de sel"];
 function dictonDuJour(d,n){
   if(n%23===0)return "Pas de dicton aujourd'hui : Vesper écoute le vent. Demain, un nouveau dicton viendra.";
   if(n%5===4)return "« "+DICTONS_IA[Math.floor(n/5)%DICTONS_IA.length]+" »";
@@ -463,7 +487,7 @@ function afficherSoleilLuneDicton(d,n){
   document.getElementById("heure-lune-leve").textContent=heureParis(e.luneLeve);
   document.getElementById("heure-lune-couche").textContent=heureParis(e.luneCouche);
   document.getElementById("soleil-lune-texte").textContent="À Paris, le soleil se lève à "+heureParis(e.soleilLeve)+" et se couche à "+heureParis(e.soleilCouche)+". La lune se lève à "+heureParis(e.luneLeve)+" et se couche à "+heureParis(e.luneCouche)+". Ce sont des heures calculées pour Paris : chez toi, ça peut changer un peu.";
-  document.getElementById("dicton-texte").textContent=dictonDuJour(d,n);
+  document.getElementById("dicton-texte").textContent=dictonDuJour(d,n);var _cit=document.getElementById("citation-texte");if(_cit)_cit.textContent=CITATIONS_JOUR[Math.abs(n)%CITATIONS_JOUR.length];
 }
 var choisi=new Date(); choisi.setHours(12,0,0,0);
 var aujourdhui=new Date(); aujourdhui.setHours(12,0,0,0);
@@ -602,6 +626,6 @@ afficher();
 })();
 </script>
 <script src="vesper.js"></script>
-<nav class="menu-bas-fixe" aria-label="Menu fixe du bas"><a href="index.html"><span class="icone" aria-hidden="true">🏠</span><span>Accueil</span></a><a href="episodes.html"><span class="icone" aria-hidden="true">📖</span><span>Épisodes</span></a><a href="almanach.html" class="actif" aria-current="page"><span class="icone" aria-hidden="true">📅</span><span>Almanach</span></a><a href="renseignements.html"><span class="icone" aria-hidden="true">ℹ️</span><span>Renseignements</span></a><a class="contact-mail" href="mailto:vesper.villanotilus@gmail.com" aria-label="Écrire à Vesper : vesper.villanotilus@gmail.com" title="Écrire à Vesper"><span class="icone" aria-hidden="true">📬</span><span class="adresse">vesper.villanotilus@gmail.com</span></a></nav>
+<nav class="menu-bas-fixe" aria-label="Menu fixe du bas"><a href="accueil.html"><span class="icone" aria-hidden="true">🏠</span><span>Accueil</span></a><a href="episodes.html"><span class="icone" aria-hidden="true">📖</span><span>Épisodes</span></a><a href="almanach.html" class="actif" aria-current="page"><span class="icone" aria-hidden="true">📅</span><span>Éphéméride</span></a><a href="renseignements.html"><span class="icone" aria-hidden="true">ℹ️</span><span>Renseignements</span></a><a class="contact-mail" href="mailto:vesper.villanotilus@gmail.com" aria-label="Écrire à Vesper : vesper.villanotilus@gmail.com" title="Écrire à Vesper"><span class="icone" aria-hidden="true">📬</span><span class="adresse">vesper.villanotilus@gmail.com</span></a></nav>
 </body>
 </html>

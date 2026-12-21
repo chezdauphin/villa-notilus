@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Villa Notilus — Portail</title>
+<meta name="description" content="Villa Notilus, le portail : L'Odyssée de Théo et Mete au pays des Éthers et L'éphéméride de Vesper.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Nunito:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--nuit:#0b1026;--or:#f5c86b;--texte:#fff7e8;--doux:#c9c2ec;--menu-bas-hauteur:66px}
+*{box-sizing:border-box}
+body{margin:0;padding-top:52px;padding-bottom:calc(var(--menu-bas-hauteur) + env(safe-area-inset-bottom,0px));font-family:'Nunito',system-ui,-apple-system,'Segoe UI',sans-serif;background:radial-gradient(1200px 650px at 50% -10%,#2c2c72 0%,var(--nuit) 62%);color:var(--texte);min-height:100vh}
+.bandeau-notilus{position:fixed;top:0;left:0;right:0;z-index:80;display:flex;align-items:center;justify-content:center;gap:10px;padding:7px 12px;background:linear-gradient(180deg,#171b42f5,#0b1026ee);border-bottom:2px solid #f5c86b66;backdrop-filter:blur(8px)}
+.bandeau-notilus a{font-family:'Fredoka','Nunito',system-ui,sans-serif;font-size:clamp(19px,3.4vw,26px);font-weight:600;letter-spacing:.06em;color:#ffe9b8;text-decoration:none}
+.bandeau-notilus .petite-etoile{color:var(--or);font-size:13px}
+main{position:relative;z-index:2;max-width:760px;margin:0 auto;padding:18px 20px 40px;text-align:center}
+.visuel{display:block;width:100%;max-width:520px;height:auto;margin:0 auto;border-radius:16px;box-shadow:0 20px 50px #00000088}
+.bonjour{font-family:'Fredoka','Nunito',system-ui,sans-serif;font-size:clamp(18px,4vw,22px);color:var(--or);margin:20px 0 6px}
+.phrase{font-size:16px;line-height:1.6;color:var(--doux);font-style:italic;margin:0 auto 22px;max-width:540px}
+.liens{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.bouton{font-family:'Fredoka','Nunito',system-ui,sans-serif;display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 26px;border-radius:999px;background:var(--or);color:#241a05;font-size:17px;font-weight:bold;text-decoration:none;box-shadow:0 8px 22px #f5c86b44}
+.bouton.secondaire{background:none;border:2px solid var(--or);color:var(--or);box-shadow:none;font-size:16px}
+.adresse-etoiles{text-align:center;color:var(--doux);font-size:13px;letter-spacing:.04em;margin:28px 0 4px}
+.coquillages-promenade{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.coquillages-promenade span{position:absolute;font-size:15px;opacity:.5;animation:promenade 26s linear infinite}
+.coquillages-promenade span:nth-child(1){left:4%;top:18%}
+.coquillages-promenade span:nth-child(2){left:92%;top:30%;animation-delay:-9s;font-size:12px}
+.coquillages-promenade span:nth-child(3){left:8%;top:72%;animation-delay:-17s;font-size:11px}
+@keyframes promenade{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-16px) rotate(8deg)}}
+.menu-bas-fixe{position:fixed;left:0;right:0;bottom:0;z-index:70;display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,1.9fr);gap:8px;align-items:stretch;padding:8px max(12px,env(safe-area-inset-left,0px)) calc(8px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-right,0px));background:linear-gradient(180deg,#171b42f2,#0b1026fa);border-top:2px solid #f5c86b66;backdrop-filter:blur(10px)}
+.menu-bas-fixe a{font-family:'Fredoka','Nunito',system-ui,sans-serif;display:flex;align-items:center;justify-content:center;gap:7px;min-height:48px;padding:7px 10px;border-radius:999px;border:2px solid #dfe9f288;background:linear-gradient(135deg,#fdf6ff2e,#b8f1e62b 38%,#ffd9ec2b 68%,#d9e6ff2e);color:#f2f6fb;text-decoration:none;font-size:15px;font-weight:600;text-align:center}
+.menu-bas-fixe a.actif{background:linear-gradient(135deg,#ffe9b8,#f5c86b 45%,#ffd9ec);color:#241a05}
+.menu-bas-fixe .icone{font-size:18px;line-height:1}
+.menu-bas-fixe .adresse{font-size:12px;overflow-wrap:anywhere;text-align:left}
+.vesper-wrap{bottom:calc(var(--menu-bas-hauteur) + env(safe-area-inset-bottom,0px) + 12px)!important}
+@media (max-width:700px){:root{--menu-bas-hauteur:68px}.menu-bas-fixe{gap:5px;padding:7px 6px calc(7px + env(safe-area-inset-bottom,0px))}.menu-bas-fixe a{flex-direction:column;gap:2px;min-height:52px;padding:6px 2px;border-radius:18px;font-size:min(13px,3vw)}.menu-bas-fixe .icone{font-size:17px}.menu-bas-fixe a.contact-mail{flex-direction:row}.menu-bas-fixe .adresse{font-size:min(11px,2.7vw)}}
+@media (prefers-reduced-motion:reduce){.coquillages-promenade span{animation:none}}
+</style>
+<style id="style-btn-malvoyants">
+.bandeau-notilus{flex-wrap:wrap}
+.btn-malvoyants{font-family:'Fredoka','Nunito',system-ui,sans-serif;display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:7px 16px;border-radius:999px;border:2px solid #ffe9b8;background:#f5c86b;color:#241a05!important;font-size:15px!important;font-weight:700;letter-spacing:0!important;text-decoration:none}
+.btn-malvoyants:focus-visible{outline:4px solid #ffffff;outline-offset:2px}
+@media (max-width:700px){body{padding-top:104px!important}.btn-malvoyants{font-size:14px!important;min-height:42px}}
+</style></head>
+<body>
+<div class="bandeau-notilus"><span class="petite-etoile" aria-hidden="true">✦</span><a href="index.html" aria-current="page" aria-label="Portail Villa Notilus">Villa Notilus</a><span class="petite-etoile" aria-hidden="true">✦</span><a class="btn-malvoyants" href="malvoyants.html" aria-label="Version malvoyants et non-voyants : écouter la Villa Notilus"><span aria-hidden="true">🔊</span> Version malvoyants et non-voyants</a></div>
+<div class="coquillages-promenade" aria-hidden="true"><span>🐚</span><span>🫧</span><span>🐚</span></div>
+<main>
+<img class="visuel" src="images/villa-notilus-portail.webp" alt="Villa Notilus, villa en coquillages et perles dans les Éthers, Théo et Mete la regardent, anneaux Pax Cultura dans le ciel">
+<p class="bonjour">Bonjour ! Je suis Vesper, l'étoile de sel. Bienvenue à la Villa Notilus.</p>
+<p class="phrase">Le portail des Éthers : entre, choisis ton aventure.</p>
+<div class="liens">
+<a class="bouton" href="accueil.html">Entrer</a>
+<a class="bouton secondaire" href="episodes.html">📖 L'Odyssée de Théo et Mete</a>
+<a class="bouton secondaire" href="almanach.html">📅 L'éphéméride de Vesper</a>
+</div>
+<p class="adresse-etoiles">✦ Villa Notilus, 1 étoile de sel, près de la Lune, pays des Éthers ✦</p>
+</main>
+<script src="vesper.js"></script>
+<nav class="menu-bas-fixe" aria-label="Menu fixe du bas"><a href="accueil.html"><span class="icone" aria-hidden="true">🏠</span><span>Accueil</span></a><a href="episodes.html"><span class="icone" aria-hidden="true">📖</span><span>Épisodes</span></a><a href="almanach.html"><span class="icone" aria-hidden="true">📅</span><span>Éphéméride</span></a><a href="renseignements.html"><span class="icone" aria-hidden="true">ℹ️</span><span>Renseignements</span></a><a class="contact-mail" href="mailto:vesper.villanotilus@gmail.com" aria-label="Écrire à Vesper : vesper.villanotilus@gmail.com" title="Écrire à Vesper"><span class="icone" aria-hidden="true">📬</span><span class="adresse">vesper.villanotilus@gmail.com</span></a></nav>
+</body>
+</html>

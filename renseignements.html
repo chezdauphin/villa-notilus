@@ -54,21 +54,44 @@ body{padding-bottom:calc(var(--menu-bas-hauteur) + env(safe-area-inset-bottom,0p
  .menu-bas-fixe .adresse{font-size:min(11px,2.7vw)}
 }
 @media (prefers-reduced-motion:reduce){.menu-bas-fixe a{transition:none}}
+
+/* Bandeau haut fixe Villa Notilus + boutons plus petits (22 déc. 2026) */
+.bandeau-notilus{position:fixed;top:0;left:0;right:0;z-index:80;display:flex;align-items:center;justify-content:center;gap:10px;padding:7px 12px;background:linear-gradient(180deg,#171b42f5,#0b1026ee);border-bottom:2px solid #f5c86b66;backdrop-filter:blur(8px)}
+.bandeau-notilus a{font-family:'Fredoka','Nunito',system-ui,sans-serif;font-size:clamp(19px,3.4vw,26px);font-weight:600;letter-spacing:.06em;color:#ffe9b8;text-decoration:none;text-shadow:0 1px 6px #0009}
+.bandeau-notilus .petite-etoile{color:#f5c86b;font-size:13px}
+body{padding-top:52px}
+.menu-bas-fixe a{min-height:48px!important;padding:7px 10px!important;font-size:15px!important}
+.menu-bas-fixe .icone{font-size:18px!important}
+:root{--menu-bas-hauteur:66px!important}
+@media (max-width:700px){.menu-bas-fixe a{min-height:52px!important;font-size:min(13px,3vw)!important}.menu-bas-fixe .icone{font-size:17px!important}:root{--menu-bas-hauteur:68px!important}}
+.coquillages-promenade{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.coquillages-promenade span{position:absolute;font-size:15px;opacity:.5;animation:promenade 26s linear infinite}
+.coquillages-promenade span:nth-child(1){left:4%;top:18%}
+.coquillages-promenade span:nth-child(2){left:92%;top:30%;animation-delay:-9s;font-size:12px}
+.coquillages-promenade span:nth-child(3){left:8%;top:72%;animation-delay:-17s;font-size:11px}
+@keyframes promenade{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-16px) rotate(8deg)}}
+@media (prefers-reduced-motion:reduce){.coquillages-promenade span{animation:none}}
+.adresse-etoiles{text-align:center;color:#c9c2ec;font-size:13px;letter-spacing:.04em;margin:26px 0 8px}
 </style>
-</head>
-<body>
+<style id="style-btn-malvoyants">
+.bandeau-notilus{flex-wrap:wrap}
+.btn-malvoyants{font-family:'Fredoka','Nunito',system-ui,sans-serif;display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:7px 16px;border-radius:999px;border:2px solid #ffe9b8;background:#f5c86b;color:#241a05!important;font-size:15px!important;font-weight:700;letter-spacing:0!important;text-decoration:none}
+.btn-malvoyants:focus-visible{outline:4px solid #ffffff;outline-offset:2px}
+@media (max-width:700px){body{padding-top:104px!important}.btn-malvoyants{font-size:14px!important;min-height:42px}}
+</style></head>
+<body><div class="bandeau-notilus"><span class="petite-etoile" aria-hidden="true">✦</span><a href="index.html" aria-label="Portail Villa Notilus">Villa Notilus</a><span class="petite-etoile" aria-hidden="true">✦</span><a class="btn-malvoyants" href="malvoyants.html" aria-label="Version malvoyants et non-voyants : écouter la Villa Notilus"><span aria-hidden="true">🔊</span> Version malvoyants et non-voyants</a></div><div class="coquillages-promenade" aria-hidden="true"><span>🐚</span><span>🫧</span><span>🐚</span></div>
 <main>
 <nav class="nav-site" aria-label="Navigation du site">
-<a href="index.html">🏠 Accueil</a>
+<a href="accueil.html">🏠 Accueil</a>
 <a href="episodes.html">📖 Les épisodes</a>
-<a href="almanach.html">📅 L'Almanach</a>
+<a href="almanach.html">📅 L'Éphéméride de Vesper</a>
 <a href="renseignements.html" class="actif" aria-current="page">ℹ️ Renseignements</a>
 </nav>
 <h1>Renseignements</h1>
-<p class="intro">Villa Notilus · Pax Cultura — amour, paix, culture, accès au savoir pour tous.</p>
+<p class="intro">Villa Notilus · Pax Cultura — les trois anneaux : spiritualité et philosophie, art, sciences, réunis dans l'unité de la culture, l'amour de l'humanité, l'accès au savoir pour tous.</p>
 <section aria-labelledby="presentation">
 <h2 id="presentation">Présentation</h2>
-<p><em>L'Odyssée de Théo et Mete au pays des Éthers de la création</em> est une histoire pour les enfants, à lire et à écouter, accompagnée de l'Almanach de Vesper : chaque jour une découverte, une petite action et une blague.</p>
+<p><em>L'Odyssée de Théo et Mete au pays des Éthers de la création</em> est une histoire pour les enfants, à lire et à écouter, accompagnée de l'Éphéméride de Vesper : chaque jour une découverte, une petite action et une blague.</p>
 <div class="a-completer"><p style="margin:0">✍️ <strong>Présentation et bibliographie à compléter.</strong><br>Cet emplacement accueillera la présentation de l'auteure et sa bibliographie, dès qu'elle les aura transmises.</p></div>
 </section>
 <section aria-labelledby="mentions">
@@ -92,10 +115,10 @@ body{padding-bottom:calc(var(--menu-bas-hauteur) + env(safe-area-inset-bottom,0p
 <p style="text-align:center"><a class="retour" href="index.html">← Retour à l'accueil</a></p>
 <footer>
 
-Villa Notilus · Pax Cultura — amour, paix, culture, accès au savoir pour tous
+Villa Notilus · Pax Cultura — les trois anneaux : spiritualité et philosophie, art, sciences, réunis dans l'unité de la culture, l'amour de l'humanité, l'accès au savoir pour tous
 </footer>
 </main>
 <script src="vesper.js"></script>
-<nav class="menu-bas-fixe" aria-label="Menu fixe du bas"><a href="index.html"><span class="icone" aria-hidden="true">🏠</span><span>Accueil</span></a><a href="episodes.html"><span class="icone" aria-hidden="true">📖</span><span>Épisodes</span></a><a href="almanach.html"><span class="icone" aria-hidden="true">📅</span><span>Almanach</span></a><a href="renseignements.html" class="actif" aria-current="page"><span class="icone" aria-hidden="true">ℹ️</span><span>Renseignements</span></a><a class="contact-mail" href="mailto:vesper.villanotilus@gmail.com" aria-label="Écrire à Vesper : vesper.villanotilus@gmail.com" title="Écrire à Vesper"><span class="icone" aria-hidden="true">📬</span><span class="adresse">vesper.villanotilus@gmail.com</span></a></nav>
+<nav class="menu-bas-fixe" aria-label="Menu fixe du bas"><a href="accueil.html"><span class="icone" aria-hidden="true">🏠</span><span>Accueil</span></a><a href="episodes.html"><span class="icone" aria-hidden="true">📖</span><span>Épisodes</span></a><a href="almanach.html"><span class="icone" aria-hidden="true">📅</span><span>Éphéméride</span></a><a href="renseignements.html" class="actif" aria-current="page"><span class="icone" aria-hidden="true">ℹ️</span><span>Renseignements</span></a><a class="contact-mail" href="mailto:vesper.villanotilus@gmail.com" aria-label="Écrire à Vesper : vesper.villanotilus@gmail.com" title="Écrire à Vesper"><span class="icone" aria-hidden="true">📬</span><span class="adresse">vesper.villanotilus@gmail.com</span></a></nav>
 </body>
 </html>
