@@ -74,6 +74,17 @@ hi:{hello:"नमस्ते! मैं Vesper हूँ। जब छोटी
 "प्रेम, शांति, संस्कृति: ये Pax Cultura के ख़ज़ाने हैं।",
 "आज रात तारों को देखो। नमक का तारा Vesper तुम्हारी रक्षा करता है।"]}
 };
+
+var MOODS=["vesper-danse","vesper-vole","vesper-bulles","vesper-livre","vesper-banane","vesper-pomme","vesper-kiwi","vesper-lit"];
+var FUN={
+fr:["Je danse ! Bouger ton corps te donne de l'énergie et de la joie.","Je vole vers la lune ! Rêver grand, c'est déjà voyager.","Des bulles ! Elles sont faites d'eau et d'air, deux trésors de la Terre.","J'ouvre un livre : chaque page est une porte vers un nouveau monde.","Miam, une banane ! Elle me donne de l'énergie, avec du potassium pour mes muscles.","Croque une pomme ! Ses fibres aident mon ventre à bien travailler.","Un kiwi ! Plein de vitamine C pour rester fort et en forme.","Sur le ventre, dans mon lit... Bien dormir aide ton cerveau à grandir."],
+en:["I am dancing! Moving your body gives you energy and joy.","I fly to the moon! Dreaming big is already travelling.","Bubbles! They are made of water and air, two treasures of the Earth.","I open a book: every page is a door to a new world.","Yum, a banana! It gives me energy, with potassium for my muscles.","Crunch an apple! Its fibre helps my tummy work well.","A kiwi! Full of vitamin C to stay strong and fit.","On my belly, in my bed... Sleeping well helps your brain grow."],
+es:["¡Estoy bailando! Mover tu cuerpo te da energía y alegría.","¡Vuelo hacia la luna! Soñar en grande ya es viajar.","¡Burbujas! Están hechas de agua y aire, dos tesoros de la Tierra.","Abro un libro: cada página es una puerta a un mundo nuevo.","¡Mmm, un plátano! Me da energía, con potasio para mis músculos.","¡Muérdete una manzana! Su fibra ayuda a mi barriga a trabajar bien.","¡Un kiwi! Lleno de vitamina C para estar fuerte y en forma.","Boca abajo, en mi cama... Dormir bien ayuda a tu cerebro a crecer."],
+zh:["我在跳舞！活动身体能给你能量和快乐。","我飞向月亮！梦想远大，就是已经在旅行。","泡泡！它们由水和空气组成，是地球的两个宝藏。","我打开一本书：每一页都是一扇通往新世界的大门。","嗯，香蕉！它给我能量，还有钾让我的肌肉有力。","咬一口苹果！它的纤维帮助我的肚子好好工作。","猕猴桃！富含维生素C，让我强壮有活力。","趴在我的床上……睡得好能帮助你的大脑成长。"],
+pt:["Estou a dançar! Mexer o corpo dá-te energia e alegria.","Voo para a lua! Sonhar em grande já é viajar.","Bolhas! São feitas de água e ar, dois tesouros da Terra.","Abro um livro: cada página é uma porta para um mundo novo.","Mmm, uma banana! Dá-me energia, com potássio para os meus músculos.","Trinca uma maçã! As suas fibras ajudam a minha barriga a trabalhar bem.","Um kiwi! Cheio de vitamina C para ficar forte e em forma.","De barriga para baixo, na minha cama... Dormir bem ajuda o teu cérebro a crescer."],
+ru:["Я танцую! Движение даёт тебе энергию и радость.","Я лечу к луне! Мечтать о большом — уже путешествовать.","Пузыри! Они сделаны из воды и воздуха, двух сокровищ Земли.","Я открываю книгу: каждая страница — дверь в новый мир.","Ммм, банан! Он даёт мне энергию и калий для мышц.","Откуси яблоко! Его клетчатка помогает моему животику хорошо работать.","Киви! Полно витамина C, чтобы быть сильным и бодрым.","На животе, в моей кроватке... Хороший сон помогает твоему мозгу расти."],
+hi:["मैं नाच रहा हूँ! शरीर हिलाने से ऊर्जा और खुशी मिलती है।","मैं चाँद की ओर उड़ता हूँ! बड़ा सपना देखना ही यात्रा है।","बुलबुले! ये पानी और हवा से बने हैं, धरती के दो ख़ज़ाने।","मैं किताब खोलता हूँ: हर पन्ना एक नई दुनिया का दरवाज़ा है।","वाह, केला! यह मुझे ऊर्जा देता है, मांसपेशियों के लिए पोटैशियम के साथ।","सेब खाओ! इसके रेशे मेरे पेट को अच्छा काम करने में मदद करते हैं।","कीवी! विटामिन C से भरपूर, मज़बूत और तंदुरुस्त रहने के लिए।","पेट के बल, अपने बिस्तर पर... अच्छी नींद तुम्हारे दिमाग़ को बढ़ने में मदद करती है।"]};
+function playlist(l){var out=[],d=TIPS[l]||TIPS.fr,f=FUN[l]||FUN.fr;d.tips.forEach(function(t,i){out.push({img:MOODS[i%MOODS.length],text:t});if(f[i])out.push({img:MOODS[i],text:f[i]});});return out;}
 var lang="fr",idx=0,open=false,episodeTip=null;
 try{lang=localStorage.getItem("villa-lang")||"fr";}catch(e){}
 if(!TIPS[lang])lang="fr";
@@ -86,26 +97,29 @@ var css=".vesper-wrap{position:fixed;right:14px;bottom:14px;z-index:60;display:f
 +".vesper-owl{width:76px;height:76px;border-radius:50%;border:3px solid #f5c86b;padding:0;cursor:pointer;background:#171d42;box-shadow:0 10px 28px #00000088;overflow:hidden}"
 +".vesper-owl img{width:100%;height:100%;object-fit:cover;display:block}"
 +".vesper-owl:active{transform:scale(.95)}"
++".vesper-owl{animation:vesperFloat 3.2s ease-in-out infinite}"
++"@keyframes vesperFloat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-6px) rotate(2deg)}}"
 +"@media (max-width:560px){.vesper-owl{width:68px;height:68px}}";
 var style=document.createElement("style");style.textContent=css;document.head.appendChild(style);
 var wrap=document.createElement("div");wrap.className="vesper-wrap";
 wrap.innerHTML='<div class="vesper-bulle" hidden role="status"><p class="vesper-texte"></p><div class="vesper-actions"><button type="button" class="vesper-btn vesper-more"></button><button type="button" class="vesper-btn fermer vesper-close"></button></div></div>'
-+'<button type="button" class="vesper-owl" aria-expanded="false"><img src="images/vesper.jpg" alt="Vesper"></button>';
++'<button type="button" class="vesper-owl" aria-expanded="false"><img class="vesper-img" src="images/vesper.jpg" alt="Vesper"></button>';
 document.body.appendChild(wrap);
 var bulle=wrap.querySelector(".vesper-bulle"),texte=wrap.querySelector(".vesper-texte"),
-more=wrap.querySelector(".vesper-more"),close=wrap.querySelector(".vesper-close"),owl=wrap.querySelector(".vesper-owl");
+more=wrap.querySelector(".vesper-more"),close=wrap.querySelector(".vesper-close"),owl=wrap.querySelector(".vesper-owl"),img=wrap.querySelector(".vesper-img");
 function render(msg){
   var d=TIPS[lang]||TIPS.fr;
-  texte.textContent=msg||d.hello;
+  if(msg&&typeof msg==="object"){texte.textContent=msg.text;img.src="images/"+msg.img+".jpg";}
+  else texte.textContent=msg||d.hello;
   more.textContent=d.more;close.textContent=d.close;owl.setAttribute("aria-label",d.open);
 }
 function show(msg){open=true;bulle.hidden=false;owl.setAttribute("aria-expanded","true");render(msg);}
 function hide(){open=false;bulle.hidden=true;owl.setAttribute("aria-expanded","false");}
-owl.addEventListener("click",function(){ if(open){hide();}else{show(episodeTip!=null?(TIPS[lang].tips[episodeTip%TIPS[lang].tips.length]):null);} });
-more.addEventListener("click",function(){ idx=(idx+1)%TIPS[lang].tips.length; render(TIPS[lang].tips[idx]); });
+owl.addEventListener("click",function(){ if(open){hide();}else{show(episodeTip!=null?playlist(lang)[episodeTip%playlist(lang).length]:null);} });
+more.addEventListener("click",function(){ var pl=playlist(lang); idx=(idx+1)%pl.length; render(pl[idx]); });
 close.addEventListener("click",hide);
 document.querySelectorAll(".langue-bouton").forEach(function(b){
-  b.addEventListener("click",function(){ if(TIPS[b.dataset.lang]){lang=b.dataset.lang; if(open)render(TIPS[lang].tips[idx%TIPS[lang].tips.length]); else render();} });
+  b.addEventListener("click",function(){ if(TIPS[b.dataset.lang]){lang=b.dataset.lang; if(open){var pl=playlist(lang);render(pl[idx%pl.length]);} else render();} });
 });
 /* Conseil selon l'épisode lu */
 if("IntersectionObserver" in window){
@@ -113,7 +127,7 @@ if("IntersectionObserver" in window){
     entries.forEach(function(en){
       if(en.isIntersecting){
         var n=parseInt((en.target.id||"").split("-")[1],10);
-        if(n){episodeTip=n-1;idx=episodeTip%TIPS[lang].tips.length;}
+        if(n){episodeTip=n-1;idx=episodeTip%playlist(lang).length;}
       }
     });
   },{rootMargin:"-40% 0px -40% 0px"});
