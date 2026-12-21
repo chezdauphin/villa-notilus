@@ -75,7 +75,7 @@ footer{text-align:center;margin-top:60px;color:#bdb6e6;font-size:15px}
 /* Menu fixe du bas — toujours visible, boutons ludiques */
 :root{--menu-bas-hauteur:84px}
 body{padding-bottom:calc(var(--menu-bas-hauteur) + env(safe-area-inset-bottom,0px))}
-.menu-bas-fixe{position:fixed;left:0;right:0;bottom:0;z-index:70;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;align-items:stretch;padding:10px max(14px,env(safe-area-inset-left,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(14px,env(safe-area-inset-right,0px));background:linear-gradient(180deg,#171b42f2,#0b1026fa);border-top:2px solid #f5c86b66;box-shadow:0 -12px 34px #00000066;backdrop-filter:blur(10px)}
+.menu-bas-fixe{position:fixed;left:0;right:0;bottom:0;z-index:70;display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,1.9fr);gap:10px;align-items:stretch;padding:10px max(14px,env(safe-area-inset-left,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(14px,env(safe-area-inset-right,0px));background:linear-gradient(180deg,#171b42f2,#0b1026fa);border-top:2px solid #f5c86b66;box-shadow:0 -12px 34px #00000066;backdrop-filter:blur(10px)}
 .menu-bas-fixe a{position:relative;overflow:hidden;font-family:'Fredoka','Nunito',system-ui,sans-serif;display:flex;align-items:center;justify-content:center;gap:8px;min-height:62px;padding:10px 14px;border-radius:999px;border:2px solid #dfe9f288;background:linear-gradient(135deg,#fdf6ff2e,#b8f1e62b 38%,#ffd9ec2b 68%,#d9e6ff2e);color:#f2f6fb;text-shadow:0 1px 3px #0b1026cc;letter-spacing:.02em;text-decoration:none;font-size:17px;font-weight:600;line-height:1.1;text-align:center;box-shadow:inset 0 1px 0 #ffffff55,0 6px 18px #00000044;transition:transform .15s ease,background .15s ease}
 .menu-bas-fixe a::after{content:"";position:absolute;top:5px;right:7px;width:15px;height:15px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill='%23ffb38a' stroke='%23ffe3c2' stroke-width='4' stroke-linejoin='round' d='M50 6c5 14 9 24 14 34 11-3 22-4 32-2-8 8-16 15-24 21 5 10 8 20 9 31-10-6-19-12-27-19-7 8-15 15-25 20 2-11 5-21 9-31C29 54 20 47 12 38c10-2 21-1 32 2C47 30 48 18 50 6z'/%3E%3Ccircle cx='50' cy='50' r='5' fill='%23fff3df'/%3E%3Ccircle cx='50' cy='30' r='3' fill='%23fff3df'/%3E%3Ccircle cx='68' cy='58' r='3' fill='%23fff3df'/%3E%3Ccircle cx='33' cy='58' r='3' fill='%23fff3df'/%3E%3C/svg%3E") center/contain no-repeat;opacity:.9;pointer-events:none;transform:rotate(12deg)}
 .menu-bas-fixe a:nth-child(2)::after{transform:rotate(-14deg)}
@@ -87,12 +87,15 @@ body{padding-bottom:calc(var(--menu-bas-hauteur) + env(safe-area-inset-bottom,0p
 .menu-bas-fixe a:active{transform:scale(.97)}
 .menu-bas-fixe a.actif{background:linear-gradient(135deg,#ffe9b8,#f5c86b 45%,#ffd9ec);border-color:#fff3d6;color:#241a05;text-shadow:none;box-shadow:inset 0 1px 0 #ffffff88,0 8px 24px #f5c86b55}
 .menu-bas-fixe .icone{font-size:23px;line-height:1}
+.menu-bas-fixe .adresse{font-size:12.5px;line-height:1.15;overflow-wrap:anywhere;text-align:left}
 .vesper-wrap{bottom:calc(var(--menu-bas-hauteur) + env(safe-area-inset-bottom,0px) + 12px)!important}
 @media (max-width:700px){
  :root{--menu-bas-hauteur:82px}
  .menu-bas-fixe{gap:5px;padding:7px 6px calc(7px + env(safe-area-inset-bottom,0px))}
  .menu-bas-fixe a{flex-direction:column;gap:3px;min-height:66px;padding:7px 2px;border-radius:20px;font-size:min(14px,3.15vw)}
  .menu-bas-fixe .icone{font-size:23px}
+ .menu-bas-fixe a.contact-mail{flex-direction:row;gap:4px;padding:7px 5px}
+ .menu-bas-fixe .adresse{font-size:min(11px,2.7vw)}
 }
 @media (prefers-reduced-motion:reduce){.menu-bas-fixe a{transition:none}}
 </style>
@@ -399,6 +402,6 @@ document.querySelectorAll('audio').forEach(function(a){a.addEventListener('play'
 </script>
 <script src="i18n.js"></script>
 <script src="vesper.js"></script>
-<nav class="menu-bas-fixe" aria-label="Menu fixe du bas"><a href="index.html"><span class="icone" aria-hidden="true">🏠</span><span>Accueil</span></a><a href="episodes.html" class="actif" aria-current="page"><span class="icone" aria-hidden="true">📖</span><span>Épisodes</span></a><a href="almanach.html"><span class="icone" aria-hidden="true">📅</span><span>Almanach</span></a><a href="renseignements.html"><span class="icone" aria-hidden="true">ℹ️</span><span>Renseignements</span></a><a href="mailto:vesper.villanotilus@gmail.com" aria-label="Écrire à Vesper" title="Écrire à Vesper"><span class="icone" aria-hidden="true">📬</span><span>Contact</span></a></nav>
+<nav class="menu-bas-fixe" aria-label="Menu fixe du bas"><a href="index.html"><span class="icone" aria-hidden="true">🏠</span><span>Accueil</span></a><a href="episodes.html" class="actif" aria-current="page"><span class="icone" aria-hidden="true">📖</span><span>Épisodes</span></a><a href="almanach.html"><span class="icone" aria-hidden="true">📅</span><span>Almanach</span></a><a href="renseignements.html"><span class="icone" aria-hidden="true">ℹ️</span><span>Renseignements</span></a><a class="contact-mail" href="mailto:vesper.villanotilus@gmail.com" aria-label="Écrire à Vesper : vesper.villanotilus@gmail.com" title="Écrire à Vesper"><span class="icone" aria-hidden="true">📬</span><span class="adresse">vesper.villanotilus@gmail.com</span></a></nav>
 </body>
 </html>
