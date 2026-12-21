@@ -121,6 +121,14 @@ body{padding-bottom:calc(var(--menu-bas-hauteur) + env(safe-area-inset-bottom,0p
 .btn-ecouter:active{transform:scale(.97)}
 .btn-ecouter .oreille{width:54px;height:50px;flex:none}
 .carte .btn-ecouter{margin-top:12px;margin-left:8px}
+.theme-jour{background:linear-gradient(135deg,#f5c86b33,#6fe3d422);border:2px dashed var(--or);border-radius:16px;padding:12px 16px;margin:0 0 14px;font-size:16px;line-height:1.55}
+.theme-jour strong{color:var(--or)}
+.signes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.signes button{min-height:52px;border-radius:14px;border:2px solid var(--bord);background:#ffffff12;color:var(--texte);font-family:'Fredoka',sans-serif;font-size:15px;cursor:pointer;padding:6px 2px}
+.signes button.choisi{background:var(--or);color:#241a05;font-weight:600;border-color:var(--or)}
+.signes button:active{transform:scale(.96)}
+.horo-note{color:var(--doux);font-size:14px!important}
+@media(max-width:420px){.signes{grid-template-columns:repeat(2,1fr)}}
 
 </style>
 </head>
@@ -149,12 +157,14 @@ body{padding-bottom:calc(var(--menu-bas-hauteur) + env(safe-area-inset-bottom,0p
     <section class="ephemeride" aria-label="Éphéméride du jour">
       <p class="etiquette">L'éphéméride du jour</p>
       <h2 id="eph-date"></h2>
+      <p class="theme-jour" id="theme-jour"></p>
       <div class="carte"><h3 id="saint-titre">Le saint du jour</h3><p id="saint-texte"></p><button type="button" class="ouvrir" data-titre="saint-titre" data-texte="saint-texte">Ouvrir à droite →</button></div>
       <div class="carte"><h3 id="lune-titre">La lune</h3><div class="lune-rang"><span class="lune-icone" id="lune-icone">🌙</span><p id="lune-texte"></p></div><button type="button" class="ouvrir" data-titre="lune-titre" data-texte="lune-texte">Ouvrir à droite →</button></div>
-      <div class="carte"><h3 id="decouverte-titre">🔭 La découverte du jour</h3><p id="decouverte-texte"></p><button type="button" class="ouvrir" data-titre="decouverte-titre" data-texte="decouverte-texte">Ouvrir à droite →</button></div>
-      <div class="carte"><h3 id="jardin-titre">🌱 La petite action du jour</h3><p id="jardin-texte"></p><button type="button" class="ouvrir" data-titre="jardin-titre" data-texte="jardin-texte">Ouvrir à droite →</button><button type="button" class="btn-ecouter" data-ecouter="jardin-texte" aria-label="Écouter la petite action du jour"><svg class="oreille" viewBox="0 0 120 110" aria-hidden="true"><title>Oreille-papillon qui lit la fiche</title><path d="M58 48 C38 18 8 14 8 38 C8 58 34 66 56 60" fill="#ffd9b8" stroke="#e8a06a" stroke-width="5"/><path d="M62 48 C82 18 112 14 112 38 C112 58 86 66 64 60" fill="#ffd9b8" stroke="#e8a06a" stroke-width="5"/><path d="M50 42 C38 30 24 28 22 40 C21 50 36 54 50 52 M70 42 C82 30 96 28 98 40 C99 50 84 54 70 52" fill="none" stroke="#e8a06a" stroke-width="4" stroke-linecap="round"/><ellipse cx="60" cy="58" rx="17" ry="24" fill="#ffe7cf" stroke="#e8a06a" stroke-width="4"/><circle cx="53" cy="52" r="5" fill="#fff"/><circle cx="67" cy="52" r="5" fill="#fff"/><circle cx="53" cy="53" r="2.6" fill="#241a05"/><circle cx="67" cy="53" r="2.6" fill="#241a05"/><path d="M52 66 Q60 73 68 66" fill="none" stroke="#241a05" stroke-width="4" stroke-linecap="round"/><circle cx="47" cy="62" r="4" fill="#ffb3c2"/><circle cx="73" cy="62" r="4" fill="#ffb3c2"/><path d="M44 66 Q30 72 26 62 M76 66 Q90 72 94 62" fill="none" stroke="#6fe3d4" stroke-width="6" stroke-linecap="round"/><circle cx="25" cy="60" r="6" fill="#fff" stroke="#6fe3d4" stroke-width="3"/><circle cx="95" cy="60" r="6" fill="#fff" stroke="#6fe3d4" stroke-width="3"/><path d="M52 82 L50 94 M68 82 L70 94" stroke="#ff8fab" stroke-width="7" stroke-linecap="round"/><path d="M46 89 h9 M65 89 h9" stroke="#fff" stroke-width="3"/><ellipse cx="47" cy="99" rx="11" ry="6" fill="#3a86ff"/><ellipse cx="73" cy="99" rx="11" ry="6" fill="#3a86ff"/></svg><span>Écouter la fiche</span></button></div>
-      <div class="carte"><h3 id="blague-titre">La blague de Vesper</h3><p id="blague-texte"></p><button type="button" class="ouvrir" data-titre="blague-titre" data-texte="blague-texte">Ouvrir à droite →</button></div>
-      <div class="carte"><h3 id="conseil-titre">Le petit conseil du jour</h3><p id="conseil-texte"></p><button type="button" class="ouvrir" data-titre="conseil-titre" data-texte="conseil-texte">Ouvrir à droite →</button></div>
+      <div class="carte" data-theme="decouverte"><h3 id="decouverte-titre">🔭 La découverte du jour</h3><p id="decouverte-texte"></p><button type="button" class="ouvrir" data-titre="decouverte-titre" data-texte="decouverte-texte">Ouvrir à droite →</button></div>
+      <div class="carte" data-theme="action"><h3 id="jardin-titre">🌱 La petite action du jour</h3><p id="jardin-texte"></p><button type="button" class="ouvrir" data-titre="jardin-titre" data-texte="jardin-texte">Ouvrir à droite →</button><button type="button" class="btn-ecouter" data-ecouter="jardin-texte" aria-label="Écouter la petite action du jour"><svg class="oreille" viewBox="0 0 120 110" aria-hidden="true"><title>Oreille-papillon qui lit la fiche</title><path d="M58 48 C38 18 8 14 8 38 C8 58 34 66 56 60" fill="#ffd9b8" stroke="#e8a06a" stroke-width="5"/><path d="M62 48 C82 18 112 14 112 38 C112 58 86 66 64 60" fill="#ffd9b8" stroke="#e8a06a" stroke-width="5"/><path d="M50 42 C38 30 24 28 22 40 C21 50 36 54 50 52 M70 42 C82 30 96 28 98 40 C99 50 84 54 70 52" fill="none" stroke="#e8a06a" stroke-width="4" stroke-linecap="round"/><ellipse cx="60" cy="58" rx="17" ry="24" fill="#ffe7cf" stroke="#e8a06a" stroke-width="4"/><circle cx="53" cy="52" r="5" fill="#fff"/><circle cx="67" cy="52" r="5" fill="#fff"/><circle cx="53" cy="53" r="2.6" fill="#241a05"/><circle cx="67" cy="53" r="2.6" fill="#241a05"/><path d="M52 66 Q60 73 68 66" fill="none" stroke="#241a05" stroke-width="4" stroke-linecap="round"/><circle cx="47" cy="62" r="4" fill="#ffb3c2"/><circle cx="73" cy="62" r="4" fill="#ffb3c2"/><path d="M44 66 Q30 72 26 62 M76 66 Q90 72 94 62" fill="none" stroke="#6fe3d4" stroke-width="6" stroke-linecap="round"/><circle cx="25" cy="60" r="6" fill="#fff" stroke="#6fe3d4" stroke-width="3"/><circle cx="95" cy="60" r="6" fill="#fff" stroke="#6fe3d4" stroke-width="3"/><path d="M52 82 L50 94 M68 82 L70 94" stroke="#ff8fab" stroke-width="7" stroke-linecap="round"/><path d="M46 89 h9 M65 89 h9" stroke="#fff" stroke-width="3"/><ellipse cx="47" cy="99" rx="11" ry="6" fill="#3a86ff"/><ellipse cx="73" cy="99" rx="11" ry="6" fill="#3a86ff"/></svg><span>Écouter la fiche</span></button></div>
+      <div class="carte" data-theme="horoscope"><h3 id="horoscope-titre">⭐ L'horoscope marrant de Vesper</h3><p>Choisis ton signe. C'est un jeu pour rire, pas une vraie prédiction !</p><div class="signes" id="signes" role="group" aria-label="Choisis ton signe"></div><p id="horoscope-texte"></p><p class="horo-note">Les vacances changent selon l'endroit : demande à un grand pour être sûr.</p><button type="button" class="ouvrir" data-titre="horoscope-titre" data-texte="horoscope-texte">Ouvrir à droite →</button><button type="button" class="btn-ecouter" data-ecouter="horoscope-texte" aria-label="Écouter l'horoscope marrant"><span>👂 Écouter</span></button></div>
+      <div class="carte" data-theme="blague"><h3 id="blague-titre">La blague de Vesper</h3><p id="blague-texte"></p><button type="button" class="ouvrir" data-titre="blague-titre" data-texte="blague-texte">Ouvrir à droite →</button></div>
+      <div class="carte" data-theme="conseil"><h3 id="conseil-titre">Le petit conseil du jour</h3><p id="conseil-texte"></p><button type="button" class="ouvrir" data-titre="conseil-titre" data-texte="conseil-texte">Ouvrir à droite →</button></div>
     </section>
     <section class="histoire" id="frame-droite" aria-label="L'histoire et l'activité du jour">
       <div class="activite-droite" id="activite-droite" hidden aria-live="polite">
@@ -285,6 +295,49 @@ function attitudeDuJour(d){
   return ATTITUDES[jourAnnee(d)%ATTITUDES.length];
 }
 function dateLongue(d){return JOURS[d.getDay()]+" "+d.getDate()+" "+MOIS[d.getMonth()]+" "+d.getFullYear();}
+
+var SIGNES=[["♈","Bélier","un petit bélier qui fonce en riant"],["♉","Taureau","un taureau doux qui aime les bons goûters"],["♊","Gémeaux","deux copains qui papotent comme des oiseaux"],["♋","Cancer","un petit crabe qui garde son trésor"],["♌","Lion","un lion fier qui secoue sa crinière"],["♍","Vierge","une fée soigneuse qui range les étoiles"],["♎","Balance","une balance qui cherche le juste milieu"],["♏","Scorpion","un scorpion rigolo qui cache un secret"],["♐","Sagittaire","un archer qui vise les nuages"],["♑","Capricorne","une chèvre courageuse qui monte la montagne"],["♒","Verseau","un verseau qui verse des idées comme de l'eau claire"],["♓","Poissons","deux poissons qui dansent dans la rivière"]];
+var SAISON=[["la pomme, la poire, l'orange et le kiwi","le poireau, la carotte et le chou"],["la pomme, la poire, l'orange et le citron","le poireau, la carotte et les épinards"],["la pomme, la poire et le kiwi","la carotte, les épinards et les radis"],["la pomme et la rhubarbe","les radis, les asperges et les petits pois"],["les fraises et la rhubarbe","les petits pois, les radis et les courgettes"],["les fraises, les cerises et les abricots","la courgette, le concombre et les haricots verts"],["les abricots, les pêches, les prunes et le melon","la tomate, la courgette et le concombre"],["les pêches, les prunes, le melon et les mûres","la tomate, le maïs et les haricots verts"],["les pommes, les poires, les prunes et le raisin","la tomate, la courgette et la carotte"],["les pommes, les poires et le raisin","le potiron, la carotte et le poireau"],["les pommes, les poires et les kiwis","le potiron, le poireau et le chou"],["les pommes, les poires, les oranges et les clémentines","le poireau, la carotte et le potiron"]];
+var GOUTERS_RIGOLOS=["mange une banane comme un petit singe rigolo","mange une tartine de confiture, sans te mettre de moustache rouge","croque une pomme en faisant crac, crac, crac","bois un verre d'eau fraîche comme Lueur","goûte un kiwi, il pique un tout petit peu la langue","mange un morceau de pain avec un grand sourire"];
+var BLAGUES_HORO=["Ton étoile te fait un clin d'œil.","La lune te dit : bonjour, petit curieux !","Vesper secoue ses plumes de joie.","Une étoile filante passe : fais un vœu tout doux.","Le vent te chatouille les oreilles.","Le soleil te fait coucou derrière un nuage."];
+var THEMES_JOUR=[["🔭 Jour des découvertes","Aujourd'hui, la découverte passe en premier, comme une grande page d'almanach."],["🌱 Jour des petites actions","Aujourd'hui, on commence par faire quelque chose avec ses mains."],["⭐ Jour des étoiles","Aujourd'hui, l'horoscope marrant passe en premier, pour rire."],["😂 Jour des blagues","Aujourd'hui, on commence par rire, comme dans les almanachs d'autrefois."],["🦉 Jour des conseils de Vesper","Aujourd'hui, le petit conseil de Vesper ouvre la page."]];
+var signeChoisi=0;
+try{signeChoisi=parseInt(localStorage.getItem("vesper-signe")||"0",10)||0;}catch(e){}
+if(signeChoisi<0||signeChoisi>11)signeChoisi=0;
+function vacancesOuEcole(d){
+  var m=d.getMonth(),j=d.getDate(),jour=d.getDay();
+  var vacances=(m===6||m===7)||(m===11&&j>=20)||(m===0&&j<=4)||(m===9&&j>=24)||(m===10&&j<=3)||(m===1&&j>=14)||(m===2&&j<=3)||(m===3&&j>=11)||(m===4&&j<=4);
+  if(vacances)return "C'est les vacances, ou presque : profite, joue, repose-toi.";
+  if(jour===0||jour===6)return "C'est le week-end : pas d'école aujourd'hui, youpi !";
+  if(jour===3)return "C'est mercredi : école le matin pour beaucoup d'enfants, puis le goûter !";
+  return "C'est un jour d'école : cartable, copains et nouvelles découvertes.";
+}
+function texteHoroscope(d,n){
+  var s=SIGNES[signeChoisi], saison=SAISON[d.getMonth()];
+  return s[0]+" "+s[1]+" : tu es "+s[2]+". "+BLAGUES_HORO[(n+signeChoisi)%BLAGUES_HORO.length]+" Aujourd'hui, "+GOUTERS_RIGOLOS[(n+signeChoisi*2)%GOUTERS_RIGOLOS.length]+". Fruits de saison : "+saison[0]+". Légumes de saison : "+saison[1]+". "+vacancesOuEcole(d);
+}
+function construireSignes(d,n){
+  var boite=document.getElementById("signes"); boite.innerHTML="";
+  SIGNES.forEach(function(s,i){
+    var b=document.createElement("button"); b.type="button"; b.textContent=s[0]+" "+s[1];
+    if(i===signeChoisi)b.className="choisi";
+    b.setAttribute("aria-pressed",i===signeChoisi?"true":"false");
+    b.addEventListener("click",function(){signeChoisi=i;try{localStorage.setItem("vesper-signe",String(i));}catch(e){} construireSignes(choisi,jourAnnee(choisi));});
+    boite.appendChild(b);
+  });
+  document.getElementById("horoscope-texte").textContent=texteHoroscope(d,n);
+}
+function varierPagination(n){
+  var ordre=["decouverte","action","horoscope","blague","conseil"];
+  var debut=n%ordre.length, rotation=ordre.slice(debut).concat(ordre.slice(0,debut));
+  var parent=document.querySelector(".ephemeride");
+  rotation.forEach(function(nom){
+    var carte=parent.querySelector('[data-theme="'+nom+'"]');
+    if(carte)parent.appendChild(carte);
+  });
+  var theme=THEMES_JOUR[debut];
+  document.getElementById("theme-jour").innerHTML="<strong>"+theme[0]+"</strong><br>"+theme[1]+" Les thèmes changent de place, comme dans les vieux almanachs.";
+}
 var choisi=new Date(); choisi.setHours(12,0,0,0);
 var aujourdhui=new Date(); aujourdhui.setHours(12,0,0,0);
 function afficher(){
@@ -310,6 +363,8 @@ function afficher(){
   else{document.getElementById("jardin-titre").textContent="🌱 La petite action du jour";document.getElementById("jardin-texte").textContent=JARDIN[n%JARDIN.length];}
   document.getElementById("blague-texte").textContent=BLAGUES[n%BLAGUES.length];
   document.getElementById("conseil-texte").textContent=CONSEILS[n%CONSEILS.length];
+  construireSignes(d,n);
+  varierPagination(n);
   var att=attitudeDuJour(d);
   document.getElementById("vesper-img").src="images/"+att+".jpg";
   document.getElementById("vesper-mot").textContent=MOTS_VESPER[att]||"";
