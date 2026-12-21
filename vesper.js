@@ -75,7 +75,7 @@ hi:{hello:"नमस्ते! मैं Vesper हूँ। जब छोटी
 "आज रात तारों को देखो। नमक का तारा Vesper तुम्हारी रक्षा करता है।"]}
 };
 
-var MOODS=["vesper-danse","vesper-vole","vesper-bulles","vesper-livre","vesper-banane","vesper-pomme","vesper-kiwi","vesper-lit"];
+var MOODS=["vesper-danse","vesper-vole","vesper-bulles","vesper-livre","vesper-banane","vesper-pomme","vesper-kiwi","vesper-lit","vesper-cartable","vesper-vacances","vesper-camarades","vesper-siffle","vesper-arbre","vesper-voyage"];
 var FUN={
 fr:["Je danse ! Bouger ton corps te donne de l'énergie et de la joie.","Je vole vers la lune ! Rêver grand, c'est déjà voyager.","Des bulles ! Elles sont faites d'eau et d'air, deux trésors de la Terre.","J'ouvre un livre : chaque page est une porte vers un nouveau monde.","Miam, une banane ! Elle me donne de l'énergie, avec du potassium pour mes muscles.","Croque une pomme ! Ses fibres aident mon ventre à bien travailler.","Un kiwi ! Plein de vitamine C pour rester fort et en forme.","Sur le ventre, dans mon lit... Bien dormir aide ton cerveau à grandir."],
 en:["I am dancing! Moving your body gives you energy and joy.","I fly to the moon! Dreaming big is already travelling.","Bubbles! They are made of water and air, two treasures of the Earth.","I open a book: every page is a door to a new world.","Yum, a banana! It gives me energy, with potassium for my muscles.","Crunch an apple! Its fibre helps my tummy work well.","A kiwi! Full of vitamin C to stay strong and fit.","On my belly, in my bed... Sleeping well helps your brain grow."],
@@ -84,8 +84,41 @@ zh:["我在跳舞！活动身体能给你能量和快乐。","我飞向月亮！
 pt:["Estou a dançar! Mexer o corpo dá-te energia e alegria.","Voo para a lua! Sonhar em grande já é viajar.","Bolhas! São feitas de água e ar, dois tesouros da Terra.","Abro um livro: cada página é uma porta para um mundo novo.","Mmm, uma banana! Dá-me energia, com potássio para os meus músculos.","Trinca uma maçã! As suas fibras ajudam a minha barriga a trabalhar bem.","Um kiwi! Cheio de vitamina C para ficar forte e em forma.","De barriga para baixo, na minha cama... Dormir bem ajuda o teu cérebro a crescer."],
 ru:["Я танцую! Движение даёт тебе энергию и радость.","Я лечу к луне! Мечтать о большом — уже путешествовать.","Пузыри! Они сделаны из воды и воздуха, двух сокровищ Земли.","Я открываю книгу: каждая страница — дверь в новый мир.","Ммм, банан! Он даёт мне энергию и калий для мышц.","Откуси яблоко! Его клетчатка помогает моему животику хорошо работать.","Киви! Полно витамина C, чтобы быть сильным и бодрым.","На животе, в моей кроватке... Хороший сон помогает твоему мозгу расти."],
 hi:["मैं नाच रहा हूँ! शरीर हिलाने से ऊर्जा और खुशी मिलती है।","मैं चाँद की ओर उड़ता हूँ! बड़ा सपना देखना ही यात्रा है।","बुलबुले! ये पानी और हवा से बने हैं, धरती के दो ख़ज़ाने।","मैं किताब खोलता हूँ: हर पन्ना एक नई दुनिया का दरवाज़ा है।","वाह, केला! यह मुझे ऊर्जा देता है, मांसपेशियों के लिए पोटैशियम के साथ।","सेब खाओ! इसके रेशे मेरे पेट को अच्छा काम करने में मदद करते हैं।","कीवी! विटामिन C से भरपूर, मज़बूत और तंदुरुस्त रहने के लिए।","पेट के बल, अपने बिस्तर पर... अच्छी नींद तुम्हारे दिमाग़ को बढ़ने में मदद करती है।"]};
-function playlist(l){var out=[],d=TIPS[l]||TIPS.fr,f=FUN[l]||FUN.fr;d.tips.forEach(function(t,i){out.push({img:MOODS[i%MOODS.length],text:t});if(f[i])out.push({img:MOODS[i],text:f[i]});});return out;}
-var lang="fr",idx=0,open=false,episodeTip=null;
+
+var FUN2={
+fr:["Mon cartable est prêt ! Apprendre chaque jour fait grandir ton cerveau.","En vacances ! Se reposer, c'est aussi prendre soin de soi.","Avec mes camarades, on rit et on apprend ensemble.","Je siffle une petite chanson : la musique rend le cœur léger.","Je grimpe dans l'arbre ! Les arbres nous donnent de l'air pur.","Je voyage avec ma carte : le monde est plein de merveilles à découvrir."],
+en:["My school bag is ready! Learning every day helps your brain grow.","On holiday! Resting is also taking care of yourself.","With my friends, we laugh and learn together.","I whistle a little song: music makes the heart light.","I climb the tree! Trees give us clean air.","I travel with my map: the world is full of wonders to discover."],
+es:["¡Mi mochila está lista! Aprender cada día hace crecer tu cerebro.","¡De vacaciones! Descansar también es cuidarse.","Con mis amigos, reímos y aprendemos juntos.","Silbo una cancioncita: la música alegra el corazón.","¡Subo al árbol! Los árboles nos dan aire puro.","Viajo con mi mapa: el mundo está lleno de maravillas por descubrir."],
+zh:["我的书包准备好了！每天学习让大脑成长。","度假啦！休息也是照顾自己。","和朋友们在一起，我们一起笑、一起学。","我吹一首小曲：音乐让心情变轻。","我爬上树！树木给我们清新的空气。","我带着地图旅行：世界充满值得发现的奇迹。"],
+pt:["A minha mochila está pronta! Aprender todos os dias faz crescer o cérebro.","De férias! Descansar também é cuidar de ti.","Com os meus amigos, rimos e aprendemos juntos.","Assobio uma cançãozinha: a música torna o coração leve.","Subo à árvore! As árvores dão-nos ar puro.","Viajo com o meu mapa: o mundo está cheio de maravilhas para descobrir."],
+ru:["Мой рюкзак готов! Учиться каждый день — значит помогать мозгу расти.","Каникулы! Отдыхать — тоже заботиться о себе.","С друзьями мы смеёмся и учимся вместе.","Я насвистываю песенку: музыка делает сердце лёгким.","Я залезаю на дерево! Деревья дают нам чистый воздух.","Я путешествую с картой: мир полон чудес, которые можно открыть."],
+hi:["मेरा बस्ता तैयार है! हर दिन सीखने से दिमाग़ बढ़ता है।","छुट्टियों पर! आराम करना भी अपनी देखभाल है।","दोस्तों के साथ हम हँसते हैं और साथ सीखते हैं।","मैं छोटा गाना सीटी बजाता हूँ: संगीत दिल को हल्का करता है।","मैं पेड़ पर चढ़ता हूँ! पेड़ हमें साफ़ हवा देते हैं।","मैं नक्शे के साथ यात्रा करता हूँ: दुनिया खोजने लायक अजूबों से भरी है।"]};
+var SPECIAL={
+fr:{noel:"Joyeux Noël ! Je suis Vesper Père Noël : le plus beau cadeau, c'est de partager.",valentin:"Joyeuse Saint-Valentin ! Un cœur plein d'amour pour toi et tes amis."},
+en:{noel:"Merry Christmas! I am Father Christmas Vesper: the best gift is sharing.",valentin:"Happy Valentine's Day! A heart full of love for you and your friends."},
+es:{noel:"¡Feliz Navidad! Soy Vesper Papá Noel: el mejor regalo es compartir.",valentin:"¡Feliz San Valentín! Un corazón lleno de amor para ti y tus amigos."},
+zh:{noel:"圣诞快乐！我是圣诞老人 Vesper：最好的礼物是分享。",valentin:"情人节快乐！一颗充满爱的心送给你和你的朋友。"},
+pt:{noel:"Feliz Natal! Sou a Vesper Pai Natal: o melhor presente é partilhar.",valentin:"Feliz Dia dos Namorados! Um coração cheio de amor para ti e os teus amigos."},
+ru:{noel:"С Рождеством! Я Vesper Дед Мороз: лучший подарок — делиться.",valentin:"С Днём святого Валентина! Сердце, полное любви, для тебя и твоих друзей."},
+hi:{noel:"क्रिसमस मुबारक! मैं सांता Vesper हूँ: सबसे अच्छा उपहार है बाँटना।",valentin:"वैलेंटाइन दिवस मुबारक! तुम्हारे और तुम्हारे दोस्तों के लिए प्यार से भरा दिल।"}};
+var JOKES={
+fr:["Blague du jour : que dit un hibou quand il a faim ? J'ai un petit creux... de souris !","Blague du jour : pourquoi les poissons n'aiment pas l'ordinateur ? À cause de la souris !","Blague du jour : que fait une étoile quand elle est fatiguée ? Elle se couche dans le ciel.","Blague du jour : quel est le fruit préféré des hiboux ? La pomme... de pin !","Blague du jour : pourquoi la lune ne mange-t-elle jamais ? Parce qu'elle est déjà pleine.","Blague du jour : que dit la goutte d'eau à la pluie ? On se retrouve dans la rivière !","Blague du jour : quel arbre peut tenir dans ta main ? Un palmier... en miniature !","Blague du jour : pourquoi les livres ne se perdent-ils jamais ? Ils ont toujours une page de garde.","Blague du jour : que dit le vent à la feuille ? Accroche-toi, on voyage !","Blague du jour : quel est le comble pour un hibou ? Avoir peur du noir !"],
+en:["Joke of the day: what does an owl say when hungry? I could eat a little mouse!","Joke of the day: why do fish dislike computers? Because of the mouse!","Joke of the day: what does a tired star do? It goes to bed in the sky.","Joke of the day: what is an owl's favourite fruit? A pine-apple!","Joke of the day: why does the moon never eat? Because it is already full.","Joke of the day: what does a drop say to the rain? See you in the river!","Joke of the day: why do books never get lost? They always have a cover page.","Joke of the day: what does the wind say to the leaf? Hold on, we are travelling!","Joke of the day: what is the worst thing for an owl? Being afraid of the dark!","Joke of the day: why do bananas wear sunscreen? So they do not peel!"],
+es:["Chiste del día: ¿qué dice un búho con hambre? ¡Me comería un ratoncito!","Chiste del día: ¿por qué a los peces no les gusta el ordenador? ¡Por el ratón!","Chiste del día: ¿qué hace una estrella cansada? Se acuesta en el cielo.","Chiste del día: ¿por qué la luna nunca come? Porque ya está llena.","Chiste del día: ¿qué le dice la gota a la lluvia? ¡Nos vemos en el río!","Chiste del día: ¿qué le dice el viento a la hoja? ¡Agárrate, viajamos!","Chiste del día: ¿qué es lo peor para un búho? ¡Tener miedo a la oscuridad!","Chiste del día: ¿por qué los plátanos usan crema solar? ¡Para no pelarse!","Chiste del día: ¿qué hace un libro en la playa? Lee entre olas.","Chiste del día: ¿cuál es la fruta favorita del búho? ¡La piña del pino!"],
+zh:["今日笑话：猫头鹰饿了说什么？我想吃一只小老鼠！","今日笑话：鱼为什么不喜欢电脑？因为有鼠标！","今日笑话：星星累了怎么办？它在天上睡觉。","今日笑话：月亮为什么从不吃饭？因为它已经满了。","今日笑话：水滴对雨说什么？河里见！","今日笑话：风对叶子说什么？抓紧，我们去旅行！","今日笑话：猫头鹰最怕什么？怕黑！","今日笑话：香蕉为什么涂防晒霜？怕晒脱皮！","今日笑话：书为什么从不迷路？因为它有封面。","今日笑话：什么树能放在手里？小小的棕榈树！"],
+pt:["Piada do dia: o que diz uma coruja com fome? Comia um ratinho!","Piada do dia: porque é que os peixes não gostam do computador? Por causa do rato!","Piada do dia: o que faz uma estrela cansada? Deita-se no céu.","Piada do dia: porque é que a lua nunca come? Porque já está cheia.","Piada do dia: o que diz a gota à chuva? Vemo-nos no rio!","Piada do dia: o que diz o vento à folha? Agarra-te, vamos viajar!","Piada do dia: qual é o pior para uma coruja? Ter medo do escuro!","Piada do dia: porque é que as bananas usam protetor solar? Para não descascar!","Piada do dia: porque é que os livros nunca se perdem? Têm sempre capa.","Piada do dia: qual é a fruta preferida da coruja? A pinha!"],
+ru:["Шутка дня: что говорит голодная сова? Я бы съела мышку!","Шутка дня: почему рыбы не любят компьютер? Из-за мышки!","Шутка дня: что делает уставшая звезда? Ложится спать в небе.","Шутка дня: почему луна никогда не ест? Она уже полная.","Шутка дня: что капля говорит дождю? Встретимся в реке!","Шутка дня: что ветер говорит листу? Держись, мы путешествуем!","Шутка дня: что хуже всего для совы? Бояться темноты!","Шутка дня: почему бананы мажутся кремом от солнца? Чтобы не облезть!","Шутка дня: почему книги никогда не теряются? У них всегда есть обложка.","Шутка дня: какой любимый фрукт у совы? Сосновая шишка!"],
+hi:["आज का मज़ाक: भूखा उल्लू क्या कहता है? मुझे एक छोटा चूहा खाना है!","आज का मज़ाक: मछलियों को कंप्यूटर क्यों पसंद नहीं? माउस की वजह से!","आज का मज़ाक: थका तारा क्या करता है? आसमान में सो जाता है।","आज का मज़ाक: चाँद कभी खाना क्यों नहीं खाता? क्योंकि वह पहले से भरा है।","आज का मज़ाक: बूंद बारिश से क्या कहती है? नदी में मिलते हैं!","आज का मज़ाक: हवा पत्ते से क्या कहती है? पकड़ो, हम यात्रा पर हैं!","आज का मज़ाक: उल्लू के लिए सबसे बुरा क्या है? अंधेरे से डरना!","आज का मज़ाक: केले सनस्क्रीन क्यों लगाते हैं? छिलने से बचने के लिए!","आज का मज़ाक: किताबें कभी खोती क्यों नहीं? उनका हमेशा कवर होता है।","आज का मज़ाक: उल्लू का पसंदीदा फल कौन सा है? चीड़ का फल!"]};
+function dailyItem(l){
+  var now=new Date(),m=now.getMonth()+1,d=now.getDate(),sp=SPECIAL[l]||SPECIAL.fr;
+  if(m===12&&(d===24||d===25))return{img:"vesper-noel",text:sp.noel};
+  if(m===2&&d===14)return{img:"vesper-valentin",text:sp.valentin};
+  var day=Math.floor(Date.UTC(now.getFullYear(),now.getMonth(),d)/86400000);
+  var jokes=JOKES[l]||JOKES.fr;
+  return{img:MOODS[Math.abs(day)%MOODS.length],text:jokes[Math.abs(day)%jokes.length]};
+}
+function playlist(l){var out=[],d=TIPS[l]||TIPS.fr,f=FUN[l]||FUN.fr;d.tips.forEach(function(t,i){out.push({img:MOODS[i%MOODS.length],text:t});if(f[i])out.push({img:MOODS[i],text:f[i]});});(FUN2[l]||FUN2.fr).forEach(function(t,i){out.push({img:MOODS[8+i],text:t});});return out;}
+var lang="fr",idx=0,open=false,episodeTip=null,shownDaily=false;
 try{lang=localStorage.getItem("villa-lang")||"fr";}catch(e){}
 if(!TIPS[lang])lang="fr";
 var css=".vesper-wrap{position:fixed;right:14px;bottom:14px;z-index:60;display:flex;flex-direction:column;align-items:flex-end;gap:10px;font-family:'Nunito',system-ui,sans-serif}"
@@ -115,7 +148,7 @@ function render(msg){
 }
 function show(msg){open=true;bulle.hidden=false;owl.setAttribute("aria-expanded","true");render(msg);}
 function hide(){open=false;bulle.hidden=true;owl.setAttribute("aria-expanded","false");}
-owl.addEventListener("click",function(){ if(open){hide();}else{show(episodeTip!=null?playlist(lang)[episodeTip%playlist(lang).length]:null);} });
+owl.addEventListener("click",function(){ if(open){hide();}else if(!shownDaily){shownDaily=true;show(dailyItem(lang));}else{show(episodeTip!=null?playlist(lang)[episodeTip%playlist(lang).length]:null);} });
 more.addEventListener("click",function(){ var pl=playlist(lang); idx=(idx+1)%pl.length; render(pl[idx]); });
 close.addEventListener("click",hide);
 document.querySelectorAll(".langue-bouton").forEach(function(b){
@@ -133,5 +166,5 @@ if("IntersectionObserver" in window){
   },{rootMargin:"-40% 0px -40% 0px"});
   document.querySelectorAll("section.episode").forEach(function(s){obs.observe(s);});
 }
-render();
+img.src="images/"+dailyItem(lang).img+".jpg";render();
 })();
