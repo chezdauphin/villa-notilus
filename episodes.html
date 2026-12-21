@@ -6,41 +6,38 @@
 <title>Les épisodes — L'Odyssée de Théo et Mete — Villa Notilus</title>
 <meta name="description" content="Les épisodes de L'Odyssée de Théo et Mete au pays des Éthers de la création, avec leurs images.">
 <style>
-:root{--nuit:#0b1026;--nuit2:#141a3d;--or:#f5c86b;--violet:#9b7bff;--turquoise:#6fe3d4;--texte:#fff7e8;--doux:#d9d2ff}
+:root{--nuit:#0b1026;--or:#f5c86b;--violet:#9b7bff;--turquoise:#6fe3d4;--texte:#fff7e8;--doux:#c9c2ec}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;font-family:Georgia,'Times New Roman',serif;background:radial-gradient(1200px 650px at 50% -10%,#2c2c72 0%,var(--nuit) 62%);color:var(--texte);min-height:100vh}
-.etoiles{position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(2px 2px at 18% 28%,#ffffff88,transparent),radial-gradient(1.5px 1.5px at 72% 18%,#ffffff99,transparent),radial-gradient(2px 2px at 86% 58%,#ffe9b8aa,transparent),radial-gradient(1.5px 1.5px at 42% 74%,#ffffff77,transparent),radial-gradient(2px 2px at 9% 86%,#cfefff88,transparent),radial-gradient(1.5px 1.5px at 58% 42%,#e6ddff88,transparent)}
-main{position:relative;max-width:880px;margin:0 auto;padding:34px 18px 90px}
-.lune{text-align:center;font-size:56px;line-height:1;margin-top:10px}
-h1{text-align:center;font-size:clamp(30px,7vw,44px);color:var(--or);font-weight:normal;margin:14px 0 8px;letter-spacing:.5px}
-.sous{text-align:center;font-size:18px;line-height:1.5;color:var(--doux);font-style:italic;margin:0 auto 26px;max-width:640px}
-.retour{text-align:center;margin:22px 0}
-.retour a{display:inline-flex;align-items:center;min-height:54px;border:1px solid var(--or);color:var(--or);background:#f5c86b14;border-radius:999px;padding:11px 26px;font-size:17px;text-decoration:none}
-.retour a:active,.sommaire a:active,.nav a:active{background:#f5c86b33}
-.sommaire{background:linear-gradient(180deg,#ffffff14,#ffffff08);border:1px solid #ffffff2e;border-radius:24px;padding:26px 20px 18px;margin:34px 0 10px;box-shadow:0 18px 44px #00000055}
-.sommaire h2{text-align:center;color:var(--turquoise);font-weight:normal;font-size:24px;margin:0 0 6px}
-.sommaire .aide{text-align:center;color:var(--doux);font-size:16px;margin:0 0 18px}
-.sommaire ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr;gap:10px}
-@media(min-width:640px){.sommaire ol{grid-template-columns:1fr 1fr}}
-.sommaire a{display:flex;align-items:center;gap:14px;min-height:56px;padding:10px 16px;border:1px solid #ffffff22;border-radius:16px;background:#0b102655;color:var(--texte);text-decoration:none;font-size:17px;line-height:1.35}
-.sommaire .num{flex:0 0 auto;width:38px;height:38px;border-radius:50%;border:1px solid var(--or);color:var(--or);display:flex;align-items:center;justify-content:center;font-size:17px}
-.episode{scroll-margin-top:22px;background:linear-gradient(180deg,var(--nuit2),#10142f);border:1px solid #f5c86b3d;border-radius:28px;padding:30px 20px 24px;margin:44px 0;box-shadow:0 22px 54px #00000066}
-@media(min-width:640px){.episode{padding:38px 36px 30px}}
-.badge{text-align:center;margin:0 0 10px}
-.badge span{display:inline-block;border:1px solid var(--turquoise);color:var(--turquoise);border-radius:999px;padding:6px 20px;font-size:16px;letter-spacing:2px;text-transform:uppercase}
-.episode h2{color:var(--or);font-weight:normal;font-size:clamp(24px,5.5vw,32px);line-height:1.25;margin:0 0 22px;text-align:center}
-.episode figure{margin:0;text-align:center}
-.episode img{display:block;width:100%;max-width:760px;height:auto;margin:0 auto;border-radius:20px;border:1px solid #ffffff30;box-shadow:0 16px 40px #00000088}
-.encart{background:#ffffff0f;border:1px solid #ffffff24;border-radius:20px;padding:24px 22px;margin:26px auto 6px;max-width:760px}
-.encart p{font-size:18px;line-height:1.75;margin:0;text-align:left}
-.page-num{text-align:center;color:#bdb6e6;font-size:16px;margin:18px 0 4px}
-.nav{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:20px 0 4px}
-.nav a{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:12px 22px;border-radius:999px;border:1px solid var(--or);color:var(--or);background:#f5c86b12;text-decoration:none;font-size:17px}
-.nav a.sommaire-lien{border-color:var(--violet);color:#cfc2ff;background:#9b7bff14}
-.nav .desactive{display:inline-flex;align-items:center;min-height:54px;padding:12px 22px;border-radius:999px;border:1px solid #ffffff22;color:#8f89b8;font-size:17px}
-.separateur{text-align:center;color:var(--or);font-size:20px;letter-spacing:10px;margin:6px 0 -18px;opacity:.8}
-footer{text-align:center;margin-top:52px;color:#bdb6e6;font-size:16px;line-height:1.6}
+.etoiles{position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(2px 2px at 18% 28%,#ffffff77,transparent),radial-gradient(1.5px 1.5px at 72% 18%,#ffffff88,transparent),radial-gradient(2px 2px at 86% 58%,#ffe9b899,transparent),radial-gradient(1.5px 1.5px at 42% 74%,#ffffff66,transparent),radial-gradient(2px 2px at 9% 86%,#cfefff77,transparent)}
+main{position:relative;max-width:820px;margin:0 auto;padding:30px 20px 80px}
+.retour{text-align:center;margin:18px 0}
+.retour a{display:inline-flex;align-items:center;min-height:48px;color:var(--or);font-size:17px;text-decoration:none;border-bottom:1px solid #f5c86b66;padding:8px 4px}
+.lune{text-align:center;font-size:46px;line-height:1;margin-top:8px}
+h1{text-align:center;font-size:clamp(30px,7vw,44px);color:var(--or);font-weight:normal;margin:12px 0 6px}
+.sous{text-align:center;font-size:17px;line-height:1.55;color:var(--doux);font-style:italic;margin:0 auto 8px;max-width:600px}
+.sommaire{margin:36px auto 6px;max-width:680px}
+.sommaire h2{text-align:center;color:var(--turquoise);font-weight:normal;font-size:23px;margin:0 0 4px}
+.sommaire .aide{text-align:center;color:var(--doux);font-size:15px;margin:0 0 14px}
+.sommaire ol{list-style:none;margin:0;padding:0}
+.sommaire li{display:flex;align-items:center;gap:14px;padding:11px 4px;border-bottom:1px solid #ffffff1c}
+.sommaire .num{flex:0 0 auto;color:var(--turquoise);font-size:14px;letter-spacing:1px;min-width:30px;text-align:right}
+.sommaire .titre{flex:1;font-size:17px;line-height:1.35}
+.sommaire a.lire{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 24px;border-radius:999px;background:var(--or);color:#241a05;font-size:16px;font-weight:bold;text-decoration:none;box-shadow:0 6px 18px #f5c86b44}
+.sommaire a.lire:active{background:#ffd98f}
+.episode{scroll-margin-top:18px;margin:64px auto 0;max-width:760px}
+.numero{color:var(--turquoise);font-size:14px;letter-spacing:3px;text-transform:uppercase;margin:0 0 12px}
+.episode figure{margin:0}
+.episode img{display:block;width:100%;height:auto;border-radius:10px;box-shadow:0 14px 36px #00000077}
+.episode h2{color:var(--or);font-weight:normal;font-size:clamp(27px,6vw,36px);line-height:1.2;margin:22px 0 12px}
+.description{font-size:17px;line-height:1.7;color:#f3ecdd;margin:0;max-width:620px}
+.nav{display:flex;flex-wrap:wrap;gap:8px 26px;margin:24px 0 0;font-size:16px}
+.nav a{color:var(--or);text-decoration:none;padding:10px 2px;border-bottom:1px solid #f5c86b55}
+.nav a.sommaire-lien{color:#cfc2ff;border-bottom-color:#9b7bff55}
+.nav .desactive{color:#8f89b8;padding:10px 2px}
+.separateur{text-align:center;color:#f5c86b99;font-size:16px;letter-spacing:12px;margin:56px 0 -30px}
+footer{text-align:center;margin-top:60px;color:#bdb6e6;font-size:15px}
 </style>
 </head>
 <body>
@@ -52,267 +49,241 @@ footer{text-align:center;margin-top:52px;color:#bdb6e6;font-size:16px;line-heigh
 <p class="sous">L'Odyssée de Théo et Mete au pays des Éthers de la création</p>
 <nav class="sommaire" id="sommaire" aria-label="Sommaire des épisodes">
 <h2>✦ Sommaire ✦</h2>
-<p class="aide">Touche un épisode pour y aller directement.</p>
+<p class="aide">Choisis un épisode et touche « Lire ».</p>
 <ol>
-<li><a href="#episode-1"><span class="num">1</span><span>La goutte qui ne tombait pas</span></a></li>
-<li><a href="#episode-2"><span class="num">2</span><span>Bonjour, je m&#x27;appelle Lueur</span></a></li>
-<li><a href="#episode-3"><span class="num">3</span><span>Le souvenir de Lueur</span></a></li>
-<li><a href="#episode-4"><span class="num">4</span><span>Le deuxième souvenir</span></a></li>
-<li><a href="#episode-5"><span class="num">5</span><span>La carte de plume</span></a></li>
-<li><a href="#episode-6"><span class="num">6</span><span>Aspirés par la carte !</span></a></li>
-<li><a href="#episode-7"><span class="num">7</span><span>L&#x27;arbre creux</span></a></li>
-<li><a href="#episode-8"><span class="num">8</span><span>Le cœur du cristal</span></a></li>
-<li><a href="#episode-9"><span class="num">9</span><span>Le cristal violet</span></a></li>
-<li><a href="#episode-10"><span class="num">10</span><span>La voix violette</span></a></li>
-<li><a href="#episode-11"><span class="num">11</span><span>On arrive !</span></a></li>
-<li><a href="#episode-12"><span class="num">12</span><span>Le pont de vent</span></a></li>
-<li><a href="#episode-13"><span class="num">13</span><span>Violette</span></a></li>
-<li><a href="#episode-14"><span class="num">14</span><span>Les trois portes</span></a></li>
-<li><a href="#episode-15"><span class="num">15</span><span>La porte de pluie</span></a></li>
-<li><a href="#episode-16"><span class="num">16</span><span>La rivière suspendue</span></a></li>
-<li><a href="#episode-17"><span class="num">17</span><span>Le poisson d&#x27;étoiles</span></a></li>
-<li><a href="#episode-18"><span class="num">18</span><span>L&#x27;île que le vent a réveillée</span></a></li>
-<li><a href="#episode-19"><span class="num">19</span><span>La bibliothèque du savoir</span></a></li>
-<li><a href="#episode-20"><span class="num">20</span><span>Le chant d&#x27;Elif</span></a></li>
-<li><a href="#episode-21"><span class="num">21</span><span>Le fil cassé</span></a></li>
-<li><a href="#episode-22"><span class="num">22</span><span>Le nœud en cœur</span></a></li>
-<li><a href="#episode-23"><span class="num">23</span><span>Le cœur qui bat</span></a></li>
-<li><a href="#episode-24"><span class="num">24</span><span>Le grain de sable</span></a></li>
-<li><a href="#episode-25"><span class="num">25</span><span>Les clés choisissent</span></a></li>
-<li><a href="#episode-26"><span class="num">26</span><span>La porte des Éthers</span></a></li>
+<li><span class="num">1</span><span class="titre">La goutte qui ne tombait pas</span><a class="lire" href="#episode-1">Lire</a></li>
+<li><span class="num">2</span><span class="titre">Bonjour, je m&#x27;appelle Lueur</span><a class="lire" href="#episode-2">Lire</a></li>
+<li><span class="num">3</span><span class="titre">Le souvenir de Lueur</span><a class="lire" href="#episode-3">Lire</a></li>
+<li><span class="num">4</span><span class="titre">Le deuxième souvenir</span><a class="lire" href="#episode-4">Lire</a></li>
+<li><span class="num">5</span><span class="titre">La carte de plume</span><a class="lire" href="#episode-5">Lire</a></li>
+<li><span class="num">6</span><span class="titre">Aspirés par la carte !</span><a class="lire" href="#episode-6">Lire</a></li>
+<li><span class="num">7</span><span class="titre">L&#x27;arbre creux</span><a class="lire" href="#episode-7">Lire</a></li>
+<li><span class="num">8</span><span class="titre">Le cœur du cristal</span><a class="lire" href="#episode-8">Lire</a></li>
+<li><span class="num">9</span><span class="titre">Le cristal violet</span><a class="lire" href="#episode-9">Lire</a></li>
+<li><span class="num">10</span><span class="titre">La voix violette</span><a class="lire" href="#episode-10">Lire</a></li>
+<li><span class="num">11</span><span class="titre">On arrive !</span><a class="lire" href="#episode-11">Lire</a></li>
+<li><span class="num">12</span><span class="titre">Le pont de vent</span><a class="lire" href="#episode-12">Lire</a></li>
+<li><span class="num">13</span><span class="titre">Violette</span><a class="lire" href="#episode-13">Lire</a></li>
+<li><span class="num">14</span><span class="titre">Les trois portes</span><a class="lire" href="#episode-14">Lire</a></li>
+<li><span class="num">15</span><span class="titre">La porte de pluie</span><a class="lire" href="#episode-15">Lire</a></li>
+<li><span class="num">16</span><span class="titre">La rivière suspendue</span><a class="lire" href="#episode-16">Lire</a></li>
+<li><span class="num">17</span><span class="titre">Le poisson d&#x27;étoiles</span><a class="lire" href="#episode-17">Lire</a></li>
+<li><span class="num">18</span><span class="titre">L&#x27;île que le vent a réveillée</span><a class="lire" href="#episode-18">Lire</a></li>
+<li><span class="num">19</span><span class="titre">La bibliothèque du savoir</span><a class="lire" href="#episode-19">Lire</a></li>
+<li><span class="num">20</span><span class="titre">Le chant d&#x27;Elif</span><a class="lire" href="#episode-20">Lire</a></li>
+<li><span class="num">21</span><span class="titre">Le fil cassé</span><a class="lire" href="#episode-21">Lire</a></li>
+<li><span class="num">22</span><span class="titre">Le nœud en cœur</span><a class="lire" href="#episode-22">Lire</a></li>
+<li><span class="num">23</span><span class="titre">Le cœur qui bat</span><a class="lire" href="#episode-23">Lire</a></li>
+<li><span class="num">24</span><span class="titre">Le grain de sable</span><a class="lire" href="#episode-24">Lire</a></li>
+<li><span class="num">25</span><span class="titre">Les clés choisissent</span><a class="lire" href="#episode-25">Lire</a></li>
+<li><span class="num">26</span><span class="titre">La porte des Éthers</span><a class="lire" href="#episode-26">Lire</a></li>
 </ol>
 </nav>
 <section class="episode" id="episode-1">
-<p class="badge"><span>Épisode 1</span></p>
-<h2>La goutte qui ne tombait pas</h2>
+<p class="numero">Épisode 1</p>
 <figure><img src="images/episode-01.jpg" alt="Épisode 1 : La goutte qui ne tombait pas" loading="lazy"></figure>
-<div class="encart"><p>Sur un îlot de nuage, Théo et Mete tiennent le cristal de pluie pour la première fois. Toutes les gouttes s&#x27;arrêtent en plein ciel, sauf une, qui brille plus fort que les autres au-dessus du bassin. Le grand albatros observe, pas surpris du tout.</p></div>
-<p class="page-num">— 1 —</p>
+<h2>La goutte qui ne tombait pas</h2>
+<p class="description">Sur un îlot de nuage, Théo et Mete tiennent le cristal de pluie pour la première fois. Toutes les gouttes s&#x27;arrêtent en plein ciel, sauf une, qui brille plus fort que les autres au-dessus du bassin. Le grand albatros observe, pas surpris du tout.</p>
 <nav class="nav" aria-label="Navigation épisode 1"><span class="desactive">← Début</span><a class="sommaire-lien" href="#sommaire">Sommaire</a><a href="#episode-2">Épisode 2 →</a></nav>
 </section>
 <div class="separateur">✦ ✦ ✦</div>
 <section class="episode" id="episode-2">
-<p class="badge"><span>Épisode 2</span></p>
-<h2>Bonjour, je m&#x27;appelle Lueur</h2>
+<p class="numero">Épisode 2</p>
 <figure><img src="images/episode-02.jpg" alt="Épisode 2 : Bonjour, je m&#x27;appelle Lueur" loading="lazy"></figure>
-<div class="encart"><p>La goutte suspendue se met à parler. Elle s&#x27;appelle Lueur et attend depuis cent ans que Théo et Mete tiennent le cristal à deux.</p></div>
-<p class="page-num">— 2 —</p>
+<h2>Bonjour, je m&#x27;appelle Lueur</h2>
+<p class="description">La goutte suspendue se met à parler. Elle s&#x27;appelle Lueur et attend depuis cent ans que Théo et Mete tiennent le cristal à deux.</p>
 <nav class="nav" aria-label="Navigation épisode 2"><a href="#episode-1">← Épisode 1</a><a class="sommaire-lien" href="#sommaire">Sommaire</a><a href="#episode-3">Épisode 3 →</a></nav>
 </section>
 <div class="separateur">✦ ✦ ✦</div>
 <section class="episode" id="episode-3">
-<p class="badge"><span>Épisode 3</span></p>
-<h2>Le souvenir de Lueur</h2>
+<p class="numero">Épisode 3</p>
 <figure><img src="images/episode-03.jpg" alt="Épisode 3 : Le souvenir de Lueur" loading="lazy"></figure>
-<div class="encart"><p>Théo touche Lueur et voit un souvenir : autrefois l&#x27;îlot était vert et fleuri, la pluie tombait doucement, le jeune albatros y volait déjà, et une silhouette encapuchonnée s&#x27;éloignait en emportant un éclat de cristal. Il manque un morceau au cristal.</p></div>
-<p class="page-num">— 3 —</p>
+<h2>Le souvenir de Lueur</h2>
+<p class="description">Théo touche Lueur et voit un souvenir : autrefois l&#x27;îlot était vert et fleuri, la pluie tombait doucement, le jeune albatros y volait déjà, et une silhouette encapuchonnée s&#x27;éloignait en emportant un éclat de cristal. Il manque un morceau au cristal.</p>
 <nav class="nav" aria-label="Navigation épisode 3"><a href="#episode-2">← Épisode 2</a><a class="sommaire-lien" href="#sommaire">Sommaire</a><a href="#episode-4">Épisode 4 →</a></nav>
 </section>
 <div class="separateur">✦ ✦ ✦</div>
 <section class="episode" id="episode-4">
-<p class="badge"><span>Épisode 4</span></p>
-<h2>Le deuxième souvenir</h2>
+<p class="numero">Épisode 4</p>
 <figure><img src="images/episode-04.jpg" alt="Épisode 4 : Le deuxième souvenir" loading="lazy"></figure>
-<div class="encart"><p>Mete touche Lueur à son tour et voit la suite : la silhouette retire sa capuche, c&#x27;est une vieille tisseuse aux cheveux argentés tressés. Elle ne volait pas l&#x27;éclat, elle le cachait au creux d&#x27;un vieil arbre, sous les étoiles, le jeune albatros veillant à côté d&#x27;elle.</p></div>
-<p class="page-num">— 4 —</p>
+<h2>Le deuxième souvenir</h2>
+<p class="description">Mete touche Lueur à son tour et voit la suite : la silhouette retire sa capuche, c&#x27;est une vieille tisseuse aux cheveux argentés tressés. Elle ne volait pas l&#x27;éclat, elle le cachait au creux d&#x27;un vieil arbre, sous les étoiles, le jeune albatros veillant à côté d&#x27;elle.</p>
 <nav class="nav" aria-label="Navigation épisode 4"><a href="#episode-3">← Épisode 3</a><a class="sommaire-lien" href="#sommaire">Sommaire</a><a href="#episode-5">Épisode 5 →</a></nav>
 </section>
 <div class="separateur">✦ ✦ ✦</div>
 <section class="episode" id="episode-5">
-<p class="badge"><span>Épisode 5</span></p>
-<h2>La carte de plume</h2>
+<p class="numero">Épisode 5</p>
 <figure><img src="images/episode-05.jpg" alt="Épisode 5 : La carte de plume" loading="lazy"></figure>
-<div class="encart"><p>La plume blanche qui flottait près d&#x27;eux se déploie en une immense carte de lumière : îlots de nuages, rivière d&#x27;étoiles, chemin de gouttes bleues, et au bout, le vieil arbre creux avec l&#x27;éclat qui brille dans son tronc.</p></div>
-<p class="page-num">— 5 —</p>
+<h2>La carte de plume</h2>
+<p class="description">La plume blanche qui flottait près d&#x27;eux se déploie en une immense carte de lumière : îlots de nuages, rivière d&#x27;étoiles, chemin de gouttes bleues, et au bout, le vieil arbre creux avec l&#x27;éclat qui brille dans son tronc.</p>
 <nav class="nav" aria-label="Navigation épisode 5"><a href="#episode-4">← Épisode 4</a><a class="sommaire-lien" href="#sommaire">Sommaire</a><a href="#episode-6">Épisode 6 →</a></nav>
 </section>
 <div class="separateur">✦ ✦ ✦</div>
 <section class="episode" id="episode-6">
-<p class="badge"><span>Épisode 6</span></p>
-<h2>Aspirés par la carte !</h2>
+<p class="numero">Épisode 6</p>
 <figure><img src="images/episode-06.jpg" alt="Épisode 6 : Aspirés par la carte !" loading="lazy"></figure>
-<div class="encart"><p>La carte aspire Théo, Mete et Lueur dans un tourbillon de lumière dorée au-dessus des îlots de nuages. L&#x27;albatros vole tranquillement à côté.</p></div>
-<p class="page-num">— 6 —</p>
+<h2>Aspirés par la carte !</h2>
+<p class="description">La carte aspire Théo, Mete et Lueur dans un tourbillon de lumière dorée au-dessus des îlots de nuages. L&#x27;albatros vole tranquillement à côté.</p>
 <nav class="nav" aria-label="Navigation épisode 6"><a href="#episode-5">← Épisode 5</a><a class="sommaire-lien" href="#sommaire">Sommaire</a><a href="#episode-7">Épisode 7 →</a></nav>
 </section>
 <div class="separateur">✦ ✦ ✦</div>
 <section class="episode" id="episode-7">
-<p class="badge"><span>Épisode 7</span></p>
-<h2>L&#x27;arbre creux</h2>
+<p class="numero">Épisode 7</p>
 <figure><img src="images/episode-07.jpg" alt="Épisode 7 : L&#x27;arbre creux" loading="lazy"></figure>
-<div class="encart"><p>Ils atterrissent dans l&#x27;herbe fleurie devant le vieil arbre du souvenir. Dans son tronc creux, l&#x27;éclat manquant brille comme un cœur de glace. L&#x27;albatros est déjà là, perché sur une branche.</p></div>
-<p class="page-num">— 7 —</p>
+<h2>L&#x27;arbre creux</h2>
+<p class="description">Ils atterrissent dans l&#x27;herbe fleurie devant le vieil arbre du souvenir. Dans son tronc creux, l&#x27;éclat manquant brille comme un cœur de glace. L&#x27;albatros est déjà là, perché sur une branche.</p>
 <nav class="nav" aria-label="Navigation épisode 7"><a href="#episode-6">← Épisode 6</a><a class="sommaire-lien" href="#sommaire">Sommaire</a><a href="#episode-8">Épisode 8 →</a></nav>
 </section>
 <div class="separateur">✦ ✦ ✦</div>
 <section class="episode" id="episode-8">
-<p class="badge"><span>Épisode 8</span></p>
-<h2>Le cœur du cristal</h2>
+<p class="numero">Épisode 8</p>
 <figure><img src="images/episode-08.jpg" alt="Épisode 8 : Le cœur du cristal" loading="lazy"></figure>
-<div class="encart"><p>À quatre mains, Théo et Mete remettent l&#x27;éclat en forme de cœur à sa place. Le cristal se referme dans une lumière bleue et dorée, et la pluie revient après cent ans.</p></div>
-<p class="page-num">— 8 —</p>
+<h2>Le cœur du cristal</h2>
+<p class="description">À quatre mains, Théo et Mete remettent l&#x27;éclat en forme de cœur à sa place. Le cristal se referme dans une lumière bleue et dorée, et la pluie revient après cent ans.</p>
 <nav class="nav" aria-label="Navigation épisode 8"><a href="#episode-7">← Épisode 7</a><a class="sommaire-lien" href="#sommaire">Sommaire</a><a href="#episode-9">Épisode 9 →</a></nav>
 </section>
 <div class="separateur">✦ ✦ ✦</div>
 <section class="episode" id="episode-9">
-<p class="badge"><span>Épisode 9</span></p>
-<h2>Le cristal violet</h2>
+<p class="numero">Épisode 9</p>
 <figure><img src="images/episode-09.jpg" alt="Épisode 9 : Le cristal violet" loading="lazy"></figure>
-<div class="encart"><p>À l&#x27;horizon, sur un îlot flottant, un deuxième cristal s&#x27;allume, violet et immense, projetant un faisceau jusqu&#x27;aux étoiles. Leur cristal brille en rythme. Lueur dit que celui-là ne devrait pas être réveillé.</p></div>
-<p class="page-num">— 9 —</p>
+<h2>Le cristal violet</h2>
+<p class="description">À l&#x27;horizon, sur un îlot flottant, un deuxième cristal s&#x27;allume, violet et immense, projetant un faisceau jusqu&#x27;aux étoiles. Leur cristal brille en rythme. Lueur dit que celui-là ne devrait pas être réveillé.</p>
 <nav class="nav" aria-label="Navigation épisode 9"><a href="#episode-8">← Épisode 8</a><a class="sommaire-lien" href="#sommaire">Sommaire</a><a href="#episode-10">Épisode 10 →</a></nav>
 </section>
 <div class="separateur">✦ ✦ ✦</div>
 <section class="episode" id="episode-10">
-<p class="badge"><span>Épisode 10</span></p>
-<h2>La voix violette</h2>
+<p class="numero">Épisode 10</p>
 <figure><img src="images/episode-10.jpg" alt="Épisode 10 : La voix violette" loading="lazy"></figure>
-<div class="encart"><p>Une voix douce et immense résonne depuis le cristal violet, avec le visage d&#x27;une jeune femme aux cheveux violets dans la lumière : « Théo… Mete… Vous avez réveillé la pluie. Alors venez réveiller le vent, avant qu&#x27;il ne soit trop tard. » Lueur semble connaître cette voix.</p></div>
-<p class="page-num">— 10 —</p>
+<h2>La voix violette</h2>
+<p class="description">Une voix douce et immense résonne depuis le cristal violet, avec le visage d&#x27;une jeune femme aux cheveux violets dans la lumière : « Théo… Mete… Vous avez réveillé la pluie. Alors venez réveiller le vent, avant qu&#x27;il ne soit trop tard. » Lueur semble connaître cette voix.</p>
 <nav class="nav" aria-label="Navigation épisode 10"><a href="#episode-9">← Épisode 9</a><a class="sommaire-lien" href="#sommaire">Sommaire</a><a href="#episode-11">Épisode 11 →</a></nav>
 </section>
 <div class="separateur">✦ ✦ ✦</div>
 <section class="episode" id="episode-11">
-<p class="badge"><span>Épisode 11</span></p>
-<h2>On arrive !</h2>
+<p class="numero">Épisode 11</p>
 <figure><img src="images/episode-11.jpg" alt="Épisode 11 : On arrive !" loading="lazy"></figure>
-<div class="encart"><p>Théo et Mete répondent en criant vers le cristal violet : « On arrive ! Tiens bon ! » Leurs voix deviennent des anneaux dorés qui rencontrent la lumière violette. La jeune femme sourit et ouvre les yeux : « Alors dépêchez-vous, petits gardiens. Le vent n&#x27;attend pas. »</p></div>
-<p class="page-num">— 11 —</p>
+<h2>On arrive !</h2>
+<p class="description">Théo et Mete répondent en criant vers le cristal violet : « On arrive ! Tiens bon ! » Leurs voix deviennent des anneaux dorés qui rencontrent la lumière violette. La jeune femme sourit et ouvre les yeux : « Alors dépêchez-vous, petits gardiens. Le vent n&#x27;attend pas. »</p>
 <nav class="nav" aria-label="Navigation épisode 11"><a href="#episode-10">← Épisode 10</a><a class="sommaire-lien" href="#sommaire">Sommaire</a><a href="#episode-12">Épisode 12 →</a></nav>
 </section>
 <div class="separateur">✦ ✦ ✦</div>
 <section class="episode" id="episode-12">
-<p class="badge"><span>Épisode 12</span></p>
-<h2>Le pont de vent</h2>
+<p class="numero">Épisode 12</p>
 <figure><img src="images/episode-12.jpg" alt="Épisode 12 : Le pont de vent" loading="lazy"></figure>
-<div class="encart"><p>La voix ouvre un pont de vent violet, turquoise et doré à travers le ciel, de la clairière jusqu&#x27;à l&#x27;îlot du cristal violet. Théo et Mete s&#x27;y engagent épaule contre épaule, l&#x27;albatros au-dessus, Lueur tourbillonnant de joie.</p></div>
-<p class="page-num">— 12 —</p>
+<h2>Le pont de vent</h2>
+<p class="description">La voix ouvre un pont de vent violet, turquoise et doré à travers le ciel, de la clairière jusqu&#x27;à l&#x27;îlot du cristal violet. Théo et Mete s&#x27;y engagent épaule contre épaule, l&#x27;albatros au-dessus, Lueur tourbillonnant de joie.</p>
 <nav class="nav" aria-label="Navigation épisode 12"><a href="#episode-11">← Épisode 11</a><a class="sommaire-lien" href="#sommaire">Sommaire</a><a href="#episode-13">Épisode 13 →</a></nav>
 </section>
 <div class="separateur">✦ ✦ ✦</div>
 <section class="episode" id="episode-13">
-<p class="badge"><span>Épisode 13</span></p>
-<h2>Violette</h2>
+<p class="numero">Épisode 13</p>
 <figure><img src="images/episode-13.jpg" alt="Épisode 13 : Violette" loading="lazy"></figure>
-<div class="encart"><p>Au milieu du pont, elle les attend : cheveux violets dans le vent, robe de lumière, pieds nus sur le vide. « Je m&#x27;appelle Violette. Je suis la gardienne du vent… enfin, je l&#x27;étais. »</p></div>
-<p class="page-num">— 13 —</p>
+<h2>Violette</h2>
+<p class="description">Au milieu du pont, elle les attend : cheveux violets dans le vent, robe de lumière, pieds nus sur le vide. « Je m&#x27;appelle Violette. Je suis la gardienne du vent… enfin, je l&#x27;étais. »</p>
 <nav class="nav" aria-label="Navigation épisode 13"><a href="#episode-12">← Épisode 12</a><a class="sommaire-lien" href="#sommaire">Sommaire</a><a href="#episode-14">Épisode 14 →</a></nav>
 </section>
 <div class="separateur">✦ ✦ ✦</div>
 <section class="episode" id="episode-14">
-<p class="badge"><span>Épisode 14</span></p>
-<h2>Les trois portes</h2>
+<p class="numero">Épisode 14</p>
 <figure><img src="images/episode-14.jpg" alt="Épisode 14 : Les trois portes" loading="lazy"></figure>
-<div class="encart"><p>Violette les met à l&#x27;épreuve. Le vent se tord en trois portes tourbillonnantes : une turquoise faite de pluie, une dorée faite de plumes, une violette faite d&#x27;étoiles. Une seule mène au cristal, les deux autres ramènent au début.</p></div>
-<p class="page-num">— 14 —</p>
+<h2>Les trois portes</h2>
+<p class="description">Violette les met à l&#x27;épreuve. Le vent se tord en trois portes tourbillonnantes : une turquoise faite de pluie, une dorée faite de plumes, une violette faite d&#x27;étoiles. Une seule mène au cristal, les deux autres ramènent au début.</p>
 <nav class="nav" aria-label="Navigation épisode 14"><a href="#episode-13">← Épisode 13</a><a class="sommaire-lien" href="#sommaire">Sommaire</a><a href="#episode-15">Épisode 15 →</a></nav>
 </section>
 <div class="separateur">✦ ✦ ✦</div>
 <section class="episode" id="episode-15">
-<p class="badge"><span>Épisode 15</span></p>
-<h2>La porte de pluie</h2>
+<p class="numero">Épisode 15</p>
 <figure><img src="images/episode-15.jpg" alt="Épisode 15 : La porte de pluie" loading="lazy"></figure>
-<div class="encart"><p>« La pluie nous a guidés depuis le début, on lui fait confiance », dit Mete. Ils traversent la porte turquoise épaule contre épaule. De l&#x27;autre côté, une rivière suspendue dans le ciel serpente vers le cristal violet. Violette sourit : « Bonne écoute, petits gardiens. »</p></div>
-<p class="page-num">— 15 —</p>
+<h2>La porte de pluie</h2>
+<p class="description">« La pluie nous a guidés depuis le début, on lui fait confiance », dit Mete. Ils traversent la porte turquoise épaule contre épaule. De l&#x27;autre côté, une rivière suspendue dans le ciel serpente vers le cristal violet. Violette sourit : « Bonne écoute, petits gardiens. »</p>
 <nav class="nav" aria-label="Navigation épisode 15"><a href="#episode-14">← Épisode 14</a><a class="sommaire-lien" href="#sommaire">Sommaire</a><a href="#episode-16">Épisode 16 →</a></nav>
 </section>
 <div class="separateur">✦ ✦ ✦</div>
 <section class="episode" id="episode-16">
-<p class="badge"><span>Épisode 16</span></p>
-<h2>La rivière suspendue</h2>
+<p class="numero">Épisode 16</p>
 <figure><img src="images/episode-16.jpg" alt="Épisode 16 : La rivière suspendue" loading="lazy"></figure>
-<div class="encart"><p>Théo et Mete avancent épaule contre épaule le long de la rivière turquoise suspendue, entre îlots flottants et cascades tombant dans les nuages. Lueur les guide, l&#x27;albatros veille au-dessus, le cristal violet grandit à chaque pas, Violette les attend là-haut.</p></div>
-<p class="page-num">— 16 —</p>
+<h2>La rivière suspendue</h2>
+<p class="description">Théo et Mete avancent épaule contre épaule le long de la rivière turquoise suspendue, entre îlots flottants et cascades tombant dans les nuages. Lueur les guide, l&#x27;albatros veille au-dessus, le cristal violet grandit à chaque pas, Violette les attend là-haut.</p>
 <nav class="nav" aria-label="Navigation épisode 16"><a href="#episode-15">← Épisode 15</a><a class="sommaire-lien" href="#sommaire">Sommaire</a><a href="#episode-17">Épisode 17 →</a></nav>
 </section>
 <div class="separateur">✦ ✦ ✦</div>
 <section class="episode" id="episode-17">
-<p class="badge"><span>Épisode 17</span></p>
-<h2>Le poisson d&#x27;étoiles</h2>
+<p class="numero">Épisode 17</p>
 <figure><img src="images/episode-17.jpg" alt="Épisode 17 : Le poisson d&#x27;étoiles" loading="lazy"></figure>
-<div class="encart"><p>Un immense poisson fait d&#x27;étoiles dorées bondit hors de la rivière suspendue en un grand arc scintillant, juste devant Théo et Mete. Lueur rit : « Ça, c&#x27;est un poisson d&#x27;étoiles ! Il n&#x27;apparaît que quand la rivière est contente. » Le poisson les regarde de son grand œil brillant, comme s&#x27;il attendait quelque chose.</p></div>
-<p class="page-num">— 17 —</p>
+<h2>Le poisson d&#x27;étoiles</h2>
+<p class="description">Un immense poisson fait d&#x27;étoiles dorées bondit hors de la rivière suspendue en un grand arc scintillant, juste devant Théo et Mete. Lueur rit : « Ça, c&#x27;est un poisson d&#x27;étoiles ! Il n&#x27;apparaît que quand la rivière est contente. » Le poisson les regarde de son grand œil brillant, comme s&#x27;il attendait quelque chose.</p>
 <nav class="nav" aria-label="Navigation épisode 17"><a href="#episode-16">← Épisode 16</a><a class="sommaire-lien" href="#sommaire">Sommaire</a><a href="#episode-18">Épisode 18 →</a></nav>
 </section>
 <div class="separateur">✦ ✦ ✦</div>
 <section class="episode" id="episode-18">
-<p class="badge"><span>Épisode 18</span></p>
-<h2>L&#x27;île que le vent a réveillée</h2>
+<p class="numero">Épisode 18</p>
 <figure><img src="images/episode-18.jpg" alt="Épisode 18 : L&#x27;île que le vent a réveillée" loading="lazy"></figure>
-<div class="encart"><p>Le poisson d&#x27;étoiles baisse son grand dos doré, et Théo et Mete grimpent dessus épaule contre épaule. Mais la rivière suspendue a changé : des partitions volent dans la lumière, Violette tend la main vers une île-bibliothèque qui apparaît dans les nuages, et sur la rive, une renarde blanche aux trois queues de feu les attend. Lueur murmure : « Elle savait que vous alliez venir… »</p></div>
-<p class="page-num">— 18 —</p>
+<h2>L&#x27;île que le vent a réveillée</h2>
+<p class="description">Le poisson d&#x27;étoiles baisse son grand dos doré, et Théo et Mete grimpent dessus épaule contre épaule. Mais la rivière suspendue a changé : des partitions volent dans la lumière, Violette tend la main vers une île-bibliothèque qui apparaît dans les nuages, et sur la rive, une renarde blanche aux trois queues de feu les attend. Lueur murmure : « Elle savait que vous alliez venir… »</p>
 <nav class="nav" aria-label="Navigation épisode 18"><a href="#episode-17">← Épisode 17</a><a class="sommaire-lien" href="#sommaire">Sommaire</a><a href="#episode-19">Épisode 19 →</a></nav>
 </section>
 <div class="separateur">✦ ✦ ✦</div>
 <section class="episode" id="episode-19">
-<p class="badge"><span>Épisode 19</span></p>
-<h2>La bibliothèque du savoir</h2>
+<p class="numero">Épisode 19</p>
 <figure><img src="images/episode-19.jpg" alt="Épisode 19 : La bibliothèque du savoir" loading="lazy"></figure>
-<div class="encart"><p>Sous la rivière suspendue, des fils lumineux dorés, violets et turquoise apparaissent et tissent un chemin jusqu&#x27;à l&#x27;île. Pendant ce temps, la Plume d&#x27;Argent descend vers Théo et Mete en répandant des étincelles. Sur la rive, la renarde blanche aux trois queues de feu les attend devant la grande porte ouverte : elle va les guider dans la fameuse bibliothèque où l&#x27;on protège le savoir.</p></div>
-<p class="page-num">— 19 —</p>
+<h2>La bibliothèque du savoir</h2>
+<p class="description">Sous la rivière suspendue, des fils lumineux dorés, violets et turquoise apparaissent et tissent un chemin jusqu&#x27;à l&#x27;île. Pendant ce temps, la Plume d&#x27;Argent descend vers Théo et Mete en répandant des étincelles. Sur la rive, la renarde blanche aux trois queues de feu les attend devant la grande porte ouverte : elle va les guider dans la fameuse bibliothèque où l&#x27;on protège le savoir.</p>
 <nav class="nav" aria-label="Navigation épisode 19"><a href="#episode-18">← Épisode 18</a><a class="sommaire-lien" href="#sommaire">Sommaire</a><a href="#episode-20">Épisode 20 →</a></nav>
 </section>
 <div class="separateur">✦ ✦ ✦</div>
 <section class="episode" id="episode-20">
-<p class="badge"><span>Épisode 20</span></p>
-<h2>Le chant d&#x27;Elif</h2>
+<p class="numero">Épisode 20</p>
 <figure><img src="images/episode-20.jpg" alt="Épisode 20 : Le chant d&#x27;Elif" loading="lazy"></figure>
-<div class="encart"><p>Dans la bibliothèque, Elif la clé de sol se met à chanter, et d&#x27;un seul coup le livre sous la cloche s&#x27;ouvre dans une lumière dorée. Les fils lumineux tourbillonnent jusqu&#x27;à Théo et Mete, et Lueur s&#x27;écrie : « Je reconnais ce tissage ! C&#x27;est celui de la vieille tisseuse ! » Dans la bulle du souvenir, la vieille tisseuse lève les yeux de son métier : elle va leur révéler quelques mystères…</p></div>
-<p class="page-num">— 20 —</p>
+<h2>Le chant d&#x27;Elif</h2>
+<p class="description">Dans la bibliothèque, Elif la clé de sol se met à chanter, et d&#x27;un seul coup le livre sous la cloche s&#x27;ouvre dans une lumière dorée. Les fils lumineux tourbillonnent jusqu&#x27;à Théo et Mete, et Lueur s&#x27;écrie : « Je reconnais ce tissage ! C&#x27;est celui de la vieille tisseuse ! » Dans la bulle du souvenir, la vieille tisseuse lève les yeux de son métier : elle va leur révéler quelques mystères…</p>
 <nav class="nav" aria-label="Navigation épisode 20"><a href="#episode-19">← Épisode 19</a><a class="sommaire-lien" href="#sommaire">Sommaire</a><a href="#episode-21">Épisode 21 →</a></nav>
 </section>
 <div class="separateur">✦ ✦ ✦</div>
 <section class="episode" id="episode-21">
-<p class="badge"><span>Épisode 21</span></p>
-<h2>Le fil cassé</h2>
+<p class="numero">Épisode 21</p>
 <figure><img src="images/episode-21.jpg" alt="Épisode 21 : Le fil cassé" loading="lazy"></figure>
-<div class="encart"><p>La vieille tisseuse révèle le fil violet cassé, dont les extrémités perdent des étincelles. Puis elle parle avec tendresse à la Sardine d&#x27;argent argentée, dans sa bulle d&#x27;eau lumineuse, pour montrer à tous son importance : même la plus petite peut porter un grand courage. Alors elle lève la main et appelle Vesper, l&#x27;étoile de sel, qui descend depuis la lune pour raconter tout ça avec elle.</p></div>
-<p class="page-num">— 21 —</p>
+<h2>Le fil cassé</h2>
+<p class="description">La vieille tisseuse révèle le fil violet cassé, dont les extrémités perdent des étincelles. Puis elle parle avec tendresse à la Sardine d&#x27;argent argentée, dans sa bulle d&#x27;eau lumineuse, pour montrer à tous son importance : même la plus petite peut porter un grand courage. Alors elle lève la main et appelle Vesper, l&#x27;étoile de sel, qui descend depuis la lune pour raconter tout ça avec elle.</p>
 <nav class="nav" aria-label="Navigation épisode 21"><a href="#episode-20">← Épisode 20</a><a class="sommaire-lien" href="#sommaire">Sommaire</a><a href="#episode-22">Épisode 22 →</a></nav>
 </section>
 <div class="separateur">✦ ✦ ✦</div>
 <section class="episode" id="episode-22">
-<p class="badge"><span>Épisode 22</span></p>
-<h2>Le nœud en cœur</h2>
+<p class="numero">Épisode 22</p>
 <figure><img src="images/episode-22.jpg" alt="Épisode 22 : Le nœud en cœur" loading="lazy"></figure>
-<div class="encart"><p>Théo et Mete, épaule contre épaule, renouent le fil avec la vieille tisseuse en forme de cœur. Au même moment, la Sardine d&#x27;argent leur offre une écaille d&#x27;argent qui a un grand pouvoir. Vesper, l&#x27;étoile de sel, raconte le souvenir du fil… mais elle ne donne pas toute la formule. Au centre du cœur, un petit espace reste sombre. Le suspense continue…</p></div>
-<p class="page-num">— 22 —</p>
+<h2>Le nœud en cœur</h2>
+<p class="description">Théo et Mete, épaule contre épaule, renouent le fil avec la vieille tisseuse en forme de cœur. Au même moment, la Sardine d&#x27;argent leur offre une écaille d&#x27;argent qui a un grand pouvoir. Vesper, l&#x27;étoile de sel, raconte le souvenir du fil… mais elle ne donne pas toute la formule. Au centre du cœur, un petit espace reste sombre. Le suspense continue…</p>
 <nav class="nav" aria-label="Navigation épisode 22"><a href="#episode-21">← Épisode 21</a><a class="sommaire-lien" href="#sommaire">Sommaire</a><a href="#episode-23">Épisode 23 →</a></nav>
 </section>
 <div class="separateur">✦ ✦ ✦</div>
 <section class="episode" id="episode-23">
-<p class="badge"><span>Épisode 23</span></p>
-<h2>Le cœur qui bat</h2>
+<p class="numero">Épisode 23</p>
 <figure><img src="images/episode-23.jpg" alt="Épisode 23 : Le cœur qui bat" loading="lazy"></figure>
-<div class="encart"><p>L&#x27;écaille d&#x27;argent s&#x27;illumine dans le cœur, et petit à petit la brume du souvenir se lève. Les deux fils se mettent à battre, battre comme un cœur, en se tordant l&#x27;un autour de l&#x27;autre : c&#x27;est l&#x27;origine de l&#x27;ADN, la fibre porteuse de souvenir. Le cristal violet pulse dans la brume… Qui va jaillir du cristal ? On ne sait pas encore.</p></div>
-<p class="page-num">— 23 —</p>
+<h2>Le cœur qui bat</h2>
+<p class="description">L&#x27;écaille d&#x27;argent s&#x27;illumine dans le cœur, et petit à petit la brume du souvenir se lève. Les deux fils se mettent à battre, battre comme un cœur, en se tordant l&#x27;un autour de l&#x27;autre : c&#x27;est l&#x27;origine de l&#x27;ADN, la fibre porteuse de souvenir. Le cristal violet pulse dans la brume… Qui va jaillir du cristal ? On ne sait pas encore.</p>
 <nav class="nav" aria-label="Navigation épisode 23"><a href="#episode-22">← Épisode 22</a><a class="sommaire-lien" href="#sommaire">Sommaire</a><a href="#episode-24">Épisode 24 →</a></nav>
 </section>
 <div class="separateur">✦ ✦ ✦</div>
 <section class="episode" id="episode-24">
-<p class="badge"><span>Épisode 24</span></p>
-<h2>Le grain de sable</h2>
+<p class="numero">Épisode 24</p>
 <figure><img src="images/episode-24.jpg" alt="Épisode 24 : Le grain de sable" loading="lazy"></figure>
-<div class="encart"><p>Le cristal s&#x27;ouvre comme une porte, et une petite voix parle dans la lumière. Une petite silhouette apparaît, née d&#x27;un grain de sable doré, et elle tend à Théo et Mete des clés lumineuses. « Je ne vous donnerai pas toutes les réponses, dit la petite voix. Mais voici quelques clés… »</p></div>
-<p class="page-num">— 24 —</p>
+<h2>Le grain de sable</h2>
+<p class="description">Le cristal s&#x27;ouvre comme une porte, et une petite voix parle dans la lumière. Une petite silhouette apparaît, née d&#x27;un grain de sable doré, et elle tend à Théo et Mete des clés lumineuses. « Je ne vous donnerai pas toutes les réponses, dit la petite voix. Mais voici quelques clés… »</p>
 <nav class="nav" aria-label="Navigation épisode 24"><a href="#episode-23">← Épisode 23</a><a class="sommaire-lien" href="#sommaire">Sommaire</a><a href="#episode-25">Épisode 25 →</a></nav>
 </section>
 <div class="separateur">✦ ✦ ✦</div>
 <section class="episode" id="episode-25">
-<p class="badge"><span>Épisode 25</span></p>
-<h2>Les clés choisissent</h2>
+<p class="numero">Épisode 25</p>
 <figure><img src="images/episode-25.jpg" alt="Épisode 25 : Les clés choisissent" loading="lazy"></figure>
-<div class="encart"><p>Les clés choisissent Théo et Mete, les héros de l&#x27;Odyssée de Théo au pays des Éthers de la création. Vesper, l&#x27;étoile de sel, la plus présente de tous, descend depuis la lune et leur redonne une des premières clés. Le vieil albatros veille, et tous les personnages rencontrés au fur et à mesure du voyage regardent : le voyage continue.</p></div>
-<p class="page-num">— 25 —</p>
+<h2>Les clés choisissent</h2>
+<p class="description">Les clés choisissent Théo et Mete, les héros de l&#x27;Odyssée de Théo au pays des Éthers de la création. Vesper, l&#x27;étoile de sel, la plus présente de tous, descend depuis la lune et leur redonne une des premières clés. Le vieil albatros veille, et tous les personnages rencontrés au fur et à mesure du voyage regardent : le voyage continue.</p>
 <nav class="nav" aria-label="Navigation épisode 25"><a href="#episode-24">← Épisode 24</a><a class="sommaire-lien" href="#sommaire">Sommaire</a><a href="#episode-26">Épisode 26 →</a></nav>
 </section>
 <div class="separateur">✦ ✦ ✦</div>
 <section class="episode" id="episode-26">
-<p class="badge"><span>Épisode 26</span></p>
-<h2>La porte des Éthers</h2>
+<p class="numero">Épisode 26</p>
 <figure><img src="images/episode-26.jpg" alt="Épisode 26 : La porte des Éthers" loading="lazy"></figure>
-<div class="encart"><p>La première clé ouvre la porte des Éthers de la création. Le vieil albatros revient de voyage à travers la porte, ses cartes sous l&#x27;aile. Alors le Forgeron d&#x27;étain apparaît devant son enclume : il va forger la Plume d&#x27;Argent, qui naît dans les étincelles sous les yeux de Théo et Mete.</p></div>
-<p class="page-num">— 26 —</p>
+<h2>La porte des Éthers</h2>
+<p class="description">La première clé ouvre la porte des Éthers de la création. Le vieil albatros revient de voyage à travers la porte, ses cartes sous l&#x27;aile. Alors le Forgeron d&#x27;étain apparaît devant son enclume : il va forger la Plume d&#x27;Argent, qui naît dans les étincelles sous les yeux de Théo et Mete.</p>
 <nav class="nav" aria-label="Navigation épisode 26"><a href="#episode-25">← Épisode 25</a><a class="sommaire-lien" href="#sommaire">Sommaire</a><span class="desactive">À suivre… ✦</span></nav>
 </section>
 <div class="retour"><a href="index.html">← Retour à l'accueil</a></div>
