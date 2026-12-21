@@ -171,6 +171,7 @@ body{padding-bottom:calc(var(--menu-bas-hauteur) + env(safe-area-inset-bottom,0p
       <div class="carte" data-theme="horoscope"><h3 id="horoscope-titre">⭐ L'horoscope marrant de Vesper</h3><p>Choisis ton signe. C'est un jeu pour rire, pas une vraie prédiction !</p><div class="signes" id="signes" role="group" aria-label="Choisis ton signe"></div><p id="horoscope-texte"></p><p class="horo-note">Les vacances changent selon l'endroit : demande à un grand pour être sûr.</p><button type="button" class="ouvrir" data-titre="horoscope-titre" data-texte="horoscope-texte">Ouvrir à droite →</button><button type="button" class="btn-ecouter" data-ecouter="horoscope-texte" aria-label="Écouter l'horoscope marrant"><span>👂 Écouter</span></button></div>
       <div class="carte" data-theme="blague"><h3 id="blague-titre">La blague de Vesper</h3><p id="blague-texte"></p><button type="button" class="ouvrir" data-titre="blague-titre" data-texte="blague-texte">Ouvrir à droite →</button></div>
       <div class="carte" data-theme="conseil"><h3 id="conseil-titre">🌍 Le conseil planète du jour</h3><p id="conseil-texte"></p><button type="button" class="ouvrir" data-titre="conseil-titre" data-texte="conseil-texte">Ouvrir à droite →</button></div>
+      <div class="carte" data-theme="question"><h3 id="question-titre">🌰 Une question à l’IA, c’est gros comment ?</h3><p id="question-texte"></p><button type="button" class="ouvrir" data-titre="question-titre" data-texte="question-texte">Ouvrir à droite →</button><button type="button" class="btn-ecouter" data-ecouter="question-texte" aria-label="Écouter l’équivalence du jour"><span>👂 Écouter</span></button></div>
     </section>
     <section class="histoire" id="frame-droite" aria-label="L'histoire et l'activité du jour">
       <div class="activite-droite" id="activite-droite" hidden aria-live="polite">
@@ -308,7 +309,7 @@ var SIGNES=[["♈","Bélier","un petit bélier qui fonce en riant"],["♉","Taur
 var SAISON=[["la pomme, la poire, l'orange et le kiwi","le poireau, la carotte et le chou"],["la pomme, la poire, l'orange et le citron","le poireau, la carotte et les épinards"],["la pomme, la poire et le kiwi","la carotte, les épinards et les radis"],["la pomme et la rhubarbe","les radis, les asperges et les petits pois"],["les fraises et la rhubarbe","les petits pois, les radis et les courgettes"],["les fraises, les cerises et les abricots","la courgette, le concombre et les haricots verts"],["les abricots, les pêches, les prunes et le melon","la tomate, la courgette et le concombre"],["les pêches, les prunes, le melon et les mûres","la tomate, le maïs et les haricots verts"],["les pommes, les poires, les prunes et le raisin","la tomate, la courgette et la carotte"],["les pommes, les poires et le raisin","le potiron, la carotte et le poireau"],["les pommes, les poires et les kiwis","le potiron, le poireau et le chou"],["les pommes, les poires, les oranges et les clémentines","le poireau, la carotte et le potiron"]];
 var GOUTERS_RIGOLOS=["mange une banane comme un petit singe rigolo","mange une tartine de confiture, sans te mettre de moustache rouge","croque une pomme en faisant crac, crac, crac","bois un verre d'eau fraîche comme Lueur","goûte un kiwi, il pique un tout petit peu la langue","mange un morceau de pain avec un grand sourire"];
 var BLAGUES_HORO=["Ton étoile te fait un clin d'œil.","La lune te dit : bonjour, petit curieux !","Vesper secoue ses plumes de joie.","Une étoile filante passe : fais un vœu tout doux.","Le vent te chatouille les oreilles.","Le soleil te fait coucou derrière un nuage."];
-var THEMES_JOUR=[["🔭 Jour des découvertes","Aujourd'hui, la découverte passe en premier, comme une grande page d'almanach."],["🌱 Jour des petites actions","Aujourd'hui, on commence par faire quelque chose avec ses mains."],["⭐ Jour des étoiles","Aujourd'hui, l'horoscope marrant passe en premier, pour rire."],["😂 Jour des blagues","Aujourd'hui, on commence par rire, comme dans les almanachs d'autrefois."],["🦉 Jour des conseils de Vesper","Aujourd'hui, le petit conseil de Vesper ouvre la page."],["🌞 Jour du soleil et de la lune","Aujourd'hui, on regarde d'abord les heures du ciel à Paris."],["💬 Jour du dicton","Aujourd'hui, un petit dicton ouvre la page, comme autrefois."]];
+var THEMES_JOUR=[["🔭 Jour des découvertes","Aujourd'hui, la découverte passe en premier, comme une grande page d'almanach."],["🌱 Jour des petites actions","Aujourd'hui, on commence par faire quelque chose avec ses mains."],["⭐ Jour des étoiles","Aujourd'hui, l'horoscope marrant passe en premier, pour rire."],["😂 Jour des blagues","Aujourd'hui, on commence par rire, comme dans les almanachs d'autrefois."],["🦉 Jour des conseils de Vesper","Aujourd'hui, le petit conseil de Vesper ouvre la page."],["🌞 Jour du soleil et de la lune","Aujourd'hui, on regarde d'abord les heures du ciel à Paris."],["💬 Jour du dicton","Aujourd'hui, un petit dicton ouvre la page, comme autrefois."],["🌰 Jour de la noisette","Aujourd'hui, on regarde ce que coûte une question, avec des images toutes simples."]];
 var signeChoisi=0;
 try{signeChoisi=parseInt(localStorage.getItem("vesper-signe")||"0",10)||0;}catch(e){}
 if(signeChoisi<0||signeChoisi>11)signeChoisi=0;
@@ -336,7 +337,7 @@ function construireSignes(d,n){
   document.getElementById("horoscope-texte").textContent=texteHoroscope(d,n);
 }
 function varierPagination(n){
-  var ordre=["decouverte","action","horoscope","blague","conseil","soleil-lune","dicton"];
+  var ordre=["decouverte","action","horoscope","blague","conseil","soleil-lune","dicton","question"];
   var debut=n%ordre.length, rotation=ordre.slice(debut).concat(ordre.slice(0,debut));
   var parent=document.querySelector(".ephemeride");
   rotation.forEach(function(nom){
@@ -353,6 +354,24 @@ var DICTONS_TERRE=["Chaque goutte d'eau compte, comme les gouttes de Lueur.","Fe
 
 var DICTONS_IA=["Une question à l'IA allume des machines au loin : pose des questions qui comptent.","Réfléchis d'abord, demande ensuite : ton cerveau aussi est un trésor.","Une bonne question vaut mieux que dix questions pressées.","L'IA utilise de l'électricité : utilise-la comme une petite lumière précieuse.","Regroupe tes questions, comme on regroupe les courses.","Avant de demander à l'IA, regarde dans un livre ou demande à un grand.","Chaque question fait travailler des ordinateurs : sois curieux, mais pas gaspilleur.","Demander à l'IA, c'est comme ouvrir un robinet de savoir : referme-le quand tu as bu.","Ton imagination ne consomme rien : commence par elle !","Une question bien pensée économise la Terre et fait grandir la tête."];
 var CONSEILS_IA=["Aujourd'hui, réfléchis un petit moment avant de poser ta question à l'IA. Les machines qui répondent utilisent de l'électricité, et parfois de l'eau pour se refroidir. Une bonne question, c'est un cadeau pour la Terre.","Regroupe tes questions : au lieu de demander dix petites choses, pose une grande question claire. Tu économises l'électricité des machines, sans te priver d'apprendre.","Avant de demander à l'IA, cherche d'abord dans ta tête, dans un livre, ou demande à maman, papa ou un grand. L'IA vient après, pour les questions qui comptent.","Ne demande pas la même chose plein de fois à l'IA : relis la première réponse, elle contient souvent déjà le trésor.","Les ordinateurs qui font marcher l'IA vivent dans de grandes salles pleines de machines. Elles ont besoin d'électricité et de fraîcheur. Pose des questions utiles, avec douceur pour la Terre.","Fabriquer des images et de longues réponses demande plus de travail aux machines qu'une petite question. Choisis ce dont tu as vraiment besoin.","Conseille doucement les grands : « Réfléchissons d'abord, demandons ensuite ! » C'est bon pour la Terre et pour le cerveau.","Ton cerveau est la première machine à idées, et il ne gaspille presque rien. L'IA est la deuxième : utilise-la bien.","Quand tu poses une question à l'IA, imagine une petite ampoule qui s'allume au loin. Allume-la pour apprendre quelque chose de beau.","Curieux oui, gaspilleur non : voilà le secret des questions qui comptent, comme Théo et Mete."];
+
+// Équivalences ludiques : images pour imaginer, pas des mesures exactes.
+// Ordre de grandeur retenu pour une petite question courte : environ 0,3 watt-heure,
+// soit une ampoule LED allumée environ 2 minutes, et moins d'une petite cuillère d'eau
+// en comptant le refroidissement. Ça change selon la question, la réponse et la machine.
+var EQUIVALENCES_QUESTION=[
+"🌰 Imagine une noisette d’électricité : toute petite. Une petite question à l’IA, c’est à peu près ça, en image. Une pomme entière, ce serait beaucoup, beaucoup plus gros !",
+"💡 Une petite question courte, c’est environ une ampoule LED allumée 2 minutes. Juste le temps de chanter une petite comptine. Alors, allume-la pour apprendre quelque chose de beau.",
+"💧 Pour refroidir les machines, une petite question utilise souvent moins d’eau qu’une petite cuillère. Quelques gouttes, pas un verre entier. Mais des milliards de gouttes font une rivière : on réfléchit d’abord !",
+"🍎 Une pomme te donne de l’énergie pour courir et jouer longtemps. Une petite question à l’IA en utilise beaucoup, beaucoup moins. La pomme, c’est le trésor ; la question, c’est la noisette.",
+"🫖 Une bouilloire chauffe très fort : une petite question, c’est moins d’une seconde de bouilloire, à peu près. Petit, oui. Mais si on appuie sans arrêt, ça finit par compter.",
+"📱 Charger un téléphone, ça prend longtemps. Une petite question, c’est comme le brancher juste un petit moment, environ 2 minutes. Pas besoin de le laisser branché toute la journée pour une seule idée !",
+"🌰🌰🌰 Dix petites questions, c’est comme une poignée de noisettes : une ampoule allumée environ 20 minutes. Une grande question claire vaut souvent mieux que dix petites pressées.",
+"🎨 Fabriquer une image ou une très longue réponse demande plus de travail aux machines : imagine plusieurs noisettes, parfois presque une pomme, en image. Choisis ce dont tu as vraiment besoin.",
+"🧠 Ton cerveau, lui, imagine, dessine et invente sans presque rien consommer. C’est la plus belle machine à idées. L’IA vient après, comme une petite lampe d’appoint.",
+"⭐ Une question qui compte, c’est une étoile qu’on allume exprès. Une question répétée dix fois, c’est dix étoiles pour la même lumière. Relis d’abord la première réponse !"
+];
+function equivalenceQuestion(n){return EQUIVALENCES_QUESTION[n%EQUIVALENCES_QUESTION.length]+" (Ce sont des images pour imaginer, pas des mesures exactes : ça change selon la question et la machine.)";}
 function dictonDuJour(d,n){
   if(n%23===0)return "Pas de dicton aujourd'hui : Vesper écoute le vent. Demain, un nouveau dicton viendra.";
   if(n%5===4)return "« "+DICTONS_IA[Math.floor(n/5)%DICTONS_IA.length]+" »";
@@ -468,6 +487,7 @@ function afficher(){
   else{document.getElementById("jardin-titre").textContent="🌱 La petite action du jour";document.getElementById("jardin-texte").textContent=JARDIN[n%JARDIN.length];}
   document.getElementById("blague-texte").textContent=BLAGUES[n%BLAGUES.length];
   document.getElementById("conseil-texte").textContent=(n%5===2)?CONSEILS_IA[Math.floor(n/5)%CONSEILS_IA.length]:CONSEILS_PLANETE[n%CONSEILS_PLANETE.length];
+  document.getElementById("question-texte").textContent=equivalenceQuestion(n);
   construireSignes(d,n);
   afficherSoleilLuneDicton(d,n);
   varierPagination(n);
