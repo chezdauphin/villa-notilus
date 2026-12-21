@@ -44,6 +44,28 @@ footer{text-align:center;margin-top:60px;color:#bdb6e6;font-size:15px}
 .ecouter{text-align:center;margin:18px auto 6px;max-width:560px}
 .ecouter .libelle{font-family:'Fredoka','Nunito',system-ui,sans-serif;color:var(--or);font-size:19px;margin:0 0 10px}
 .ecouter audio{width:100%;height:54px}
+
+/* Sélecteur de langue */
+.langues{margin:34px auto 6px;text-align:center}
+.choisis-langue{font-family:'Fredoka','Nunito',system-ui,sans-serif;color:var(--or);font-size:clamp(22px,5vw,30px);margin:0 0 18px}
+.langues-rang{display:flex;flex-wrap:wrap;justify-content:center;gap:20px 22px}
+.langue-bouton{font-family:'Fredoka','Nunito',system-ui,sans-serif;background:none;border:3px solid transparent;border-radius:18px;padding:8px 8px 10px;cursor:pointer;color:var(--texte);width:128px;min-height:190px}
+.langue-bouton img{display:block;width:100%;height:150px;object-fit:cover;object-position:top center;border-radius:12px;box-shadow:0 10px 24px #00000077}
+.langue-bouton .langue-nom{display:block;margin-top:10px;font-size:18px}
+.langue-bouton.actif{border-color:var(--or);background:#f5c86b22}
+.langue-bouton:active{transform:scale(.97)}
+.pays-affiche{font-family:'Fredoka','Nunito',system-ui,sans-serif;color:var(--turquoise,#6fe3d4);font-size:22px;margin:18px 0 0}
+.mots-cles{margin:22px 0 0}
+.mots-titre{font-family:'Fredoka','Nunito',system-ui,sans-serif;color:var(--turquoise);font-size:18px;margin:0 0 10px}
+.mots-rang{display:flex;flex-wrap:wrap;gap:12px}
+.mot-bouton{font-family:'Fredoka','Nunito',system-ui,sans-serif;min-height:52px;padding:12px 22px;border-radius:999px;border:2px solid #9b7bff88;background:#9b7bff26;color:var(--texte);font-size:18px;cursor:pointer}
+.mot-bouton.actif{background:var(--or);color:#241a05;border-color:var(--or)}
+.langue-trans{display:block;font-size:14px;color:var(--doux);margin-top:2px}
+.translit{font-size:15px;line-height:1.6;color:var(--doux);font-style:italic;margin:6px 0 0;max-width:620px}
+.translit-titre{font-size:17px;margin-top:-6px}
+.ecouter-tts{font-family:'Fredoka','Nunito',system-ui,sans-serif;min-height:56px;width:100%;max-width:620px;padding:14px 24px;border-radius:999px;border:none;background:var(--or);color:#241a05;font-size:18px;font-weight:bold;cursor:pointer}
+.mot-detail{font-size:17px;line-height:1.6;color:#f3ecdd;background:#ffffff12;border-radius:12px;padding:14px 18px;margin:14px 0 0;max-width:620px}
+@media (max-width:560px){.langue-bouton{width:104px;min-height:168px}.langue-bouton img{height:126px}}
 </style>
 </head>
 <body>
@@ -51,8 +73,22 @@ footer{text-align:center;margin-top:60px;color:#bdb6e6;font-size:15px}
 <main>
 <div class="retour"><a href="index.html">← Retour à l'accueil</a></div>
 <div class="lune">🌙</div>
-<h1>Les épisodes</h1>
+<h1 class="titre-episodes">Les épisodes</h1>
 <p class="sous">L'Odyssée de Théo et Mete au pays des Éthers de la création</p>
+<section class="langues" aria-label="Choisis ta langue">
+<p class="choisis-langue">Choisis ta langue</p>
+<div class="langues-rang">
+<button type="button" class="langue-bouton" data-lang="fr" aria-pressed="true"><img src="images/langue-fr.jpg" alt="Théo et Mete en France"><span class="langue-nom">Français</span></button>
+<button type="button" class="langue-bouton" data-lang="en" aria-pressed="false"><img src="images/langue-en.jpg" alt="Théo et Mete en Angleterre"><span class="langue-nom">English</span></button>
+<button type="button" class="langue-bouton" data-lang="es" aria-pressed="false"><img src="images/langue-es.jpg" alt="Théo et Mete en Espagne"><span class="langue-nom">Español</span></button>
+<button type="button" class="langue-bouton" data-lang="zh" aria-pressed="false"><img src="images/langue-zh.jpg" alt="Théo et Mete en Chine"><span class="langue-nom">中文</span><span class="langue-trans">Zhōngwén</span></button>
+<button type="button" class="langue-bouton" data-lang="pt" aria-pressed="false"><img src="images/langue-pt.jpg" alt="Théo et Mete au Portugal"><span class="langue-nom">Português</span></button>
+<button type="button" class="langue-bouton" data-lang="ru" aria-pressed="false"><img src="images/langue-ru.jpg" alt="Théo et Mete en Russie"><span class="langue-nom">Русский</span><span class="langue-trans">Russkiy</span></button>
+<button type="button" class="langue-bouton" data-lang="hi" aria-pressed="false"><img src="images/langue-hi.jpg" alt="Théo et Mete en Inde"><span class="langue-nom">हिन्दी</span><span class="langue-trans">Hindi</span></button>
+</div>
+<p class="pays-affiche" hidden>✦ France ✦</p>
+</section>
+
 <nav class="sommaire" id="sommaire" aria-label="Sommaire des épisodes">
 <h2>✦ Sommaire ✦</h2>
 <p class="aide">Choisis un épisode et touche « Lire ».</p>
@@ -324,5 +360,6 @@ footer{text-align:center;margin-top:60px;color:#bdb6e6;font-size:15px}
 <script>
 document.querySelectorAll('audio').forEach(function(a){a.addEventListener('play',function(){document.querySelectorAll('audio').forEach(function(b){if(b!==a){b.pause();}});});});
 </script>
+<script src="i18n.js"></script>
 </body>
 </html>
