@@ -129,6 +129,10 @@ body{padding-bottom:calc(var(--menu-bas-hauteur) + env(safe-area-inset-bottom,0p
 .signes button:active{transform:scale(.96)}
 .horo-note{color:var(--doux);font-size:14px!important}
 @media(max-width:420px){.signes{grid-template-columns:repeat(2,1fr)}}
+.horaires{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.horaires div{background:#ffffff12;border-radius:14px;padding:12px;text-align:center}
+.horaires .heure{display:block;color:var(--or);font-family:'Fredoka',sans-serif;font-size:26px;margin-top:4px}
+@media(max-width:420px){.horaires{grid-template-columns:1fr 1fr}}
 
 </style>
 </head>
@@ -160,6 +164,8 @@ body{padding-bottom:calc(var(--menu-bas-hauteur) + env(safe-area-inset-bottom,0p
       <p class="theme-jour" id="theme-jour"></p>
       <div class="carte"><h3 id="saint-titre">Le saint du jour</h3><p id="saint-texte"></p><button type="button" class="ouvrir" data-titre="saint-titre" data-texte="saint-texte">Ouvrir à droite →</button></div>
       <div class="carte"><h3 id="lune-titre">La lune</h3><div class="lune-rang"><span class="lune-icone" id="lune-icone">🌙</span><p id="lune-texte"></p></div><button type="button" class="ouvrir" data-titre="lune-titre" data-texte="lune-texte">Ouvrir à droite →</button></div>
+      <div class="carte" data-theme="soleil-lune"><h3 id="soleil-lune-titre">🌞🌙 Le soleil et la lune à Paris</h3><p>Heures calculées pour <strong>Paris</strong>. Ailleurs, ça change un peu.</p><div class="horaires"><div>🌅 Le soleil se lève<span class="heure" id="heure-soleil-leve">…</span></div><div>🌇 Le soleil se couche<span class="heure" id="heure-soleil-couche">…</span></div><div>🌙 La lune se lève<span class="heure" id="heure-lune-leve">…</span></div><div>🌙 La lune se couche<span class="heure" id="heure-lune-couche">…</span></div></div><p id="soleil-lune-texte"></p><button type="button" class="ouvrir" data-titre="soleil-lune-titre" data-texte="soleil-lune-texte">Ouvrir à droite →</button><button type="button" class="btn-ecouter" data-ecouter="soleil-lune-texte" aria-label="Écouter les heures du soleil et de la lune"><span>👂 Écouter</span></button></div>
+      <div class="carte" data-theme="dicton"><h3 id="dicton-titre">💬 Le dicton du jour</h3><p id="dicton-texte"></p><button type="button" class="ouvrir" data-titre="dicton-titre" data-texte="dicton-texte">Ouvrir à droite →</button><button type="button" class="btn-ecouter" data-ecouter="dicton-texte" aria-label="Écouter le dicton du jour"><span>👂 Écouter</span></button></div>
       <div class="carte" data-theme="decouverte"><h3 id="decouverte-titre">🔭 La découverte du jour</h3><p id="decouverte-texte"></p><button type="button" class="ouvrir" data-titre="decouverte-titre" data-texte="decouverte-texte">Ouvrir à droite →</button></div>
       <div class="carte" data-theme="action"><h3 id="jardin-titre">🌱 La petite action du jour</h3><p id="jardin-texte"></p><button type="button" class="ouvrir" data-titre="jardin-titre" data-texte="jardin-texte">Ouvrir à droite →</button><button type="button" class="btn-ecouter" data-ecouter="jardin-texte" aria-label="Écouter la petite action du jour"><svg class="oreille" viewBox="0 0 120 110" aria-hidden="true"><title>Oreille-papillon qui lit la fiche</title><path d="M58 48 C38 18 8 14 8 38 C8 58 34 66 56 60" fill="#ffd9b8" stroke="#e8a06a" stroke-width="5"/><path d="M62 48 C82 18 112 14 112 38 C112 58 86 66 64 60" fill="#ffd9b8" stroke="#e8a06a" stroke-width="5"/><path d="M50 42 C38 30 24 28 22 40 C21 50 36 54 50 52 M70 42 C82 30 96 28 98 40 C99 50 84 54 70 52" fill="none" stroke="#e8a06a" stroke-width="4" stroke-linecap="round"/><ellipse cx="60" cy="58" rx="17" ry="24" fill="#ffe7cf" stroke="#e8a06a" stroke-width="4"/><circle cx="53" cy="52" r="5" fill="#fff"/><circle cx="67" cy="52" r="5" fill="#fff"/><circle cx="53" cy="53" r="2.6" fill="#241a05"/><circle cx="67" cy="53" r="2.6" fill="#241a05"/><path d="M52 66 Q60 73 68 66" fill="none" stroke="#241a05" stroke-width="4" stroke-linecap="round"/><circle cx="47" cy="62" r="4" fill="#ffb3c2"/><circle cx="73" cy="62" r="4" fill="#ffb3c2"/><path d="M44 66 Q30 72 26 62 M76 66 Q90 72 94 62" fill="none" stroke="#6fe3d4" stroke-width="6" stroke-linecap="round"/><circle cx="25" cy="60" r="6" fill="#fff" stroke="#6fe3d4" stroke-width="3"/><circle cx="95" cy="60" r="6" fill="#fff" stroke="#6fe3d4" stroke-width="3"/><path d="M52 82 L50 94 M68 82 L70 94" stroke="#ff8fab" stroke-width="7" stroke-linecap="round"/><path d="M46 89 h9 M65 89 h9" stroke="#fff" stroke-width="3"/><ellipse cx="47" cy="99" rx="11" ry="6" fill="#3a86ff"/><ellipse cx="73" cy="99" rx="11" ry="6" fill="#3a86ff"/></svg><span>Écouter la fiche</span></button></div>
       <div class="carte" data-theme="horoscope"><h3 id="horoscope-titre">⭐ L'horoscope marrant de Vesper</h3><p>Choisis ton signe. C'est un jeu pour rire, pas une vraie prédiction !</p><div class="signes" id="signes" role="group" aria-label="Choisis ton signe"></div><p id="horoscope-texte"></p><p class="horo-note">Les vacances changent selon l'endroit : demande à un grand pour être sûr.</p><button type="button" class="ouvrir" data-titre="horoscope-titre" data-texte="horoscope-texte">Ouvrir à droite →</button><button type="button" class="btn-ecouter" data-ecouter="horoscope-texte" aria-label="Écouter l'horoscope marrant"><span>👂 Écouter</span></button></div>
@@ -300,7 +306,7 @@ var SIGNES=[["♈","Bélier","un petit bélier qui fonce en riant"],["♉","Taur
 var SAISON=[["la pomme, la poire, l'orange et le kiwi","le poireau, la carotte et le chou"],["la pomme, la poire, l'orange et le citron","le poireau, la carotte et les épinards"],["la pomme, la poire et le kiwi","la carotte, les épinards et les radis"],["la pomme et la rhubarbe","les radis, les asperges et les petits pois"],["les fraises et la rhubarbe","les petits pois, les radis et les courgettes"],["les fraises, les cerises et les abricots","la courgette, le concombre et les haricots verts"],["les abricots, les pêches, les prunes et le melon","la tomate, la courgette et le concombre"],["les pêches, les prunes, le melon et les mûres","la tomate, le maïs et les haricots verts"],["les pommes, les poires, les prunes et le raisin","la tomate, la courgette et la carotte"],["les pommes, les poires et le raisin","le potiron, la carotte et le poireau"],["les pommes, les poires et les kiwis","le potiron, le poireau et le chou"],["les pommes, les poires, les oranges et les clémentines","le poireau, la carotte et le potiron"]];
 var GOUTERS_RIGOLOS=["mange une banane comme un petit singe rigolo","mange une tartine de confiture, sans te mettre de moustache rouge","croque une pomme en faisant crac, crac, crac","bois un verre d'eau fraîche comme Lueur","goûte un kiwi, il pique un tout petit peu la langue","mange un morceau de pain avec un grand sourire"];
 var BLAGUES_HORO=["Ton étoile te fait un clin d'œil.","La lune te dit : bonjour, petit curieux !","Vesper secoue ses plumes de joie.","Une étoile filante passe : fais un vœu tout doux.","Le vent te chatouille les oreilles.","Le soleil te fait coucou derrière un nuage."];
-var THEMES_JOUR=[["🔭 Jour des découvertes","Aujourd'hui, la découverte passe en premier, comme une grande page d'almanach."],["🌱 Jour des petites actions","Aujourd'hui, on commence par faire quelque chose avec ses mains."],["⭐ Jour des étoiles","Aujourd'hui, l'horoscope marrant passe en premier, pour rire."],["😂 Jour des blagues","Aujourd'hui, on commence par rire, comme dans les almanachs d'autrefois."],["🦉 Jour des conseils de Vesper","Aujourd'hui, le petit conseil de Vesper ouvre la page."]];
+var THEMES_JOUR=[["🔭 Jour des découvertes","Aujourd'hui, la découverte passe en premier, comme une grande page d'almanach."],["🌱 Jour des petites actions","Aujourd'hui, on commence par faire quelque chose avec ses mains."],["⭐ Jour des étoiles","Aujourd'hui, l'horoscope marrant passe en premier, pour rire."],["😂 Jour des blagues","Aujourd'hui, on commence par rire, comme dans les almanachs d'autrefois."],["🦉 Jour des conseils de Vesper","Aujourd'hui, le petit conseil de Vesper ouvre la page."],["🌞 Jour du soleil et de la lune","Aujourd'hui, on regarde d'abord les heures du ciel à Paris."],["💬 Jour du dicton","Aujourd'hui, un petit dicton ouvre la page, comme autrefois."]];
 var signeChoisi=0;
 try{signeChoisi=parseInt(localStorage.getItem("vesper-signe")||"0",10)||0;}catch(e){}
 if(signeChoisi<0||signeChoisi>11)signeChoisi=0;
@@ -328,7 +334,7 @@ function construireSignes(d,n){
   document.getElementById("horoscope-texte").textContent=texteHoroscope(d,n);
 }
 function varierPagination(n){
-  var ordre=["decouverte","action","horoscope","blague","conseil"];
+  var ordre=["decouverte","action","horoscope","blague","conseil","soleil-lune","dicton"];
   var debut=n%ordre.length, rotation=ordre.slice(debut).concat(ordre.slice(0,debut));
   var parent=document.querySelector(".ephemeride");
   rotation.forEach(function(nom){
@@ -337,6 +343,96 @@ function varierPagination(n){
   });
   var theme=THEMES_JOUR[debut];
   document.getElementById("theme-jour").innerHTML="<strong>"+theme[0]+"</strong><br>"+theme[1]+" Les thèmes changent de place, comme dans les vieux almanachs.";
+}
+
+var DICTONS=["Après la pluie, le beau temps.","Petit à petit, l'oiseau fait son nid.","Qui sème le vent récolte la tempête.","Il n'y a pas de sot métier, il n'y a que de sottes gens.","Mieux vaut tard que jamais.","L'habit ne fait pas le moine.","Pierre qui roule n'amasse pas mousse.","Chat échaudé craint l'eau froide.","La nuit porte conseil.","Qui vivra verra.","Les petits ruisseaux font les grandes rivières.","Il faut tourner sept fois sa langue dans sa bouche avant de parler.","À cœur vaillant, rien d'impossible.","Le temps, c'est de l'argent, mais un sourire vaut de l'or.","On n'attrape pas les mouches avec du vinaigre.","Qui va à la chasse perd sa place.","Loin des yeux, loin du cœur.","Mieux vaut prévenir que guérir.","Tout vient à point à qui sait attendre.","La patience est la mère des vertus.","Un tiens vaut mieux que deux tu l'auras.","Qui aime bien châtie bien, mais Vesper préfère expliquer doucement.","En avril, ne te découvre pas d'un fil.","En mai, fais ce qu'il te plaît.","Noël au balcon, Pâques aux tisons.","Quand il pleut à la Saint-Médard, il pleut quarante jours plus tard. C'est un dicton, pas une promesse !","À la Sainte-Luce, les jours croissent du saut d'une puce.","Les jours rallongent, les oiseaux chantent.","Soleil d'hiver, petit feu dans le ciel.","Lune rousse, attention aux petites plantes.","Vent du nord, ciel clair et froid.","Nuages en moutons, beau temps à l'horizon.","Arc-en-ciel du matin, pluie en chemin. Arc-en-ciel du soir, beau temps à voir.","Brouillard en novembre, hiver tendre, dit-on.","Neige de décembre vaut fumier pour la terre.","Quand la lune est pleine, la nuit est claire.","Étoile du soir, espoir du lendemain.","Le matin a de l'or dans la bouche.","Qui se lève tôt voit le soleil se lever.","Mange des pommes, croque la vie.","Une pomme par jour éloigne le médecin, dit le dicton.","Les carottes rendent aimable, paraît-il !","Qui mange des épinards devient fort comme un héros.","La soupe fait grandir, dit grand-mère.","Pain chaud, cœur content.","Confiture sur la tartine, sourire en cuisine.","Banane du matin, énergie dans les mains.","Kiwi tout vert, vitamine dans l'air.","Bois de l'eau, ton corps te dit merci.","Dors bien, rêve loin.","Lire un peu chaque jour fait grandir la tête.","Partager un livre, c'est partager un trésor.","Un ami, c'est un soleil dans la poche.","Dire bonjour ouvre les portes.","Dire merci fait briller les cœurs.","Écouter avant de répondre, c'est déjà comprendre.","Trier, c'est aider la Terre.","Une graine semée est une promesse.","Arroser doucement fait pousser sûrement.","Regarder le ciel, c'est lire un grand livre.","Compter les étoiles, c'est rêver les yeux ouverts.","Vesper veille, la nuit est douce.","Théo et Mete avancent, épaule contre épaule."];
+function dictonDuJour(d,n){
+  if(n%23===0)return "Pas de dicton aujourd'hui : Vesper écoute le vent. Demain, un nouveau dicton viendra.";
+  return "« "+DICTONS[n%DICTONS.length]+" »";
+}
+// --- Soleil et lune : calculs simples, pour Paris par défaut ---
+var PARIS={lat:48.8566,lon:2.3522};
+function rad(x){return x*Math.PI/180;} function deg(x){return x*180/Math.PI;}
+function norm360(x){return ((x%360)+360)%360;}
+function debutJourParis(d){
+  var y=d.getFullYear(),m=d.getMonth(),j=d.getDate();
+  var utc=Date.UTC(y,m,j,0,0,0);
+  for(var i=0;i<3;i++){
+    var parts=new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Paris",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false}).formatToParts(new Date(utc));
+    var o={}; parts.forEach(function(p){o[p.type]=parseInt(p.value,10);});
+    var vu=Date.UTC(o.year,o.month-1,o.day,o.hour%24,o.minute,o.second);
+    utc+=Date.UTC(y,m,j)-vu;
+  }
+  return utc;
+}
+function heureParis(ms){
+  if(ms===null||ms===undefined)return "pas aujourd'hui";
+  return new Intl.DateTimeFormat("fr-FR",{timeZone:"Europe/Paris",hour:"2-digit",minute:"2-digit",hour12:false}).format(new Date(ms)).replace(":"," h ");
+}
+function positionSoleil(ms){
+  var jd=ms/86400000+2440587.5, T=(jd-2451545)/36525;
+  var L0=norm360(280.46646+T*(36000.76983+0.0003032*T));
+  var M=357.52911+T*(35999.05029-0.0001537*T);
+  var C=(1.914602-T*(0.004817+0.000014*T))*Math.sin(rad(M))+(0.019993-0.000101*T)*Math.sin(rad(2*M))+0.000289*Math.sin(rad(3*M));
+  var lambda=L0+C-0.00569-0.00478*Math.sin(rad(125.04-1934.136*T));
+  var eps=23+(26+((21.448-T*(46.815+T*(0.00059-T*0.001813)))/60))/60;
+  var ra=norm360(deg(Math.atan2(Math.cos(rad(eps))*Math.sin(rad(lambda)),Math.cos(rad(lambda)))));
+  var dec=deg(Math.asin(Math.sin(rad(eps))*Math.sin(rad(lambda))));
+  return {ra:ra,dec:dec,distance:149597870};
+}
+function positionLune(ms){
+  var jd=ms/86400000+2440587.5, T=(jd-2451545)/36525;
+  var Lp=norm360(218.3164477+481267.88123421*T);
+  var D=norm360(297.8501921+445267.1114034*T);
+  var M=norm360(357.5291092+35900.0502909*T);
+  var Mp=norm360(134.9633964+477198.8675055*T);
+  var F=norm360(93.2720950+483202.0175233*T);
+  var lon=Lp+6.289*Math.sin(rad(Mp))+1.274*Math.sin(rad(2*D-Mp))+0.658*Math.sin(rad(2*D))+0.214*Math.sin(rad(2*Mp))-0.186*Math.sin(rad(M))-0.114*Math.sin(rad(2*F));
+  var lat=5.128*Math.sin(rad(F))+0.281*Math.sin(rad(Mp+F))+0.278*Math.sin(rad(Mp-F))+0.173*Math.sin(rad(2*D-F));
+  var dist=385000.56-20905*Math.cos(rad(Mp))-3699*Math.cos(rad(2*D-Mp))-2956*Math.cos(rad(2*D));
+  var eps=23.4392911-0.0000004*(jd-2451545);
+  var x=Math.cos(rad(lat))*Math.cos(rad(lon));
+  var y=Math.cos(rad(eps))*Math.cos(rad(lat))*Math.sin(rad(lon))-Math.sin(rad(eps))*Math.sin(rad(lat));
+  var z=Math.sin(rad(eps))*Math.cos(rad(lat))*Math.sin(rad(lon))+Math.cos(rad(eps))*Math.sin(rad(lat));
+  return {ra:norm360(deg(Math.atan2(y,x))),dec:deg(Math.asin(z)),distance:dist};
+}
+function hauteur(ms,pos,estLune){
+  var jd=ms/86400000+2440587.5;
+  var gmst=norm360(280.46061837+360.98564736629*(jd-2451545));
+  var angleHoraire=norm360(gmst+PARIS.lon-pos.ra);
+  var alt=deg(Math.asin(Math.sin(rad(PARIS.lat))*Math.sin(rad(pos.dec))+Math.cos(rad(PARIS.lat))*Math.cos(rad(pos.dec))*Math.cos(rad(angleHoraire))));
+  if(estLune){var parallaxe=deg(Math.asin(6378.14/pos.distance)); alt-=parallaxe*Math.cos(rad(alt));}
+  return alt;
+}
+function evenementsCiel(d){
+  var debut=debutJourParis(d), pas=10*60*1000;
+  var res={soleilLeve:null,soleilCouche:null,luneLeve:null,luneCouche:null};
+  function cherche(estLune,seuil){
+    var leve=null,couche=null,precMs=debut,precH=hauteur(debut,estLune?positionLune(debut):positionSoleil(debut),estLune)-seuil;
+    for(var t=debut+pas;t<=debut+86400000;t+=pas){
+      var h=hauteur(t,estLune?positionLune(t):positionSoleil(t),estLune)-seuil;
+      if((precH<0&&h>=0)||(precH>=0&&h<0)){
+        var a=precMs,b=t;
+        for(var i=0;i<28;i++){var mid=(a+b)/2,hm=hauteur(mid,estLune?positionLune(mid):positionSoleil(mid),estLune)-seuil; if((precH<0&&hm<0)||(precH>=0&&hm>=0))a=mid;else b=mid;}
+        if(precH<0&&leve===null)leve=(a+b)/2;
+        if(precH>=0&&couche===null)couche=(a+b)/2;
+      }
+      precMs=t;precH=h;
+    }
+    return [leve,couche];
+  }
+  var s=cherche(false,-0.833), l=cherche(true,0.125);
+  res.soleilLeve=s[0];res.soleilCouche=s[1];res.luneLeve=l[0];res.luneCouche=l[1];
+  return res;
+}
+function afficherSoleilLuneDicton(d,n){
+  var e=evenementsCiel(d);
+  document.getElementById("heure-soleil-leve").textContent=heureParis(e.soleilLeve);
+  document.getElementById("heure-soleil-couche").textContent=heureParis(e.soleilCouche);
+  document.getElementById("heure-lune-leve").textContent=heureParis(e.luneLeve);
+  document.getElementById("heure-lune-couche").textContent=heureParis(e.luneCouche);
+  document.getElementById("soleil-lune-texte").textContent="À Paris, le soleil se lève à "+heureParis(e.soleilLeve)+" et se couche à "+heureParis(e.soleilCouche)+". La lune se lève à "+heureParis(e.luneLeve)+" et se couche à "+heureParis(e.luneCouche)+". Ce sont des heures calculées pour Paris : chez toi, ça peut changer un peu.";
+  document.getElementById("dicton-texte").textContent=dictonDuJour(d,n);
 }
 var choisi=new Date(); choisi.setHours(12,0,0,0);
 var aujourdhui=new Date(); aujourdhui.setHours(12,0,0,0);
@@ -364,6 +460,7 @@ function afficher(){
   document.getElementById("blague-texte").textContent=BLAGUES[n%BLAGUES.length];
   document.getElementById("conseil-texte").textContent=CONSEILS[n%CONSEILS.length];
   construireSignes(d,n);
+  afficherSoleilLuneDicton(d,n);
   varierPagination(n);
   var att=attitudeDuJour(d);
   document.getElementById("vesper-img").src="images/"+att+".jpg";
