@@ -22,6 +22,26 @@ header .date-jour{color:var(--turquoise);font-size:17px}
 header nav{margin-left:auto;display:flex;gap:10px;flex-wrap:wrap}
 .lien{display:inline-flex;align-items:center;min-height:48px;padding:10px 20px;border-radius:999px;border:2px solid var(--bord);color:var(--texte);text-decoration:none;font-family:'Fredoka',sans-serif;font-size:16px}
 .lien:active{background:#f5c86b33}
+.lien.actif{background:var(--or);color:#241a05;border-color:var(--or);font-weight:600}
+.ou-es-tu{color:var(--doux);font-size:14px;margin:0}
+.carte .ouvrir{font-family:'Fredoka',sans-serif;min-height:48px;margin-top:12px;padding:10px 20px;border-radius:999px;border:2px solid var(--or);background:none;color:var(--or);font-size:16px;cursor:pointer}
+.carte .ouvrir:active{transform:scale(.97);background:#f5c86b33}
+.activite-droite{background:#f5c86b1f;border:2px solid var(--or);border-radius:18px;padding:18px 20px;margin:0 0 22px}
+.activite-droite h3{color:var(--or);font-size:24px;margin:0 0 8px}
+.activite-droite p{font-size:19px;line-height:1.7;margin:0 0 16px}
+.activite-droite .boutons,.histoire .boutons{display:flex;flex-wrap:wrap;gap:10px}
+.btn-grand,.btn-retour{font-family:'Fredoka',sans-serif;min-height:54px;padding:12px 24px;border-radius:999px;font-size:17px;cursor:pointer}
+.btn-grand{background:var(--or);color:#241a05;border:2px solid var(--or);font-weight:600}
+.btn-retour{background:none;color:var(--texte);border:2px solid var(--bord)}
+.btn-grand:active,.btn-retour:active{transform:scale(.97)}
+.plein-ecran{position:fixed;inset:0;z-index:60;background:radial-gradient(1000px 600px at 50% -10%,#2c2c72 0%,var(--nuit) 65%);overflow-y:auto;padding:22px 20px 40px}
+.plein-ecran[hidden]{display:none}
+.plein-ecran .contenu{max-width:760px;margin:0 auto}
+.plein-ecran h2{color:var(--or);font-size:clamp(30px,6vw,44px);line-height:1.25;margin:18px 0 16px}
+.plein-ecran p{font-size:clamp(21px,3.4vw,27px);line-height:1.75}
+.plein-ecran .ou{color:var(--turquoise);font-size:15px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;margin:0}
+.plein-ecran .btn-retour{background:var(--or);color:#241a05;border-color:var(--or);font-weight:600}
+@media (max-width:620px){.ou-es-tu{display:none}.activite-droite p{font-size:18px}}
 .milieu{display:grid;grid-template-columns:248px 1fr;min-height:0}
 aside{border-right:1px solid var(--bord);padding:16px 14px;overflow-y:auto;background:#0b102688}
 aside h2{color:var(--or);font-size:19px;margin:0 0 4px;text-align:center}
@@ -79,9 +99,11 @@ footer .mention{width:100%;text-align:center;color:#bdb6e6;font-size:13px;margin
 <header>
   <h1>L'Almanach de Vesper</h1>
   <span class="date-jour" id="date-jour"></span>
-  <nav>
-    <a class="lien" href="index.html">Accueil</a>
-    <a class="lien" href="episodes.html">Les épisodes</a>
+  <p class="ou-es-tu">Tu es ici : L'Almanach de Vesper</p>
+  <nav aria-label="Navigation du site">
+    <a class="lien" href="index.html">🏠 Accueil</a>
+    <a class="lien" href="episodes.html">📖 Les épisodes</a>
+    <a class="lien actif" href="almanach.html" aria-current="page">📅 L'Almanach</a>
   </nav>
 </header>
 <div class="milieu">
@@ -98,27 +120,45 @@ footer .mention{width:100%;text-align:center;color:#bdb6e6;font-size:13px;margin
     <section class="ephemeride" aria-label="Éphéméride du jour">
       <p class="etiquette">L'éphéméride du jour</p>
       <h2 id="eph-date"></h2>
-      <div class="carte"><h3 id="saint-titre">Le saint du jour</h3><p id="saint-texte"></p></div>
-      <div class="carte"><h3>La lune</h3><div class="lune-rang"><span class="lune-icone" id="lune-icone">🌙</span><p id="lune-texte"></p></div></div>
-      <div class="carte"><h3>🔭 La découverte du jour</h3><p id="decouverte-texte"></p></div>
-      <div class="carte"><h3 id="jardin-titre">🌱 La petite action du jour</h3><p id="jardin-texte"></p></div>
-      <div class="carte"><h3>La blague de Vesper</h3><p id="blague-texte"></p></div>
-      <div class="carte"><h3>Le petit conseil du jour</h3><p id="conseil-texte"></p></div>
+      <div class="carte"><h3 id="saint-titre">Le saint du jour</h3><p id="saint-texte"></p><button type="button" class="ouvrir" data-titre="saint-titre" data-texte="saint-texte">Ouvrir à droite →</button></div>
+      <div class="carte"><h3 id="lune-titre">La lune</h3><div class="lune-rang"><span class="lune-icone" id="lune-icone">🌙</span><p id="lune-texte"></p></div><button type="button" class="ouvrir" data-titre="lune-titre" data-texte="lune-texte">Ouvrir à droite →</button></div>
+      <div class="carte"><h3 id="decouverte-titre">🔭 La découverte du jour</h3><p id="decouverte-texte"></p><button type="button" class="ouvrir" data-titre="decouverte-titre" data-texte="decouverte-texte">Ouvrir à droite →</button></div>
+      <div class="carte"><h3 id="jardin-titre">🌱 La petite action du jour</h3><p id="jardin-texte"></p><button type="button" class="ouvrir" data-titre="jardin-titre" data-texte="jardin-texte">Ouvrir à droite →</button></div>
+      <div class="carte"><h3 id="blague-titre">La blague de Vesper</h3><p id="blague-texte"></p><button type="button" class="ouvrir" data-titre="blague-titre" data-texte="blague-texte">Ouvrir à droite →</button></div>
+      <div class="carte"><h3 id="conseil-titre">Le petit conseil du jour</h3><p id="conseil-texte"></p><button type="button" class="ouvrir" data-titre="conseil-titre" data-texte="conseil-texte">Ouvrir à droite →</button></div>
     </section>
-    <section class="histoire" aria-label="L'histoire du jour">
+    <section class="histoire" id="frame-droite" aria-label="L'histoire et l'activité du jour">
+      <div class="activite-droite" id="activite-droite" hidden aria-live="polite">
+        <p class="etiquette">Ton activité, ici à droite — le menu reste là</p>
+        <h3 id="activite-titre"></h3>
+        <p id="activite-texte"></p>
+        <div class="boutons">
+          <button type="button" class="btn-grand" id="activite-grand">⛶ Afficher en grand écran</button>
+          <button type="button" class="btn-retour" id="activite-fermer">← Retour à l'histoire</button>
+        </div>
+      </div>
       <p class="etiquette">Théo et Mete en 1886</p>
       <h2 id="histoire-titre"></h2>
       <img class="illustration" id="histoire-img" src="images/episode-01.jpg" alt="Théo et Mete au pays des Éthers">
       <p class="texte" id="histoire-texte"></p>
+      <div class="boutons" style="margin:0 0 16px"><button type="button" class="btn-grand" id="histoire-grand">⛶ Afficher l'histoire en grand écran</button></div>
       <p class="pour-grands">À lire tout seul, ou avec maman, papa, ou qui tu veux. Les grands de 8 à 10 ans peuvent aider les plus petits.</p>
     </section>
+  </div>
+</div>
+<div class="plein-ecran" id="plein-ecran" hidden role="dialog" aria-modal="true" aria-labelledby="plein-titre">
+  <div class="contenu">
+    <p class="ou">L'Almanach de Vesper — grand écran</p>
+    <h2 id="plein-titre"></h2>
+    <p id="plein-texte"></p>
+    <button type="button" class="btn-retour" id="plein-retour">← Retour / Continuer</button>
   </div>
 </div>
 <footer>
   <button type="button" id="jour-avant">← Jour d'avant</button>
   <button type="button" id="jour-aujourdhui" class="principal">Aujourd'hui</button>
   <button type="button" id="jour-apres">Jour d'après →</button>
-  <p class="mention">© Nathalie Courtaux — Villa Notilus · Une page par jour, comme dans les almanachs d'autrefois.</p>
+  <p class="mention">© Nathalie Courtaux — Villa Notilus · Pax Cultura · Une page par jour, comme dans les almanachs d'autrefois.</p>
 </footer>
 <script>
 (function(){
@@ -270,6 +310,64 @@ function construireCalendrier(){
 document.getElementById("jour-avant").addEventListener("click",function(){choisi.setDate(choisi.getDate()-1);afficher();});
 document.getElementById("jour-apres").addEventListener("click",function(){choisi.setDate(choisi.getDate()+1);afficher();});
 document.getElementById("jour-aujourdhui").addEventListener("click",function(){choisi=new Date(aujourdhui);afficher();});
+// --- Navigation : activité à droite, grand écran, retour exactement au même endroit ---
+var dernierBouton=null, positions=null;
+function memoriserPositions(){
+  positions={};
+  [".milieu",".ephemeride",".histoire","aside"].forEach(function(sel){
+    var el=document.querySelector(sel); if(el)positions[sel]=el.scrollTop;
+  });
+  positions.fenetre=window.scrollY;
+}
+function restaurerPositions(){
+  if(!positions)return;
+  Object.keys(positions).forEach(function(sel){
+    if(sel==="fenetre")return;
+    var el=document.querySelector(sel); if(el)el.scrollTop=positions[sel];
+  });
+  window.scrollTo(0,positions.fenetre||0);
+}
+function ouvrirGrandEcran(titre,texte,bouton){
+  memoriserPositions(); dernierBouton=bouton||null;
+  document.getElementById("plein-titre").textContent=titre;
+  document.getElementById("plein-texte").textContent=texte;
+  var pe=document.getElementById("plein-ecran"); pe.hidden=false; pe.scrollTop=0;
+  document.getElementById("plein-retour").focus();
+}
+function fermerGrandEcran(){
+  document.getElementById("plein-ecran").hidden=true;
+  restaurerPositions();
+  if(dernierBouton)dernierBouton.focus();
+}
+document.getElementById("plein-retour").addEventListener("click",fermerGrandEcran);
+document.addEventListener("keydown",function(e){
+  if(e.key==="Escape"&&!document.getElementById("plein-ecran").hidden)fermerGrandEcran();
+});
+document.querySelectorAll(".carte .ouvrir").forEach(function(b){
+  b.addEventListener("click",function(){
+    var titre=document.getElementById(b.getAttribute("data-titre")).textContent;
+    var texte=document.getElementById(b.getAttribute("data-texte")).textContent;
+    document.getElementById("activite-titre").textContent=titre;
+    document.getElementById("activite-texte").textContent=texte;
+    var panneau=document.getElementById("activite-droite"); panneau.hidden=false;
+    var droite=document.getElementById("frame-droite");
+    droite.scrollTop=0;
+    if(window.innerWidth<=900)panneau.scrollIntoView({behavior:"smooth",block:"start"});
+    document.getElementById("activite-grand").focus();
+  });
+});
+document.getElementById("activite-fermer").addEventListener("click",function(){
+  document.getElementById("activite-droite").hidden=true;
+  document.getElementById("frame-droite").scrollTop=0;
+});
+document.getElementById("activite-grand").addEventListener("click",function(){
+  ouvrirGrandEcran(document.getElementById("activite-titre").textContent,
+                   document.getElementById("activite-texte").textContent,this);
+});
+document.getElementById("histoire-grand").addEventListener("click",function(){
+  ouvrirGrandEcran(document.getElementById("histoire-titre").textContent,
+                   document.getElementById("histoire-texte").textContent,this);
+});
 afficher();
 })();
 </script>

@@ -41,6 +41,11 @@ h1{font-family:'Fredoka','Nunito',system-ui,sans-serif;text-align:center;font-si
 .nav .desactive{color:#8f89b8;padding:10px 2px}
 .separateur{text-align:center;color:#f5c86b99;font-size:16px;letter-spacing:12px;margin:56px 0 -30px}
 footer{text-align:center;margin-top:60px;color:#bdb6e6;font-size:15px}
+.nav-site{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:0 auto 18px}
+.nav-site a{display:inline-flex;align-items:center;min-height:48px;padding:10px 20px;border-radius:999px;border:2px solid #f5c86b55;color:var(--texte);text-decoration:none;font-family:'Fredoka','Nunito',sans-serif;font-size:16px}
+.nav-site a.actif{background:var(--or);color:#241a05;border-color:var(--or);font-weight:600}
+.nav-site a:active{transform:scale(.97)}
+
 .ecouter{text-align:center;margin:18px auto 6px;max-width:560px}
 .ecouter .libelle{font-family:'Fredoka','Nunito',system-ui,sans-serif;color:var(--or);font-size:19px;margin:0 0 10px}
 .ecouter audio{width:100%;height:54px}
@@ -71,7 +76,11 @@ footer{text-align:center;margin-top:60px;color:#bdb6e6;font-size:15px}
 <body>
 <div class="etoiles"></div>
 <main>
-<div class="retour"><a href="index.html">← Retour à l'accueil</a></div>
+<nav class="nav-site" aria-label="Navigation du site">
+<a href="index.html">🏠 Accueil</a>
+<a href="episodes.html" class="actif" aria-current="page">📖 Les épisodes</a>
+<a href="almanach.html">📅 L'Almanach</a>
+</nav>
 <div class="lune">🌙</div>
 <h1 class="titre-episodes">Les épisodes</h1>
 <p class="sous">L'Odyssée de Théo et Mete au pays des Éthers de la création</p>
@@ -354,8 +363,12 @@ footer{text-align:center;margin-top:60px;color:#bdb6e6;font-size:15px}
 <div class="ecouter"><p class="libelle">🎧 Écouter l'épisode</p><audio controls preload="none" src="audio/episode-26.mp3"></audio></div>
 <nav class="nav" aria-label="Navigation épisode 26"><a href="#episode-25">← Épisode 25</a><a class="sommaire-lien" href="#sommaire">Sommaire</a><span class="desactive">À suivre… ✦</span></nav>
 </section>
-<div class="retour"><a href="index.html">← Retour à l'accueil</a></div>
-<footer>© Nathalie Courtaux — Villa Notilus</footer>
+<nav class="nav-site" aria-label="Navigation du site">
+<a href="index.html">🏠 Accueil</a>
+<a href="episodes.html" class="actif" aria-current="page">📖 Les épisodes</a>
+<a href="almanach.html">📅 L'Almanach</a>
+</nav>
+<footer>© Nathalie Courtaux — Villa Notilus · Pax Cultura</footer>
 </main>
 <script>
 document.querySelectorAll('audio').forEach(function(a){a.addEventListener('play',function(){document.querySelectorAll('audio').forEach(function(b){if(b!==a){b.pause();}});});});

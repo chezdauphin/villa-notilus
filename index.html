@@ -20,6 +20,11 @@ h1{font-family:'Fredoka','Nunito',system-ui,sans-serif;font-size:clamp(30px,7vw,
 .bouton{font-family:'Fredoka','Nunito',system-ui,sans-serif;display:inline-flex;align-items:center;justify-content:center;min-height:58px;padding:14px 40px;border-radius:999px;background:var(--or);color:#241a05;font-size:19px;font-weight:bold;text-decoration:none;box-shadow:0 10px 28px #f5c86b44}
 .bouton:active{background:#ffd98f}
 footer{margin-top:56px;color:#bdb6e6;font-size:15px}
+.nav-site{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:0 auto 18px}
+.nav-site a{display:inline-flex;align-items:center;min-height:48px;padding:10px 20px;border-radius:999px;border:2px solid #f5c86b55;color:var(--texte);text-decoration:none;font-family:'Fredoka','Nunito',sans-serif;font-size:16px}
+.nav-site a.actif{background:var(--or);color:#241a05;border-color:var(--or);font-weight:600}
+.nav-site a:active{transform:scale(.97)}
+
 
 /* Sélecteur de langue */
 .langues{margin:34px auto 6px;text-align:center}
@@ -47,6 +52,11 @@ footer{margin-top:56px;color:#bdb6e6;font-size:15px}
 <body>
 <div class="etoiles"></div>
 <main>
+<nav class="nav-site" aria-label="Navigation du site">
+<a href="index.html" class="actif" aria-current="page">🏠 Accueil</a>
+<a href="episodes.html">📖 Les épisodes</a>
+<a href="almanach.html">📅 L'Almanach</a>
+</nav>
 <img class="couverture" src="images/accueil.jpg" alt="Théo et Mete et leurs amis au pays des Éthers de la création">
 <h1 class="titre-accueil">L'Odyssée<br>de Théo et Mete</h1>
 <p class="phrase">Deux amis voyagent au pays des Éthers de la création, guidés par Vesper, l'étoile de sel.</p>
@@ -66,7 +76,7 @@ footer{margin-top:56px;color:#bdb6e6;font-size:15px}
 <p class="pays-affiche" hidden>✦ France ✦</p>
 </section>
 
-<footer>© Nathalie Courtaux — Villa Notilus</footer>
+<footer>© Nathalie Courtaux — Villa Notilus · Pax Cultura</footer>
 </main>
 <script src="i18n.js"></script>
 <script src="vesper.js"></script>
