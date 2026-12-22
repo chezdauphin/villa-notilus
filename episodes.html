@@ -241,6 +241,37 @@ html:not([lang="fr"]) .quiz{display:none}
 @media(max-width:560px){.quiz{padding:15px}.quiz-vesper{width:50px;height:50px}.quiz-reponse{flex:1 1 100%;text-align:center}.quiz-etoiles{font-size:19px}}
 @media(prefers-reduced-motion:reduce){.quiz-vesper.coucou,.quiz-retour.bravo{animation:none}.quiz-reponse:active{transform:none}}
 </style>
+
+<style id="style-enigme-vesper">
+/* Énigme de l'objet caché dans l'image (22 déc. 2026) */
+.enigme-image{position:relative;line-height:0}
+.enigme-image img{margin:0}
+.enigme-zone{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;border-radius:10px;background:transparent;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.enigme-zone:focus-visible{outline:5px solid #f5c86b;outline-offset:4px}
+.enigme-curseur,.enigme-trouve{position:absolute;z-index:2;transform:translate(-50%,-50%);pointer-events:none;line-height:1}
+.enigme-curseur{display:none;font-size:34px;color:#fff7e8;text-shadow:0 2px 8px #000,0 0 14px #f5c86b}
+.enigme-image.clavier .enigme-curseur{display:block}
+.enigme-trouve{display:none;font-size:54px;filter:drop-shadow(0 0 8px #fff3c4) drop-shadow(0 0 22px #f5c86b)}
+.enigme-trouve.allume{display:block;animation:enigme-allume .8s ease}
+@keyframes enigme-allume{0%{transform:translate(-50%,-50%) scale(.3) rotate(-30deg);opacity:.2}55%{transform:translate(-50%,-50%) scale(1.45) rotate(12deg);opacity:1}100%{transform:translate(-50%,-50%) scale(1) rotate(0);opacity:1}}
+.enigme{margin:14px 0 4px;padding:14px 16px;border:2px solid #f0dcb4;border-radius:20px;background:linear-gradient(145deg,#fffaf0,#fdf0f5 55%,#edf8f3);color:#2b3566;box-shadow:0 10px 26px #0000002b}
+html:not([lang="fr"]) .enigme{display:none}
+html:not([lang="fr"]) .enigme-zone{display:none}
+.enigme-ligne{display:flex;align-items:center;gap:12px}
+.enigme-etoile{flex:0 0 auto;font-size:34px;line-height:1;color:#b9b3d9;transition:transform .3s ease,filter .3s ease}
+.enigme-etoile.allume{color:#f5b921;filter:drop-shadow(0 0 7px #ffe9b8) drop-shadow(0 0 16px #f5c86b);transform:scale(1.22) rotate(10deg)}
+.enigme h3{font-family:'Fredoka','Nunito',system-ui,sans-serif;font-size:18px!important;line-height:1.3!important;margin:0;color:#2b3566}
+.enigme-consigne{font-size:15px!important;line-height:1.5!important;margin:3px 0 0;color:#4d5688}
+.enigme-retour{min-height:28px;margin:10px 0 0;padding:9px 13px;border-radius:15px;background:#ffffff99;font-size:15px!important;line-height:1.5!important;font-weight:700}
+.enigme-retour.bravo{background:#fff3c4;color:#6b4a00}
+.enigme-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:10px}
+.enigme-bouton{font-family:'Fredoka','Nunito',system-ui,sans-serif;min-height:46px;padding:9px 17px;border:2px solid #c9c2ec;border-radius:999px;background:#fff;color:#2b3566;font-size:15px;font-weight:600;cursor:pointer}
+.enigme-bouton:hover{border-color:#f5c86b;background:#fff7e8}
+.enigme-bouton:focus-visible{outline:4px solid #9b7bff;outline-offset:2px}
+.enigme-bouton[hidden]{display:none}
+@media(max-width:560px){.enigme{padding:13px}.enigme-etoile{font-size:30px}.enigme-bouton{flex:1 1 auto}}
+@media(prefers-reduced-motion:reduce){.enigme-trouve.allume{animation:none}.enigme-etoile{transition:none}}
+</style>
 </head>
 <body><div class="bandeau-notilus"><span class="petite-etoile" aria-hidden="true">✦</span><a href="index.html" aria-label="Portail Villa Notilus">Villa Notilus</a><span class="petite-etoile" aria-hidden="true">✦</span><a class="btn-malvoyants" href="malvoyants.html" aria-label="Version malvoyants et non-voyants : écouter la Villa Notilus"><span aria-hidden="true">🎧</span> Écouter ✦</a></div><div class="coquillages-promenade" aria-hidden="true"><span>🐚</span><span>🫧</span><span>🐚</span></div>
 <div class="etoiles"></div>
@@ -642,6 +673,155 @@ document.querySelectorAll('audio').forEach(function(a){a.addEventListener('play'
      }
     });
    });
+  });
+ });
+})();
+</script>
+
+<script id="script-enigme-vesper">
+(function(){
+ var ENIGMES={
+  1:{objet:"la goutte qui brille entre Théo et Mete",x:50,y:47},
+  2:{objet:"Lueur, la petite goutte bleue qui parle",x:50,y:56},
+  3:{objet:"la grande bulle du souvenir",x:62,y:25},
+  4:{objet:"la grande bulle du deuxième souvenir",x:43,y:28},
+  5:{objet:"Lueur, la petite goutte bleue",x:50,y:63},
+  6:{objet:"Lueur dans le tourbillon",x:66,y:56},
+  7:{objet:"le cœur bleu dans le vieil arbre",x:66,y:74},
+  8:{objet:"l’éclat en forme de cœur entre les mains",x:42,y:67},
+  9:{objet:"le cristal violet au loin",x:18,y:36},
+  10:{objet:"le cristal violet qui brille",x:16,y:26},
+  11:{objet:"Lueur, la petite goutte bleue",x:53,y:42},
+  12:{objet:"Lueur près du pont de vent",x:83,y:34},
+  13:{objet:"Violette, la gardienne du vent",x:72,y:66},
+  14:{objet:"la porte dorée du milieu",x:50,y:58},
+  15:{objet:"la porte de pluie turquoise",x:72,y:58},
+  16:{objet:"Lueur près de la rivière suspendue",x:63,y:82},
+  17:{objet:"le poisson d’étoiles doré",x:63,y:72},
+  18:{objet:"le grand albatros",x:27,y:18},
+  19:{objet:"la plume blanche dans le ciel",x:72,y:17},
+  20:{objet:"le livre ouvert qui brille",x:72,y:53},
+  21:{objet:"Vesper, l’étoile de sel",x:86,y:18},
+  22:{objet:"le livre ouvert qui brille",x:73,y:64},
+  23:{objet:"le cristal violet",x:62,y:34},
+  24:{objet:"Lueur, la petite goutte bleue",x:88,y:79},
+  25:{objet:"la clé dorée",x:57,y:47},
+  26:{objet:"le vieil albatros qui revient",x:72,y:45}
+ };
+ function region(e){
+  var v=e.y<34?"en haut":(e.y>67?"en bas":"au milieu");
+  var h=e.x<34?"à gauche":(e.x>67?"à droite":"au centre");
+  return v+" "+h;
+ }
+ function sonBravo(objet){
+  try{
+   var AudioCtx=window.AudioContext||window.webkitAudioContext;
+   if(AudioCtx){
+    var ctx=sonBravo.ctx||(sonBravo.ctx=new AudioCtx());
+    if(ctx.state==="suspended")ctx.resume();
+    [659.25,783.99,1046.5].forEach(function(freq,i){
+     var osc=ctx.createOscillator(),gain=ctx.createGain(),t=ctx.currentTime+i*.13;
+     osc.type="sine";osc.frequency.value=freq;
+     gain.gain.setValueAtTime(.0001,t);
+     gain.gain.exponentialRampToValueAtTime(.16,t+.03);
+     gain.gain.exponentialRampToValueAtTime(.0001,t+.34);
+     osc.connect(gain);gain.connect(ctx.destination);osc.start(t);osc.stop(t+.36);
+    });
+   }
+  }catch(err){}
+  try{
+   if("speechSynthesis" in window){
+    window.speechSynthesis.cancel();
+    var voix=new SpeechSynthesisUtterance("Bravo ! Tu as trouvé "+objet+" !");
+    voix.lang="fr-FR";voix.rate=.95;voix.pitch=1.08;
+    var fr=(window.speechSynthesis.getVoices()||[]).filter(function(v){return /^fr/i.test(v.lang);})[0];
+    if(fr)voix.voice=fr;
+    window.setTimeout(function(){window.speechSynthesis.speak(voix);},260);
+   }
+  }catch(err){}
+ }
+ document.querySelectorAll('section.episode').forEach(function(episode){
+  var numero=parseInt((episode.id||"").replace("episode-",""),10);
+  var enigme=ENIGMES[numero];
+  var figure=episode.querySelector("figure");
+  var image=figure?figure.querySelector("img"):null;
+  if(!enigme||!figure||!image||episode.querySelector(".enigme"))return;
+  var cadre=document.createElement("div");
+  cadre.className="enigme-image";
+  figure.insertBefore(cadre,image);
+  cadre.appendChild(image);
+  var curseur=document.createElement("span");
+  curseur.className="enigme-curseur";curseur.setAttribute("aria-hidden","true");curseur.textContent="☆";
+  curseur.style.left="50%";curseur.style.top="50%";
+  var marque=document.createElement("span");
+  marque.className="enigme-trouve";marque.setAttribute("aria-hidden","true");marque.textContent="⭐";
+  marque.style.left=enigme.x+"%";marque.style.top=enigme.y+"%";
+  var zone=document.createElement("button");
+  zone.type="button";zone.className="enigme-zone";
+  zone.setAttribute("aria-label","Image de l’épisode "+numero+". Cherche et touche "+enigme.objet+". Au clavier, déplace l’étoile avec les flèches, puis appuie sur Entrée.");
+  cadre.appendChild(curseur);cadre.appendChild(marque);cadre.appendChild(zone);
+
+  var carte=document.createElement("section");
+  carte.className="enigme";
+  carte.setAttribute("aria-labelledby","enigme-titre-"+numero);
+  carte.innerHTML='<div class="enigme-ligne"><span class="enigme-etoile" aria-hidden="true">☆</span><div><h3 id="enigme-titre-'+numero+'">🔎 L’énigme de Vesper</h3><p class="enigme-consigne">Cherche dans l’image : <strong>'+enigme.objet+'</strong>. Touche-le quand tu l’as trouvé !</p></div></div><p class="enigme-retour" role="status" aria-live="polite">L’étoile est éteinte… À toi de chercher ! 🐚</p><div class="enigme-actions"><button type="button" class="enigme-bouton enigme-indice">💡 Un indice</button><button type="button" class="enigme-bouton enigme-rejouer" hidden>↻ Rejouer</button></div>';
+  figure.insertAdjacentElement("afterend",carte);
+  var etoile=carte.querySelector(".enigme-etoile");
+  var retour=carte.querySelector(".enigme-retour");
+  var indice=carte.querySelector(".enigme-indice");
+  var rejouer=carte.querySelector(".enigme-rejouer");
+  var trouve=false,essais=0,clavierX=50,clavierY=50;
+  function verifier(x,y){
+   if(trouve)return;
+   var dx=x-enigme.x,dy=y-enigme.y;
+   if((dx*dx)/(17*17)+(dy*dy)/(17*17)<=1){
+    trouve=true;
+    etoile.textContent="⭐";etoile.classList.add("allume");
+    marque.classList.add("allume");
+    retour.classList.add("bravo");
+    retour.textContent="⭐ Bravo ! Tu as trouvé "+enigme.objet+" ! L’étoile s’allume !";
+    indice.hidden=true;rejouer.hidden=false;
+    sonBravo(enigme.objet);
+   }else{
+    essais++;
+    var sens=[];
+    if(dy>10)sens.push("plus haut");else if(dy<-10)sens.push("plus bas");
+    if(dx>10)sens.push("plus à gauche");else if(dx<-10)sens.push("plus à droite");
+    retour.classList.remove("bravo");
+    retour.textContent="Presque ! Cherche "+(sens.length?sens.join(" et "):"tout près d’ici")+". L’étoile attend encore… ☆";
+    if(essais>=3)retour.textContent+=" Indice : regarde "+region(enigme)+" de l’image. 💡";
+   }
+  }
+  zone.addEventListener("click",function(e){
+   if(e.detail===0)return;
+   var r=cadre.getBoundingClientRect();
+   verifier((e.clientX-r.left)/r.width*100,(e.clientY-r.top)/r.height*100);
+  });
+  zone.addEventListener("keydown",function(e){
+   var pas=e.shiftKey?2:6;
+   if(e.key.indexOf("Arrow")===0){
+    e.preventDefault();cadre.classList.add("clavier");
+    if(e.key==="ArrowLeft")clavierX=Math.max(0,clavierX-pas);
+    if(e.key==="ArrowRight")clavierX=Math.min(100,clavierX+pas);
+    if(e.key==="ArrowUp")clavierY=Math.max(0,clavierY-pas);
+    if(e.key==="ArrowDown")clavierY=Math.min(100,clavierY+pas);
+    curseur.style.left=clavierX+"%";curseur.style.top=clavierY+"%";
+   }else if(e.key==="Enter"||e.key===" "){
+    e.preventDefault();cadre.classList.add("clavier");verifier(clavierX,clavierY);
+   }
+  });
+  zone.addEventListener("blur",function(){cadre.classList.remove("clavier");});
+  indice.addEventListener("click",function(){
+   if(!trouve)retour.textContent="💡 Indice : regarde "+region(enigme)+" de l’image.";
+  });
+  rejouer.addEventListener("click",function(){
+   trouve=false;essais=0;clavierX=50;clavierY=50;
+   curseur.style.left="50%";curseur.style.top="50%";
+   etoile.textContent="☆";etoile.classList.remove("allume");
+   marque.classList.remove("allume");
+   retour.classList.remove("bravo");
+   retour.textContent="L’étoile est éteinte… À toi de chercher ! 🐚";
+   indice.hidden=false;rejouer.hidden=true;zone.focus();
   });
  });
 })();
