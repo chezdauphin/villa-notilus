@@ -70,6 +70,15 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--or);outline-offset:
   border:1.5px solid var(--or);background:#fff;color:var(--nuit);
   cursor:pointer;white-space:nowrap;
 }
+.btn-ecouter[aria-pressed="true"]{background:linear-gradient(135deg,#ffd98a,var(--or));color:#2a1c02}
+/* Repli visible si la voix de l'appareil ne répond pas : jamais « rien ne se passe » */
+.ecouter-repli{
+  position:fixed;top:calc(var(--haut) + 10px);left:16px;right:16px;z-index:60;
+  max-width:508px;margin:0 auto;padding:14px 18px;border-radius:20px;
+  background:#fff;border:1.5px solid #f3dfba;box-shadow:0 12px 32px #2b356633;
+  font-size:15px;line-height:1.5;color:var(--nuit);text-align:center;
+}
+.ecouter-repli[hidden]{display:none}
 
 /* ===== CENTRE : colonne centrée, blanc tournant ===== */
 main{
@@ -226,8 +235,10 @@ body{padding-bottom:calc(78px + env(safe-area-inset-bottom,0px))!important}
 
 <header class="bandeau">
   <a class="nom" href="index.html" aria-current="page" aria-label="Portail Villa Notilus"><span class="etoile" aria-hidden="true">✦</span> Villa Notilus <span class="etoile" aria-hidden="true">✦</span></a>
-  <button class="btn-ecouter" type="button" id="btn-ecouter" aria-label="Écouter le mot de bienvenue de Vesper sur cette page" title="Écouter le mot de bienvenue de Vesper">🎧 Écouter</button>
+  <button class="btn-ecouter" type="button" id="btn-ecouter" aria-pressed="false" aria-label="Écouter le mot de bienvenue de Vesper sur cette page" title="Écouter le mot de bienvenue de Vesper">🎧 Écouter</button>
 </header>
+
+<div class="ecouter-repli" id="ecouter-repli" role="status" aria-live="polite" hidden></div>
 
 <main>
   <h1>Villa Notilus</h1>
@@ -329,19 +340,110 @@ document.querySelectorAll('.langue-lien').forEach(function (lien) {
 
 /* Bouton Écouter : lit seulement le mot de bienvenue de cette page.
    Séparé de la version miroir non-voyants et malvoyants (descriptions et jeux),
-   qui a sa propre carte et son propre lien plus bas. */
-document.getElementById('btn-ecouter').addEventListener('click', function () {
-  var texte = "Bonjour ! Je suis Vesper, l'étoile de sel. Bienvenue à la Villa Notilus. " +
-    document.getElementById('phrase-jour').textContent + " " +
-    "Appuie sur Entrer pour commencer l'aventure de Théo et Mete.";
-  if ('speechSynthesis' in window) {
-    window.speechSynthesis.cancel();
-    var voix = new SpeechSynthesisUtterance(texte);
-    voix.lang = 'fr-FR';
-    voix.rate = 0.95;
-    window.speechSynthesis.speak(voix);
+   qui a sa propre carte et son propre lien plus bas.
+   Correction 22 déc. : sur Android, cancel() juste avant speak() avale
+   souvent la phrase et il ne se passe rien. Donc : on annule, on attend
+   un petit moment, on choisit une voix française, on garde la phrase en
+   mémoire, le bouton montre « Je parle… / Arrêter », et si la voix ne
+   démarre pas, le mot de Vesper s'affiche en repli visible. */
+(function () {
+  var bouton = document.getElementById('btn-ecouter');
+  var repli = document.getElementById('ecouter-repli');
+  var phraseEnCours = null; /* référence gardée : sinon Chrome peut la perdre */
+  var minuteur = null;
+  var enTrainDeParler = false;
+  var generation = 0; /* invalide une lecture annulée avant son départ */
+
+  function texteBienvenue() {
+    return "Bonjour ! Je suis Vesper, l'étoile de sel. Bienvenue à la Villa Notilus. " +
+      document.getElementById('phrase-jour').textContent + " " +
+      "Appuie sur Entrer pour commencer l'aventure de Théo et Mete.";
   }
-});
+  function boutonRepos() {
+    enTrainDeParler = false;
+    bouton.textContent = "🎧 Écouter";
+    bouton.setAttribute('aria-pressed', 'false');
+    bouton.setAttribute('aria-label', "Écouter le mot de bienvenue de Vesper sur cette page");
+  }
+  function boutonParle() {
+    enTrainDeParler = true;
+    bouton.textContent = "⏹ Arrêter";
+    bouton.setAttribute('aria-pressed', 'true');
+    bouton.setAttribute('aria-label', "Arrêter la lecture du mot de bienvenue de Vesper");
+  }
+  function montrerRepli() {
+    boutonRepos();
+    repli.textContent = "🦉 " + texteBienvenue();
+    repli.hidden = false;
+    window.setTimeout(function () { repli.hidden = true; }, 12000);
+  }
+  function voixFrancaise() {
+    try {
+      var voix = window.speechSynthesis.getVoices() || [];
+      for (var i = 0; i < voix.length; i++) {
+        if (voix[i].lang && /^fr/i.test(voix[i].lang)) return voix[i];
+      }
+    } catch (e) {}
+    return null;
+  }
+  /* Préparer les voix dès l'arrivée sur la page (Android les charge tard). */
+  if ('speechSynthesis' in window) {
+    voixFrancaise();
+    if (typeof window.speechSynthesis.addEventListener === 'function') {
+      window.speechSynthesis.addEventListener('voiceschanged', voixFrancaise);
+    }
+  }
+
+  function parler(essai) {
+    var synthese = window.speechSynthesis;
+    var phrase = new SpeechSynthesisUtterance(texteBienvenue());
+    phraseEnCours = phrase;
+    phrase.lang = 'fr-FR';
+    phrase.rate = 0.95;
+    phrase.pitch = 1.05;
+    phrase.volume = 1;
+    var voix = voixFrancaise();
+    if (voix) phrase.voice = voix;
+    var demarre = false;
+    phrase.onstart = function () { demarre = true; boutonParle(); };
+    phrase.onend = function () { if (phraseEnCours === phrase) boutonRepos(); };
+    phrase.onerror = function (e) {
+      if (e && (e.error === 'canceled' || e.error === 'interrupted')) return;
+      if (essai < 1) { parler(essai + 1); } else { montrerRepli(); }
+    };
+    try { synthese.resume(); } catch (e) {}
+    synthese.speak(phrase);
+    /* Si rien ne démarre, on réessaie une fois, puis repli visible. */
+    window.clearTimeout(minuteur);
+    minuteur = window.setTimeout(function () {
+      if (!demarre && phraseEnCours === phrase) {
+        if (essai < 1) { parler(essai + 1); } else { montrerRepli(); }
+      }
+    }, 1800);
+  }
+
+  bouton.addEventListener('click', function () {
+    repli.hidden = true;
+    if (!('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') {
+      montrerRepli();
+      return;
+    }
+    if (enTrainDeParler || window.speechSynthesis.speaking || window.speechSynthesis.pending) {
+      generation++;
+      phraseEnCours = null;
+      window.clearTimeout(minuteur);
+      window.speechSynthesis.cancel();
+      boutonRepos();
+      return;
+    }
+    bouton.textContent = "🎧 Je parle…";
+    enTrainDeParler = true;
+    var maGeneration = ++generation;
+    /* Annuler d'abord, parler ensuite : jamais les deux dans la même seconde. */
+    window.speechSynthesis.cancel();
+    window.setTimeout(function () { if (maGeneration === generation) parler(0); }, 300);
+  });
+})();
 </script>
 </body>
 </html>
