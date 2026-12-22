@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Villa Notilus ✦ L'Odyssée de Théo et Mete</title>
+<title>Villa Notilus</title>
 <meta name="description" content="Villa Notilus, le portail : L'Odyssée de Théo et Mete au pays des Éthers et L'éphéméride de Vesper.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -121,9 +121,59 @@ h1 .ligne2{display:block;font-size:clamp(25px,6.8vw,32px);color:#fff7e8;margin-t
  .vesper-wrap{right:26px!important}
 }
 </style>
+
+<style id="style-allege-22dec-8h57">
+/* Allege 22 dec 8h57 : juste Villa Notilus + visuel heros, tout respire */
+:root{--haut:44px;--bas:46px}
+.bandeau-notilus{gap:7px;padding:4px 10px}
+.bandeau-notilus .nom{font-size:15px;letter-spacing:.14em}
+.petite-etoile{font-size:9px}
+.btn-ecouter{min-height:30px;padding:4px 11px;font-size:11px;font-weight:600;border-width:1px;background:linear-gradient(135deg,#ffe9b8,#ffd9ec);box-shadow:0 3px 10px #0006}
+main{padding:10px 12px 2px}
+.telephone{min-height:460px}
+.contenu{padding:38px 18px 26px}
+.vesper-haut{gap:3px}
+.vesper-haut img{width:46px;height:46px;border-width:2px}
+.bonjour{font-size:11px}
+h1{margin:auto 0 0;font-family:'Quicksand','Fredoka',system-ui,sans-serif;font-size:clamp(34px,9vw,44px);font-weight:500;letter-spacing:.06em;background:linear-gradient(100deg,#fff7e8,#ffe9b8 45%,#ffd9ec 80%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.aventure{margin:5px 0 0;font-size:13px;letter-spacing:.08em;color:#fff7e8;text-shadow:0 2px 10px #000}
+.liens{gap:10px;margin-top:18px}
+.bouton.entrer{min-height:42px;padding:9px 34px;font-size:14px}
+.bouton.secondaire{min-height:30px;padding:5px 10px;font-size:11.5px;border:none;background:none;backdrop-filter:none;text-decoration:underline;text-underline-offset:3px}
+.liens-secondaires{gap:14px}
+.pied-notilus{font-size:9.5px;padding:6px 10px 2px;opacity:.75}
+.menu-bas-fixe{grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;padding:4px 6px calc(4px + env(safe-area-inset-bottom,0px))}
+.menu-bas-fixe a{flex-direction:column;gap:0;min-height:36px;padding:3px 2px;border-radius:12px;border-width:1px;font-size:9.5px;font-weight:500}
+.menu-bas-fixe .icone{font-size:13px}
+.vesper-wrap{top:calc(var(--haut) + 8px)!important;right:10px!important}
+.vesper-wrap .vesper-owl{width:42px!important;height:42px!important}
+@media (max-width:700px){
+ .bandeau-notilus .nom{font-size:14px}
+ .btn-ecouter{font-size:10.5px;min-height:29px;padding:4px 10px}
+ .telephone{min-height:440px}
+ .menu-bas-fixe a{min-height:36px;font-size:9.5px}
+}
+@media (min-width:900px){
+ :root{--haut:50px;--bas:48px}
+ .bandeau-notilus .nom{font-size:18px;letter-spacing:.2em}
+ .btn-ecouter{right:20px;font-size:11px}
+ .telephone{min-height:500px}
+ .contenu{padding:30px 40px 36px}
+ .vesper-haut img{width:58px;height:58px}
+ .bonjour{font-size:12px}
+ h1{font-size:clamp(52px,6.5vw,76px)}
+ .aventure{font-size:16px;margin-top:8px}
+ .liens{flex-direction:column;gap:12px;margin-top:22px}
+ .bouton.entrer{min-height:46px;padding:11px 44px;font-size:15px}
+ .pied-notilus{font-size:10px}
+ .menu-bas-fixe{grid-template-columns:repeat(5,minmax(0,130px));gap:6px}
+ .menu-bas-fixe a{flex-direction:row;gap:5px;min-height:34px;font-size:11px}
+ .vesper-wrap{right:20px!important}
+}
+</style>
 </head>
 <body>
-<div class="bandeau-notilus"><span class="petite-etoile" aria-hidden="true">✦</span><a class="nom" href="index.html" aria-current="page" aria-label="Portail Villa Notilus">Villa Notilus</a><span class="petite-etoile" aria-hidden="true">✦</span><a class="btn-ecouter" href="malvoyants.html" aria-label="Version malvoyants et non-voyants : écouter la Villa Notilus"><span aria-hidden="true">🔊</span> Écouter la Villa ✦</a></div>
+<div class="bandeau-notilus"><span class="petite-etoile" aria-hidden="true">✦</span><a class="nom" href="index.html" aria-current="page" aria-label="Portail Villa Notilus">Villa Notilus</a><span class="petite-etoile" aria-hidden="true">✦</span><a class="btn-ecouter" href="malvoyants.html" aria-label="Version malvoyants et non-voyants : écouter la Villa Notilus"><span aria-hidden="true">🎧</span> Écouter ✦</a></div>
 <main>
 <div class="smartphone">
 <span class="btn-lateral btn-silence" aria-hidden="true"></span>
@@ -137,26 +187,24 @@ h1 .ligne2{display:block;font-size:clamp(25px,6.8vw,32px);color:#fff7e8;margin-t
 <div class="contenu">
 <div class="vesper-haut">
 <img src="images/vesper.jpg" alt="Vesper, l'étoile de sel, qui accueille l'enfant">
-<p class="bonjour">Bonjour ! Je suis Vesper, l'étoile de sel.</p>
+<p class="bonjour">Bonjour !</p>
 </div>
-<p class="surtitre">Bienvenue dans les Éthers</p>
-<h1><span class="ligne1">L'Odyssée</span><span class="ligne2">de Théo et Mete</span></h1>
-<p class="sous-titre">Entre coquillages et étoiles, choisis ton aventure…</p>
+<h1>Villa Notilus</h1>
+<p class="aventure">L'Odyssée de Théo et Mete</p>
 <div class="liens">
 <a class="bouton entrer" href="accueil.html">Entrer ✦</a>
 <div class="liens-secondaires">
-<a class="bouton secondaire" href="episodes.html">📖 Les épisodes</a>
-<a class="bouton secondaire" href="almanach.html">📅 L'éphéméride de Vesper</a>
+<a class="bouton secondaire" href="episodes.html">Les épisodes</a>
+<a class="bouton secondaire" href="almanach.html">L'éphéméride de Vesper</a>
 </div>
 </div>
-<p class="adresse-etoiles">✦ Villa Notilus, 1 étoile de sel, près de la Lune ✦</p>
 </div>
 </section>
 <div class="barre-accueil" aria-hidden="true"></div>
 </div>
 </main>
-<div class="pied-notilus" role="contentinfo">© 2026 Villa Notilus™ · « Savoir, c’est voir » · Pax Cultura — spiritualité et philosophie, art, sciences, réunis dans l’unité de la culture, l’amour de l’humanité, l’accès au savoir pour tous<br><a href="mailto:vesper.villanotilus@gmail.com" aria-label="Écrire à Vesper">✦ 26, passage de l’Opale, troisième planète après la Lune, pays des Éthers ✦</a></div>
+<div class="pied-notilus" role="contentinfo">© 2026 Villa Notilus™ · « Savoir, c’est voir » · <a href="mailto:vesper.villanotilus@gmail.com" aria-label="Écrire à Vesper">✦ 26, passage de l’Opale, pays des Éthers ✦</a></div>
 <script src="vesper.js"></script>
-<nav class="menu-bas-fixe" aria-label="Menu fixe du bas"><a href="accueil.html"><span class="icone" aria-hidden="true">🏠</span><span>Accueil</span></a><a href="episodes.html"><span class="icone" aria-hidden="true">📖</span><span>Épisodes</span></a><a href="almanach.html"><span class="icone" aria-hidden="true">📅</span><span>Éphéméride</span></a><a href="renseignements.html"><span class="icone" aria-hidden="true">ℹ️</span><span>Renseignements</span></a><a class="contact-mail" href="mailto:vesper.villanotilus@gmail.com" aria-label="Écrire à Vesper : vesper.villanotilus@gmail.com" title="Écrire à Vesper"><span class="icone" aria-hidden="true">📬</span><span class="adresse">vesper.villanotilus@gmail.com</span></a></nav>
+<nav class="menu-bas-fixe" aria-label="Menu fixe du bas"><a href="accueil.html"><span class="icone" aria-hidden="true">🏠</span><span>Accueil</span></a><a href="episodes.html"><span class="icone" aria-hidden="true">📖</span><span>Épisodes</span></a><a href="almanach.html"><span class="icone" aria-hidden="true">📅</span><span>Éphéméride</span></a><a href="renseignements.html"><span class="icone" aria-hidden="true">ℹ️</span><span>Infos</span></a><a class="contact-mail" href="mailto:vesper.villanotilus@gmail.com" aria-label="Écrire à Vesper : vesper.villanotilus@gmail.com" title="Écrire à Vesper"><span class="icone" aria-hidden="true">📬</span><span>Écrire</span></a></nav>
 </body>
 </html>
