@@ -44,7 +44,7 @@ body{
 /* Détail de la villa grossi, en fond très léger */
 body::before{
   content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
-  background:url("images/villa-notilus-portail.webp") center 30%/180% auto no-repeat;
+  background:url("images/accueil.jpg") center 30%/180% auto no-repeat;
   opacity:.14;filter:saturate(1.15);
 }
 a:focus-visible,button:focus-visible{outline:3px solid var(--or);outline-offset:3px;border-radius:8px}
@@ -74,7 +74,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--or);outline-offset:
 /* ===== CENTRE : colonne centrée, blanc tournant ===== */
 main{
   max-width:540px;margin:0 auto;
-  padding:26px 24px 34px;
+  padding:18px 24px 34px;
   display:flex;flex-direction:column;align-items:center;
   text-align:center;gap:18px;
 }
@@ -82,6 +82,7 @@ main{
 /* Vesper bien visible, animé en flottement doux, nom clair */
 .vesper{display:flex;flex-direction:column;align-items:center;gap:8px}
 .vesper .portrait{
+  color:transparent;background:#fff3d6;
   width:96px;height:96px;border-radius:50%;object-fit:cover;
   border:3px solid #fff;
   box-shadow:0 10px 26px #e9a83a44,0 0 0 2px var(--rose);
@@ -123,7 +124,7 @@ h1{
 /* Illustration remontée, seule et lisible, rien écrit dessus */
 figure{margin:0;width:100%}
 figure img{
-  display:block;width:100%;
+  display:block;width:100%;color:transparent;background:linear-gradient(160deg,#fdf3e3,#fdeef4,#e9f6f1);
   aspect-ratio:4/3.6;object-fit:cover;object-position:center 38%;
   border-radius:26px;border:6px solid #fff;
   box-shadow:0 14px 38px #2b356626;
@@ -148,6 +149,16 @@ figcaption{margin-top:10px;font-size:13px;color:#5a6080}
   text-decoration-thickness:2px;text-underline-offset:4px;
 }
 .rubriques .motif{margin-right:8px;text-decoration:none}
+.langues{width:100%;background:var(--carte);border:1.5px solid #f3dfba;border-radius:24px;padding:16px 14px 14px;box-shadow:0 8px 24px #2b356614}
+.langues h2{margin:0 0 4px;font-family:'Fredoka','Nunito',system-ui,sans-serif;font-size:19px;color:var(--nuit)}
+.langues .aide-langue{margin:0 0 12px;font-size:12.5px;color:#6a7099}
+.langues-rang{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.langue-lien{display:flex;flex-direction:column;align-items:center;gap:5px;width:62px;text-decoration:none;color:var(--nuit);font-size:11.5px;font-weight:700}
+.langue-lien img{width:54px;height:54px;object-fit:cover;object-position:top center;border-radius:50%;border:3px solid #fff;box-shadow:0 6px 16px #2b356622;color:transparent;background:#fdf3e3}
+.langue-lien:active img{transform:scale(.95)}
+.miroir{width:100%;background:#eef6ffcc;border:1.5px solid #c9dcf5;border-radius:24px;padding:16px 18px}
+.miroir p{margin:0 0 8px;font-size:13.5px;color:#5a6080}
+.miroir a{font-size:15px;color:var(--nuit);font-weight:700}
 .version-douce{font-size:13.5px;color:#5a6080;margin:0}
 .version-douce a{color:var(--nuit);font-weight:700}
 
@@ -188,17 +199,17 @@ figcaption{margin-top:10px;font-size:13px;color:#5a6080}
 
 <header class="bandeau">
   <a class="nom" href="index.html" aria-current="page" aria-label="Portail Villa Notilus"><span class="etoile" aria-hidden="true">✦</span> Villa Notilus <span class="etoile" aria-hidden="true">✦</span></a>
-  <button class="btn-ecouter" type="button" id="btn-ecouter" aria-label="Écouter le mot de bienvenue de Vesper">🎧 Écouter</button>
+  <button class="btn-ecouter" type="button" id="btn-ecouter" aria-label="Écouter le mot de bienvenue de Vesper sur cette page" title="Écouter le mot de bienvenue de Vesper">🎧 Écouter</button>
 </header>
 
 <main>
-  <div class="vesper">
-    <img class="portrait" src="images/vesper.jpg" alt="Vesper, l'étoile de sel, petit hibou aux plumes douces">
-    <p class="qui">Bonjour ! Je suis Vesper<span>l'étoile de sel, je t'accueille à la Villa</span></p>
-  </div>
-
   <h1>Villa Notilus</h1>
   <p class="aventure"><strong>L'Odyssée de Théo et Mete</strong> au pays des Éthers</p>
+
+  <div class="vesper">
+    <img class="portrait" src="images/vesper-soleil.jpg" alt="Vesper, l'étoile de sel, petit hibou aux plumes douces">
+    <p class="qui">Bonjour ! Je suis Vesper<span>l'étoile de sel, je t'accueille à la Villa</span></p>
+  </div>
 
   <section class="ephemeride" aria-labelledby="ephemeride-titre">
     <p class="jour" id="ephemeride-titre">🐚 L'éphéméride de Vesper · <span id="jour-date">aujourd'hui</span></p>
@@ -207,7 +218,7 @@ figcaption{margin-top:10px;font-size:13px;color:#5a6080}
   </section>
 
   <figure>
-    <img src="images/villa-notilus-portail.webp" alt="La Villa Notilus, villa en coquillages et perles dans les Éthers, Théo et Mete la regardent, les anneaux rouges de la Pax Cultura dans le ciel">
+    <img src="images/accueil.jpg" alt="Théo et Mete devant la Villa Notilus, dans les Éthers">
     <figcaption>La Villa Notilus, dans les Éthers ✦</figcaption>
   </figure>
 
@@ -218,8 +229,24 @@ figcaption{margin-top:10px;font-size:13px;color:#5a6080}
     <li><a href="almanach.html"><span class="motif" aria-hidden="true">⭐</span>L'éphéméride de Vesper, jour par jour</a></li>
   </ul>
 
-  <p class="version-douce">Pour écouter et découvrir autrement :<br>
-  <a href="malvoyants.html">Version pour les personnes non-voyantes et malvoyantes</a></p>
+  <section class="langues" aria-labelledby="langues-titre">
+    <h2 id="langues-titre">🌍 Choisis ta langue</h2>
+    <p class="aide-langue">Touche une langue : les épisodes s'ouvrent dans cette langue.</p>
+    <div class="langues-rang">
+      <a class="langue-lien" href="episodes.html" data-lang="fr"><img src="images/langue-fr.jpg" alt="Théo et Mete en France"><span>Français</span></a>
+      <a class="langue-lien" href="episodes.html" data-lang="en"><img src="images/langue-en.jpg" alt="Théo et Mete en Angleterre"><span>English</span></a>
+      <a class="langue-lien" href="episodes.html" data-lang="es"><img src="images/langue-es.jpg" alt="Théo et Mete en Espagne"><span>Español</span></a>
+      <a class="langue-lien" href="episodes.html" data-lang="zh"><img src="images/langue-zh.jpg" alt="Théo et Mete en Chine"><span>中文 Zhōngwén</span></a>
+      <a class="langue-lien" href="episodes.html" data-lang="pt"><img src="images/langue-pt.jpg" alt="Théo et Mete au Portugal"><span>Português</span></a>
+      <a class="langue-lien" href="episodes.html" data-lang="ru"><img src="images/langue-ru.jpg" alt="Théo et Mete en Russie"><span>Русский Russkiy</span></a>
+      <a class="langue-lien" href="episodes.html" data-lang="hi"><img src="images/langue-hi.jpg" alt="Théo et Mete en Inde"><span>हिन्दी Hindi</span></a>
+    </div>
+  </section>
+
+  <section class="miroir" aria-labelledby="miroir-titre">
+    <p id="miroir-titre">🔊 Une autre façon de découvrir la Villa, avec descriptions racontées et jeux d'écoute :</p>
+    <a href="malvoyants.html">Version pour les personnes non-voyantes et malvoyantes</a>
+  </section>
 
   <footer class="pied">
     © 2026 Villa Notilus™ · « Savoir, c’est voir »<br>
@@ -266,8 +293,16 @@ figcaption{margin-top:10px;font-size:13px;color:#5a6080}
     "« " + PHRASES[Math.abs(n) % PHRASES.length] + " »";
 })();
 
-/* Bouton Écouter : lit le mot de bienvenue à voix haute.
-   Séparé de la version non-voyants et malvoyants, qui a son propre lien. */
+/* Choix des langues : mémorisé pour episodes.html (clé villa-lang, lue par i18n.js). */
+document.querySelectorAll('.langue-lien').forEach(function (lien) {
+  lien.addEventListener('click', function () {
+    try { localStorage.setItem('villa-lang', lien.dataset.lang); } catch (e) {}
+  });
+});
+
+/* Bouton Écouter : lit seulement le mot de bienvenue de cette page.
+   Séparé de la version miroir non-voyants et malvoyants (descriptions et jeux),
+   qui a sa propre carte et son propre lien plus bas. */
 document.getElementById('btn-ecouter').addEventListener('click', function () {
   var texte = "Bonjour ! Je suis Vesper, l'étoile de sel. Bienvenue à la Villa Notilus. " +
     document.getElementById('phrase-jour').textContent + " " +
