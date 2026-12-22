@@ -2,62 +2,160 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Villa Notilus — Portail</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Villa Notilus ✦ L'Odyssée de Théo et Mete</title>
 <meta name="description" content="Villa Notilus, le portail : L'Odyssée de Théo et Mete au pays des Éthers et L'éphéméride de Vesper.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Nunito:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Nunito:ital,wght@0,400;0,600;0,700;1,400&family=Quicksand:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--nuit:#0b1026;--or:#f5c86b;--texte:#fff7e8;--doux:#c9c2ec;--menu-bas-hauteur:66px}
+:root{--nuit:#0b1026;--or:#f5c86b;--texte:#fff7e8;--doux:#e8e2ff;--haut:52px;--bas:58px}
 *{box-sizing:border-box}
-body{margin:0;padding-top:52px;padding-bottom:calc(var(--menu-bas-hauteur) + env(safe-area-inset-bottom,0px));font-family:'Nunito',system-ui,-apple-system,'Segoe UI',sans-serif;background:radial-gradient(1200px 650px at 50% -10%,#2c2c72 0%,var(--nuit) 62%);color:var(--texte);min-height:100vh}
-.bandeau-notilus{position:fixed;top:0;left:0;right:0;z-index:80;display:flex;align-items:center;justify-content:center;gap:10px;padding:7px 12px;background:linear-gradient(180deg,#171b42f5,#0b1026ee);border-bottom:2px solid #f5c86b66;backdrop-filter:blur(8px)}
-.bandeau-notilus a{font-family:'Fredoka','Nunito',system-ui,sans-serif;font-size:clamp(19px,3.4vw,26px);font-weight:600;letter-spacing:.06em;color:#ffe9b8;text-decoration:none}
-.bandeau-notilus .petite-etoile{color:var(--or);font-size:13px}
-main{position:relative;z-index:2;max-width:760px;margin:0 auto;padding:18px 20px 40px;text-align:center}
-.visuel{display:block;width:100%;max-width:520px;height:auto;margin:0 auto;border-radius:16px;box-shadow:0 20px 50px #00000088}
-.bonjour{font-family:'Fredoka','Nunito',system-ui,sans-serif;font-size:clamp(18px,4vw,22px);color:var(--or);margin:20px 0 6px}
-.phrase{font-size:16px;line-height:1.6;color:var(--doux);font-style:italic;margin:0 auto 22px;max-width:540px}
-.liens{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
-.bouton{font-family:'Fredoka','Nunito',system-ui,sans-serif;display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 26px;border-radius:999px;background:var(--or);color:#241a05;font-size:17px;font-weight:bold;text-decoration:none;box-shadow:0 8px 22px #f5c86b44}
-.bouton.secondaire{background:none;border:2px solid var(--or);color:var(--or);box-shadow:none;font-size:16px}
-.adresse-etoiles{text-align:center;color:var(--doux);font-size:13px;letter-spacing:.04em;margin:28px 0 4px}
-.coquillages-promenade{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
-.coquillages-promenade span{position:absolute;font-size:15px;opacity:.5;animation:promenade 26s linear infinite}
-.coquillages-promenade span:nth-child(1){left:4%;top:18%}
-.coquillages-promenade span:nth-child(2){left:92%;top:30%;animation-delay:-9s;font-size:12px}
-.coquillages-promenade span:nth-child(3){left:8%;top:72%;animation-delay:-17s;font-size:11px}
-@keyframes promenade{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-16px) rotate(8deg)}}
-.menu-bas-fixe{position:fixed;left:0;right:0;bottom:0;z-index:70;display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,1.9fr);gap:8px;align-items:stretch;padding:8px max(12px,env(safe-area-inset-left,0px)) calc(8px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-right,0px));background:linear-gradient(180deg,#171b42f2,#0b1026fa);border-top:2px solid #f5c86b66;backdrop-filter:blur(10px)}
-.menu-bas-fixe a{font-family:'Fredoka','Nunito',system-ui,sans-serif;display:flex;align-items:center;justify-content:center;gap:7px;min-height:48px;padding:7px 10px;border-radius:999px;border:2px solid #dfe9f288;background:linear-gradient(135deg,#fdf6ff2e,#b8f1e62b 38%,#ffd9ec2b 68%,#d9e6ff2e);color:#f2f6fb;text-decoration:none;font-size:15px;font-weight:600;text-align:center}
-.menu-bas-fixe a.actif{background:linear-gradient(135deg,#ffe9b8,#f5c86b 45%,#ffd9ec);color:#241a05}
-.menu-bas-fixe .icone{font-size:18px;line-height:1}
-.menu-bas-fixe .adresse{font-size:12px;overflow-wrap:anywhere;text-align:left}
-.vesper-wrap{bottom:calc(var(--menu-bas-hauteur) + env(safe-area-inset-bottom,0px) + 12px)!important}
-@media (max-width:700px){:root{--menu-bas-hauteur:68px}.menu-bas-fixe{gap:5px;padding:7px 6px calc(7px + env(safe-area-inset-bottom,0px))}.menu-bas-fixe a{flex-direction:column;gap:2px;min-height:52px;padding:6px 2px;border-radius:18px;font-size:min(13px,3vw)}.menu-bas-fixe .icone{font-size:17px}.menu-bas-fixe a.contact-mail{flex-direction:row}.menu-bas-fixe .adresse{font-size:min(11px,2.7vw)}}
-@media (prefers-reduced-motion:reduce){.coquillages-promenade span{animation:none}}
+html,body{height:100%}
+body{margin:0;padding-top:var(--haut);padding-bottom:calc(var(--bas) + env(safe-area-inset-bottom,0px));font-family:'Nunito',system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--texte);min-height:100dvh;overflow-x:hidden;
+background:
+ radial-gradient(1px 1px at 12% 22%,#fffbeedd 50%,transparent 51%),
+ radial-gradient(1.5px 1.5px at 78% 14%,#ffe9b8cc 50%,transparent 51%),
+ radial-gradient(1px 1px at 34% 64%,#d9f4ffcc 50%,transparent 51%),
+ radial-gradient(1px 1px at 88% 48%,#ffd9ecbb 50%,transparent 51%),
+ radial-gradient(900px 520px at 18% -8%,#ffd9ec33,transparent 60%),
+ radial-gradient(900px 560px at 86% 6%,#b8f1e62e,transparent 62%),
+ radial-gradient(1200px 700px at 50% -10%,#2c2c72 0%,#0b1026 65%);background-attachment:fixed}
+/* Bandeau haut fixe, petit et leger */
+.bandeau-notilus{position:fixed;top:0;left:0;right:0;height:var(--haut);z-index:80;display:flex;align-items:center;justify-content:center;gap:10px;padding:6px 12px;background:linear-gradient(115deg,#171b42f2,#2a2358ee 45%,#123a4aee);border-bottom:1px solid #f5c86b55;backdrop-filter:blur(8px)}
+.bandeau-notilus .nom{font-family:'Quicksand','Nunito',system-ui,sans-serif;font-size:19px;font-weight:500;letter-spacing:.16em;text-decoration:none;background:linear-gradient(100deg,#fff7e8,#ffe9b8 38%,#ffd9ec 68%,#b8f1e6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.petite-etoile{color:var(--or);font-size:11px}
+.btn-ecouter{font-family:'Fredoka','Nunito',system-ui,sans-serif;display:inline-flex;align-items:center;gap:5px;min-height:34px;padding:5px 12px;border-radius:999px;border:1.5px solid #ffe9b8;background:#f5c86b;color:#241a05;font-size:12px;font-weight:600;text-decoration:none;white-space:nowrap}
+.btn-ecouter:focus-visible,.bouton:focus-visible,.menu-bas-fixe a:focus-visible{outline:3px solid #fff;outline-offset:2px}
+/* Page comme un smartphone : cadre centre, image pleine page */
+main{display:flex;justify-content:center;padding:12px 14px 6px}
+/* Contour visible d'un smartphone : coque, bordure, boutons lateraux */
+.smartphone{position:relative;width:min(452px,100%);padding:13px;border-radius:50px;background:linear-gradient(145deg,#3a3f5c,#14172e 38%,#05060f 72%,#2c3050);border:2px solid #9aa3c7;box-shadow:0 30px 70px #000c,0 0 0 1px #000,0 0 52px #ffd9ec40,inset 0 0 0 2px #ffffff22,inset 0 1px 0 #ffffff66}
+.smartphone::before{content:"";position:absolute;inset:5px;border-radius:45px;border:1px solid #ffffff2e;pointer-events:none}
+.btn-lateral{position:absolute;width:5px;border-radius:3px;background:linear-gradient(90deg,#6d7596,#e8ecff 45%,#565e80);box-shadow:0 1px 3px #000c;z-index:2}
+.btn-silence{left:-6px;top:118px;height:34px}
+.btn-volume-haut{left:-6px;top:168px;height:58px}
+.btn-volume-bas{left:-6px;top:234px;height:58px}
+.btn-marche{right:-6px;top:190px;height:92px;background:linear-gradient(270deg,#6d7596,#e8ecff 45%,#565e80)}
+.telephone{position:relative;width:100%;height:calc(100dvh - var(--haut) - var(--bas) - 48px);min-height:520px;border-radius:38px;overflow:hidden;box-shadow:inset 0 0 0 1px #ffffff33;background:#10163a}
+/* Encoche / camera en haut de l'ecran */
+.encoche{position:absolute;top:13px;left:50%;transform:translateX(-50%);z-index:6;width:118px;height:27px;border-radius:0 0 18px 18px;background:#05060f;box-shadow:0 2px 8px #0008}
+.encoche::before{content:"";position:absolute;top:9px;left:50%;transform:translateX(-50%);width:42px;height:6px;border-radius:99px;background:#232842;box-shadow:inset 0 1px 2px #000}
+.encoche::after{content:"";position:absolute;top:7px;right:18px;width:11px;height:11px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#9fd8ff,#1b2a5e 55%,#05060f);box-shadow:0 0 0 2px #232842}
+.barre-accueil{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);z-index:6;width:124px;height:5px;border-radius:99px;background:#fffbeed9;box-shadow:0 1px 6px #000a}
+.telephone img.fond{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 38%}
+.voile{position:absolute;inset:0;background:linear-gradient(180deg,#0b1026aa 0%,transparent 34%,transparent 52%,#0b1026d9 88%,#0b1026f2 100%)}
+.contenu{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;text-align:center;padding:42px 20px 30px}
+/* Vesper en haut de la page, il accueille */
+.vesper-haut{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:2px}
+.vesper-haut img{width:64px;height:64px;border-radius:50%;object-fit:cover;border:2.5px solid var(--or);box-shadow:0 8px 24px #0009,0 0 22px #f5c86b55;animation:flotte 3.4s ease-in-out infinite}
+@keyframes flotte{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-5px) rotate(2deg)}}
+.bonjour{font-size:12.5px;font-weight:700;letter-spacing:.04em;color:#ffe9b8;text-shadow:0 2px 10px #000c;margin:0}
+/* Le titre de l'aventure ressort, le reste recule */
+.surtitre{margin:auto 0 4px;font-size:11px;font-weight:700;letter-spacing:.34em;text-transform:uppercase;color:#ffd9ec;text-shadow:0 2px 12px #000}
+h1{margin:0;font-family:'Fredoka','Nunito',system-ui,sans-serif;font-weight:600;line-height:1.04;text-shadow:0 4px 26px #000d,0 0 34px #f5c86b44}
+h1 .ligne1{display:block;font-size:clamp(42px,11.5vw,54px);letter-spacing:.01em;background:linear-gradient(100deg,#fff7e8,#ffe9b8 45%,#ffd9ec 80%);-webkit-background-clip:text;background-clip:text;color:transparent}
+h1 .ligne2{display:block;font-size:clamp(25px,6.8vw,32px);color:#fff7e8;margin-top:2px}
+.sous-titre{margin:8px 0 0;font-size:13.5px;font-style:italic;color:var(--doux);text-shadow:0 2px 10px #000}
+/* Bouton Entrer bien visible, autres boutons petits */
+.liens{display:flex;flex-direction:column;align-items:center;gap:9px;margin-top:16px}
+.liens-secondaires{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.bouton.entrer{min-height:50px;padding:12px 38px;font-size:16px;letter-spacing:.06em;border:2px solid #fff7e8;box-shadow:0 12px 30px #0009,0 0 26px #f5c86b88}
+.bouton{font-family:'Fredoka','Nunito',system-ui,sans-serif;display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:7px 16px;border-radius:999px;background:linear-gradient(135deg,#ffe9b8,#f5c86b 55%,#ffd9ec);color:#241a05;font-size:13px;font-weight:600;text-decoration:none;box-shadow:0 8px 22px #0007}
+.bouton.secondaire{background:#0b102699;border:1.5px solid #ffe9b8aa;color:#ffe9b8;box-shadow:none;font-size:12.5px;backdrop-filter:blur(4px)}
+.adresse-etoiles{margin:14px 0 0;font-size:10.5px;letter-spacing:.05em;color:#cfc8f2;text-shadow:0 1px 8px #000}
+.pied-notilus{text-align:center;font-size:10.5px;line-height:1.5;opacity:.8;padding:8px 12px 4px}
+.pied-notilus a{color:inherit}
+/* Menu bas fixe, petit */
+.menu-bas-fixe{position:fixed;left:0;right:0;bottom:0;height:calc(var(--bas) + env(safe-area-inset-bottom,0px));z-index:70;display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,1.7fr);gap:6px;align-items:center;padding:6px max(10px,env(safe-area-inset-left,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(10px,env(safe-area-inset-right,0px));background:linear-gradient(180deg,#171b42f2,#0b1026fa);border-top:1px solid #f5c86b55;backdrop-filter:blur(10px)}
+.menu-bas-fixe a{font-family:'Fredoka','Nunito',system-ui,sans-serif;display:flex;align-items:center;justify-content:center;gap:5px;min-height:40px;padding:5px 8px;border-radius:999px;border:1.5px solid #dfe9f277;background:linear-gradient(135deg,#fdf6ff26,#b8f1e624 38%,#ffd9ec24 68%,#d9e6ff26);color:#f2f6fb;text-decoration:none;font-size:12px;font-weight:600;text-align:center}
+.menu-bas-fixe .icone{font-size:14px;line-height:1}
+.menu-bas-fixe .adresse{font-size:10.5px;overflow-wrap:anywhere;text-align:left}
+/* Le petit Vesper flottant monte en haut, il ne gene plus en bas */
+.vesper-wrap{top:calc(var(--haut) + 10px)!important;bottom:auto!important;right:12px!important;flex-direction:column-reverse!important}
+.vesper-wrap .vesper-owl{width:52px!important;height:52px!important}
+@media (max-width:700px){
+ .bandeau-notilus{gap:7px;padding:6px 8px}
+ .bandeau-notilus .nom{font-size:16px;letter-spacing:.12em}
+ .btn-ecouter{font-size:11.5px;min-height:32px;padding:5px 10px}
+ main{padding:10px 12px 4px}
+ .smartphone{padding:10px;border-radius:44px}
+ .telephone{border-radius:34px;min-height:500px}
+ .encoche{top:10px}
+ .menu-bas-fixe{gap:4px;padding-left:6px;padding-right:6px}
+ .menu-bas-fixe a{flex-direction:column;gap:1px;min-height:44px;padding:4px 2px;border-radius:16px;font-size:min(11px,2.8vw)}
+ .menu-bas-fixe a.contact-mail{flex-direction:row}
+ .menu-bas-fixe .adresse{font-size:min(10px,2.6vw)}
+}
+@media (prefers-reduced-motion:reduce){.vesper-haut img{animation:none}}
+/* ===== Version ordinateur : creation elegante, image pleine largeur qui fait rever ===== */
+@media (min-width:900px){
+ :root{--haut:64px;--bas:62px}
+ .bandeau-notilus{gap:16px;padding:8px 28px}
+ .bandeau-notilus .nom{font-size:26px;letter-spacing:.22em}
+ .btn-ecouter{position:absolute;right:26px;font-size:12.5px}
+ main{padding:0}
+ /* le contour smartphone s'efface, l'image prend tout l'ecran */
+ .smartphone{width:100%;padding:0;border:none;border-radius:0;background:none;box-shadow:none}
+ .smartphone::before,.btn-lateral,.encoche,.barre-accueil{display:none}
+ .telephone{height:calc(100dvh - var(--haut) - var(--bas));min-height:560px;border-radius:0;box-shadow:none}
+ .telephone img.fond{object-position:center 42%;transform:scale(1.02)}
+ /* cadre dore fin, comme une planche d'album */
+ .telephone::after{content:"";position:absolute;inset:18px;border:1px solid #f5c86b66;border-radius:22px;box-shadow:inset 0 0 0 1px #ffffff14,inset 0 0 90px #0b102655;pointer-events:none;z-index:3}
+ .voile{background:radial-gradient(1100px 620px at 50% 38%,transparent 42%,#0b10268c 100%),linear-gradient(180deg,#0b1026b3 0%,transparent 30%,transparent 54%,#0b1026e6 100%)}
+ .contenu{padding:34px 40px 44px;z-index:4}
+ .vesper-haut img{width:86px;height:86px;border-width:3px}
+ .bonjour{font-size:14px}
+ .surtitre{font-size:13px;letter-spacing:.5em;margin-bottom:10px}
+ h1 .ligne1{font-size:clamp(84px,10vw,132px)}
+ h1 .ligne2{font-size:clamp(40px,4.6vw,60px);margin-top:6px}
+ .sous-titre{font-size:17px;margin-top:14px}
+ .liens{flex-direction:row;align-items:center;gap:14px;margin-top:26px}
+ .liens-secondaires{gap:10px}
+ .bouton.entrer{min-height:56px;padding:14px 52px;font-size:17px}
+ .bouton{font-size:13px}
+ .adresse-etoiles{font-size:12px;margin-top:20px}
+ .pied-notilus{font-size:11.5px;padding:10px 20px 6px}
+ .menu-bas-fixe{grid-template-columns:repeat(4,minmax(0,180px)) minmax(0,300px);justify-content:center;gap:10px}
+ .menu-bas-fixe a{font-size:12.5px}
+ .vesper-wrap{right:26px!important}
+}
 </style>
-<style id="style-btn-malvoyants">
-.bandeau-notilus{flex-wrap:wrap}
-.btn-malvoyants{font-family:'Fredoka','Nunito',system-ui,sans-serif;display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:7px 16px;border-radius:999px;border:2px solid #ffe9b8;background:#f5c86b;color:#241a05!important;font-size:15px!important;font-weight:700;letter-spacing:0!important;text-decoration:none}
-.btn-malvoyants:focus-visible{outline:4px solid #ffffff;outline-offset:2px}
-@media (max-width:700px){body{padding-top:104px!important}.btn-malvoyants{font-size:14px!important;min-height:42px}}
-</style></head>
+</head>
 <body>
-<div class="bandeau-notilus"><span class="petite-etoile" aria-hidden="true">✦</span><a href="index.html" aria-current="page" aria-label="Portail Villa Notilus">Villa Notilus</a><span class="petite-etoile" aria-hidden="true">✦</span><a class="btn-malvoyants" href="malvoyants.html" aria-label="Version malvoyants et non-voyants : écouter la Villa Notilus"><span aria-hidden="true">🔊</span> Version malvoyants et non-voyants</a></div>
-<div class="coquillages-promenade" aria-hidden="true"><span>🐚</span><span>🫧</span><span>🐚</span></div>
+<div class="bandeau-notilus"><span class="petite-etoile" aria-hidden="true">✦</span><a class="nom" href="index.html" aria-current="page" aria-label="Portail Villa Notilus">Villa Notilus</a><span class="petite-etoile" aria-hidden="true">✦</span><a class="btn-ecouter" href="malvoyants.html" aria-label="Version malvoyants et non-voyants : écouter la Villa Notilus"><span aria-hidden="true">🔊</span> Écouter la Villa ✦</a></div>
 <main>
-<img class="visuel" src="images/villa-notilus-portail.webp" alt="Villa Notilus, villa en coquillages et perles dans les Éthers, Théo et Mete la regardent, anneaux Pax Cultura dans le ciel">
-<p class="bonjour">Bonjour ! Je suis Vesper, l'étoile de sel. Bienvenue à la Villa Notilus.</p>
-<p class="phrase">Le portail des Éthers : entre, choisis ton aventure.</p>
+<div class="smartphone">
+<span class="btn-lateral btn-silence" aria-hidden="true"></span>
+<span class="btn-lateral btn-volume-haut" aria-hidden="true"></span>
+<span class="btn-lateral btn-volume-bas" aria-hidden="true"></span>
+<span class="btn-lateral btn-marche" aria-hidden="true"></span>
+<div class="encoche" aria-hidden="true"></div>
+<section class="telephone" aria-label="Bienvenue à la Villa Notilus">
+<img class="fond" src="images/villa-notilus-portail.webp" alt="Villa Notilus, villa en coquillages et perles dans les Éthers, Théo et Mete la regardent, anneaux Pax Cultura dans le ciel">
+<div class="voile" aria-hidden="true"></div>
+<div class="contenu">
+<div class="vesper-haut">
+<img src="images/vesper.jpg" alt="Vesper, l'étoile de sel, qui accueille l'enfant">
+<p class="bonjour">Bonjour ! Je suis Vesper, l'étoile de sel.</p>
+</div>
+<p class="surtitre">Bienvenue dans les Éthers</p>
+<h1><span class="ligne1">L'Odyssée</span><span class="ligne2">de Théo et Mete</span></h1>
+<p class="sous-titre">Entre coquillages et étoiles, choisis ton aventure…</p>
 <div class="liens">
-<a class="bouton" href="accueil.html">Entrer</a>
-<a class="bouton secondaire" href="episodes.html">📖 L'Odyssée de Théo et Mete</a>
+<a class="bouton entrer" href="accueil.html">Entrer ✦</a>
+<div class="liens-secondaires">
+<a class="bouton secondaire" href="episodes.html">📖 Les épisodes</a>
 <a class="bouton secondaire" href="almanach.html">📅 L'éphéméride de Vesper</a>
 </div>
-<p class="adresse-etoiles">✦ Villa Notilus, 1 étoile de sel, près de la Lune, pays des Éthers ✦</p>
+</div>
+<p class="adresse-etoiles">✦ Villa Notilus, 1 étoile de sel, près de la Lune ✦</p>
+</div>
+</section>
+<div class="barre-accueil" aria-hidden="true"></div>
+</div>
 </main>
+<div class="pied-notilus" role="contentinfo">© 2026 Villa Notilus™ · « Savoir, c’est voir » · Pax Cultura — spiritualité et philosophie, art, sciences, réunis dans l’unité de la culture, l’amour de l’humanité, l’accès au savoir pour tous<br><a href="mailto:vesper.villanotilus@gmail.com" aria-label="Écrire à Vesper">✦ 26, passage de l’Opale, troisième planète après la Lune, pays des Éthers ✦</a></div>
 <script src="vesper.js"></script>
 <nav class="menu-bas-fixe" aria-label="Menu fixe du bas"><a href="accueil.html"><span class="icone" aria-hidden="true">🏠</span><span>Accueil</span></a><a href="episodes.html"><span class="icone" aria-hidden="true">📖</span><span>Épisodes</span></a><a href="almanach.html"><span class="icone" aria-hidden="true">📅</span><span>Éphéméride</span></a><a href="renseignements.html"><span class="icone" aria-hidden="true">ℹ️</span><span>Renseignements</span></a><a class="contact-mail" href="mailto:vesper.villanotilus@gmail.com" aria-label="Écrire à Vesper : vesper.villanotilus@gmail.com" title="Écrire à Vesper"><span class="icone" aria-hidden="true">📬</span><span class="adresse">vesper.villanotilus@gmail.com</span></a></nav>
 </body>

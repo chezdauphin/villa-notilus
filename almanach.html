@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Nunito:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{--nuit:#0b1026;--or:#f5c86b;--turquoise:#6fe3d4;--texte:#fff7e8;--doux:#c9c2ec;--panneau:#ffffff10;--bord:#f5c86b33}
 *{box-sizing:border-box}
@@ -161,8 +162,45 @@ body{padding-top:52px}
 .btn-malvoyants{font-family:'Fredoka','Nunito',system-ui,sans-serif;display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:7px 16px;border-radius:999px;border:2px solid #ffe9b8;background:#f5c86b;color:#241a05!important;font-size:15px!important;font-weight:700;letter-spacing:0!important;text-decoration:none}
 .btn-malvoyants:focus-visible{outline:4px solid #ffffff;outline-offset:2px}
 @media (max-width:700px){body{padding-top:104px!important}.btn-malvoyants{font-size:14px!important;min-height:42px}}
-</style></head>
-<body><div class="bandeau-notilus"><span class="petite-etoile" aria-hidden="true">✦</span><a href="index.html" aria-label="Portail Villa Notilus">Villa Notilus</a><span class="petite-etoile" aria-hidden="true">✦</span><a class="btn-malvoyants" href="malvoyants.html" aria-label="Version malvoyants et non-voyants : écouter la Villa Notilus"><span aria-hidden="true">🔊</span> Version malvoyants et non-voyants</a></div><div class="coquillages-promenade" aria-hidden="true"><span>🐚</span><span>🫧</span><span>🐚</span></div>
+</style>
+<style id="style-typo-nacre-22dec">
+/* Fond nacre etoile, marcassite sur noir : reflets irises + fines paillettes, jamais plat */
+body{background:
+ radial-gradient(1px 1px at 12% 22%,#fffbeedd 50%,transparent 51%),
+ radial-gradient(1.5px 1.5px at 78% 14%,#ffe9b8cc 50%,transparent 51%),
+ radial-gradient(1px 1px at 34% 64%,#d9f4ffcc 50%,transparent 51%),
+ radial-gradient(1px 1px at 88% 48%,#ffd9ecbb 50%,transparent 51%),
+ radial-gradient(1.5px 1.5px at 56% 82%,#fff3c4bb 50%,transparent 51%),
+ radial-gradient(1px 1px at 6% 88%,#c9f2e4bb 50%,transparent 51%),
+ radial-gradient(900px 520px at 18% -8%,#ffd9ec33,transparent 60%),
+ radial-gradient(900px 560px at 86% 6%,#b8f1e62e,transparent 62%),
+ radial-gradient(1100px 700px at 50% 112%,#d9e6ff2b,transparent 65%),
+ radial-gradient(1200px 650px at 50% -10%,#2c2c72 0%,#0b1026 62%)!important;
+ background-attachment:fixed!important}
+.bandeau-notilus{background:linear-gradient(115deg,#171b42f2,#2a2358ee 45%,#123a4aee)!important}
+.bandeau-notilus>a:not(.btn-malvoyants){font-family:'Quicksand','Nunito',system-ui,sans-serif!important;font-weight:500!important;letter-spacing:.14em!important;background:linear-gradient(100deg,#fff7e8,#ffe9b8 38%,#ffd9ec 68%,#b8f1e6);-webkit-background-clip:text;background-clip:text;color:transparent!important;text-shadow:none}
+</style>
+
+<style id="style-hierarchie-22dec">
+/* Hierarchie Gutenberg en relatif lisible smartphone : titres 14 / sous-titres 10 / texte 8 -> 28/20/16px */
+body{font-size:16px;line-height:1.65}
+h1{font-size:28px!important;line-height:1.25}
+h2{font-size:20px!important;line-height:1.35}
+h3{font-size:17px!important;line-height:1.4}
+p,li{font-size:16px}
+.bandeau-notilus>a:not(.btn-malvoyants){font-size:26px!important}
+.bonjour{font-size:22px!important}
+.phrase{font-size:16px!important}
+/* Boutons et liens nettement plus petits que les titres, zone tactile gardee */
+.bouton{font-size:13.5px!important;min-height:40px!important;padding:8px 18px!important}
+.bouton.secondaire{font-size:13px!important}
+.btn-malvoyants{font-size:12.5px!important;min-height:38px!important;padding:6px 13px!important;font-weight:600!important}
+.menu-bas-fixe a{font-size:12.5px!important;min-height:42px!important}
+.menu-bas-fixe .icone{font-size:15px!important}
+@media (max-width:700px){.menu-bas-fixe a{font-size:min(12px,2.9vw)!important;min-height:46px!important}.btn-malvoyants{font-size:12px!important;min-height:38px!important}h1{font-size:25px!important}h2{font-size:19px!important}}
+</style>
+</head>
+<body><div class="bandeau-notilus"><span class="petite-etoile" aria-hidden="true">✦</span><a href="index.html" aria-label="Portail Villa Notilus">Villa Notilus</a><span class="petite-etoile" aria-hidden="true">✦</span><a class="btn-malvoyants" href="malvoyants.html" aria-label="Version malvoyants et non-voyants : écouter la Villa Notilus"><span aria-hidden="true">🔊</span> Écouter la Villa ✦</a></div><div class="coquillages-promenade" aria-hidden="true"><span>🐚</span><span>🫧</span><span>🐚</span></div>
 <header>
   <h1>L'Éphéméride de Vesper</h1>
   <span class="date-jour" id="date-jour"></span>
@@ -626,6 +664,7 @@ afficher();
 })();
 </script>
 <script src="vesper.js"></script>
+<div class="pied-notilus" role="contentinfo" style="text-align:center;font-size:12px;line-height:1.5;opacity:.85;padding:14px 12px 92px">© 2026 Villa Notilus™ · « Savoir, c’est voir »<br><a href="mailto:vesper.villanotilus@gmail.com" aria-label="Écrire à Vesper" style="color:inherit">✦ 26, passage de l’Opale, troisième planète après la Lune, pays des Éthers ✦</a><br><span style="font-size:11px">Adresse imaginaire, pour rêver — le lien ouvre la boîte aux lettres de Vesper.</span></div>
 <nav class="menu-bas-fixe" aria-label="Menu fixe du bas"><a href="accueil.html"><span class="icone" aria-hidden="true">🏠</span><span>Accueil</span></a><a href="episodes.html"><span class="icone" aria-hidden="true">📖</span><span>Épisodes</span></a><a href="almanach.html" class="actif" aria-current="page"><span class="icone" aria-hidden="true">📅</span><span>Éphéméride</span></a><a href="renseignements.html"><span class="icone" aria-hidden="true">ℹ️</span><span>Renseignements</span></a><a class="contact-mail" href="mailto:vesper.villanotilus@gmail.com" aria-label="Écrire à Vesper : vesper.villanotilus@gmail.com" title="Écrire à Vesper"><span class="icone" aria-hidden="true">📬</span><span class="adresse">vesper.villanotilus@gmail.com</span></a></nav>
 </body>
 </html>
