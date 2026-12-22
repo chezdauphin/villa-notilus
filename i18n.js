@@ -102,7 +102,7 @@ function setLang(lang, announce){
 }
 document.addEventListener('DOMContentLoaded',()=>{
   document.querySelectorAll('.langue-bouton').forEach(b=>{
-    b.addEventListener('click',()=>setLang(b.dataset.lang,true));
+    b.addEventListener('click',()=>{setLang(b.dataset.lang,true);const h=document.getElementById('sommaire');if(h)h.scrollIntoView({behavior:'smooth',block:'start'});});
   });
   let saved='fr';
   try{ saved=localStorage.getItem('villa-lang')||'fr'; }catch(e){}

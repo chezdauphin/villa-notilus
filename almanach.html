@@ -225,6 +225,33 @@ p,li{font-size:14.5px!important}
  .menu-bas-fixe a{flex-direction:row!important;gap:5px!important;min-height:34px!important;font-size:11px!important}
 }
 </style>
+
+<style id="regle-navigation-villa">
+/* Règle fixe Villa Notilus (22 déc. 9 h 34) : même menu du bas partout,
+   toujours apparent, 5 boutons égaux, icône + un mot court, aucun chevauchement. */
+html{scroll-padding-top:64px;scroll-padding-bottom:84px}
+body{padding-bottom:calc(78px + env(safe-area-inset-bottom,0px))!important}
+.menu-bas,.menu-bas-fixe{position:fixed!important;left:0!important;right:0!important;bottom:0!important;z-index:90!important;
+ display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:4px!important;
+ height:auto!important;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px))!important;
+ background:linear-gradient(90deg,#fff8ec,#fdf0f5,#edf8f3)!important;border-top:2px solid #f0dcb4!important;
+ box-shadow:0 -6px 20px #2b35661a!important;backdrop-filter:none!important}
+.menu-bas a,.menu-bas-fixe a{min-width:0!important;min-height:52px!important;padding:5px 1px!important;
+ display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:2px!important;
+ border:1px solid transparent!important;border-radius:14px!important;background:transparent!important;box-shadow:none!important;
+ color:#2b3566!important;text-shadow:none!important;text-decoration:none!important;overflow:hidden!important;
+ font-family:'Fredoka','Nunito',system-ui,sans-serif!important;font-size:clamp(9px,2.7vw,12px)!important;
+ font-weight:600!important;line-height:1.1!important;letter-spacing:0!important;white-space:nowrap!important}
+.menu-bas a::after,.menu-bas-fixe a::after{display:none!important}
+.menu-bas a span,.menu-bas-fixe a span{max-width:100%!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important}
+.menu-bas .icone,.menu-bas-fixe .icone{font-size:17px!important;line-height:1!important}
+.menu-bas a.actif,.menu-bas-fixe a.actif,.menu-bas a[aria-current="page"],.menu-bas-fixe a[aria-current="page"]{
+ background:#fff!important;border-color:#f0dcb4!important;color:#2b3566!important}
+.menu-bas a:active,.menu-bas-fixe a:active{transform:scale(.96)}
+@media(min-width:760px){.menu-bas,.menu-bas-fixe{grid-template-columns:repeat(5,minmax(0,140px))!important;justify-content:center!important;gap:10px!important}
+ .menu-bas a,.menu-bas-fixe a{flex-direction:row!important;gap:7px!important;font-size:12.5px!important;min-height:44px!important}}
+#sommaire{scroll-margin-top:64px}
+</style>
 </head>
 <body><div class="bandeau-notilus"><span class="petite-etoile" aria-hidden="true">✦</span><a href="index.html" aria-label="Portail Villa Notilus">Villa Notilus</a><span class="petite-etoile" aria-hidden="true">✦</span><a class="btn-malvoyants" href="malvoyants.html" aria-label="Version malvoyants et non-voyants : écouter la Villa Notilus"><span aria-hidden="true">🎧</span> Écouter ✦</a></div><div class="coquillages-promenade" aria-hidden="true"><span>🐚</span><span>🫧</span><span>🐚</span></div>
 <header>
@@ -233,7 +260,7 @@ p,li{font-size:14.5px!important}
   <p class="ou-es-tu">Tu es ici : L'Éphéméride de Vesper</p>
   <nav aria-label="Navigation du site">
     <a class="lien" href="index.html">🏠 Accueil</a>
-    <a class="lien" href="episodes.html">📖 Les épisodes</a>
+    <a class="lien" href="episodes.html#sommaire">📖 Les épisodes</a>
     <a class="lien actif" href="almanach.html" aria-current="page">📅 L'Éphéméride de Vesper</a>
   </nav>
 </header>
@@ -694,6 +721,6 @@ afficher();
 </script>
 <script src="vesper.js"></script>
 <div class="pied-notilus" role="contentinfo" style="text-align:center;font-size:12px;line-height:1.5;opacity:.85;padding:14px 12px 92px">© 2026 Villa Notilus™ · « Savoir, c’est voir »<br><a href="mailto:vesper.villanotilus@gmail.com" aria-label="Écrire à Vesper" style="color:inherit">✦ 26, passage de l’Opale, troisième planète après la Lune, pays des Éthers ✦</a><br><span style="font-size:11px">Adresse imaginaire, pour rêver — le lien ouvre la boîte aux lettres de Vesper.</span></div>
-<nav class="menu-bas-fixe" aria-label="Menu fixe du bas"><a href="index.html"><span class="icone" aria-hidden="true">🏠</span><span>Accueil</span></a><a href="episodes.html"><span class="icone" aria-hidden="true">📖</span><span>Épisodes</span></a><a href="almanach.html" class="actif" aria-current="page"><span class="icone" aria-hidden="true">📅</span><span>Éphéméride</span></a><a href="renseignements.html"><span class="icone" aria-hidden="true">ℹ️</span><span>Infos</span></a><a class="contact-mail" href="mailto:vesper.villanotilus@gmail.com" aria-label="Écrire à Vesper : vesper.villanotilus@gmail.com" title="Écrire à Vesper"><span class="icone" aria-hidden="true">📬</span><span>Écrire</span></a></nav>
+<nav class="menu-bas-fixe" aria-label="Menu fixe du bas"><a href="index.html"><span class="icone" aria-hidden="true">🏠</span><span>Accueil</span></a><a href="episodes.html#sommaire"><span class="icone" aria-hidden="true">📖</span><span>Épisodes</span></a><a href="almanach.html" class="actif" aria-current="page"><span class="icone" aria-hidden="true">📅</span><span>Éphéméride</span></a><a href="renseignements.html"><span class="icone" aria-hidden="true">ℹ️</span><span>Infos</span></a><a class="contact-mail" href="mailto:vesper.villanotilus@gmail.com" aria-label="Écrire à Vesper : vesper.villanotilus@gmail.com" title="Écrire à Vesper"><span class="icone" aria-hidden="true">📬</span><span>Écrire</span></a></nav>
 </body>
 </html>
