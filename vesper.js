@@ -147,6 +147,8 @@ if(!TIPS[lang])lang="fr";
 var css=".vesper-espace{display:flex;flex-direction:column;align-items:center;gap:.35em;text-align:center;margin:1em auto;padding:.8em 1em;max-width:34em;font-family:'Nunito',system-ui,sans-serif}"
 +".vesper-espace .vesper-owl{width:5.2em;height:5.2em;border-radius:50%;border:3px solid #f5c86b;padding:0;cursor:pointer;background:#171d42;box-shadow:0 8px 22px #00000055;overflow:hidden;animation:vesperFloat 3.2s ease-in-out infinite}"
 +".vesper-espace .vesper-owl img{width:100%;height:100%;object-fit:cover;display:block}"
++".vesper-espace .vesper-owl{transition:width .35s ease,height .35s ease}"
++".vesper-espace.vesper-ouvert .vesper-owl{width:9.5em;height:9.5em}"
 +".vesper-espace .vesper-owl:active{transform:scale(.96)}"
 +".vesper-espace .vesper-owl:focus-visible{outline:3px solid #f5c86b;outline-offset:3px}"
 +"@keyframes vesperFloat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-5px) rotate(2deg)}}"
@@ -196,7 +198,7 @@ function poserTenue(nom){
   img.onerror=function(){img.onerror=null;img.src="images/vesper-soleil.jpg";};
   img.src="images/"+nom+".jpg";
   img.alt="Vesper, petit hibou aux plumes douces, dans sa tenue du jour : "+(TENUES[nom]||nom);
-  if(tenueEl)tenueEl.textContent="Tenue du jour : "+(TENUES[nom]||"")+" — touche Vesper pour un petit conseil.";
+  if(tenueEl)tenueEl.textContent="Tenue du jour : "+(TENUES[nom]||"")+" — touche Vesper pour le voir en grand et recevoir un petit conseil.";
 }
 function render(msg){
   var d=TIPS[lang]||TIPS.fr;
@@ -204,8 +206,8 @@ function render(msg){
   else texte.textContent=msg||d.hello;
   more.textContent=d.more;close.textContent=d.close;owl.setAttribute("aria-label",d.open);
 }
-function show(msg){open=true;bulle.hidden=false;owl.setAttribute("aria-expanded","true");render(msg);}
-function hide(){open=false;bulle.hidden=true;owl.setAttribute("aria-expanded","false");if(!manuel)poserTenue(dailyItem(lang).img);}
+function show(msg){open=true;bulle.hidden=false;espace.classList.add("vesper-ouvert");owl.setAttribute("aria-expanded","true");render(msg);}
+function hide(){open=false;bulle.hidden=true;espace.classList.remove("vesper-ouvert");owl.setAttribute("aria-expanded","false");if(!manuel)poserTenue(dailyItem(lang).img);}
 owl.addEventListener("click",function(){ if(open){hide();}else if(!shownDaily){shownDaily=true;idx=0;var d0=dailyItem(lang);show({img:d0.img,text:(TIPS[lang]||TIPS.fr).tips[0]+" "+d0.text});}else{show(episodeTip!=null?playlist(lang)[episodeTip%playlist(lang).length]:null);} }); /* premier conseil : la consommation des questions à l’IA, avant tout fruit/légume de saison ; la blague du jour suit */
 more.addEventListener("click",function(){ var pl=playlist(lang); idx=(idx+1)%pl.length; render(pl[idx]); });
 close.addEventListener("click",hide);
