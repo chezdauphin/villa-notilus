@@ -75,7 +75,7 @@ hi:{hello:"नमस्ते! मैं Vesper हूँ। जब छोटी
 "आज रात तारों को देखो। नमक का तारा Vesper तुम्हारी रक्षा करता है।"]}
 };
 
-var MOODS=["vesper-danse","vesper-vole","vesper-bulles","vesper-livre","vesper-banane","vesper-pomme","vesper-kiwi","vesper-lit","vesper-cartable","vesper-vacances","vesper-camarades","vesper-siffle","vesper-arbre","vesper-voyage","vesper-dentiste","vesper-medecin","vesper-campagne","vesper-neige","vesper-barque","vesper-plage","vesper-pluie","vesper-soleil","vesper-etoiles","vesper-jardinier","vesper-ecole","vesper-musique","vesper-cuisine","vesper-etoiles","vesper-nouvelan"];
+var MOODS=["vesper-danse","vesper-vole","vesper-bulles","vesper-livre","vesper-banane","vesper-pomme","vesper-kiwi","vesper-lit","vesper-cartable","vesper-vacances","vesper-camarades","vesper-siffle","vesper-arbre","vesper-voyage","vesper-dentiste","vesper-medecin","vesper-campagne","vesper-neige","vesper-barque","vesper-plage","vesper-pluie","vesper-soleil","vesper-bulles","vesper-arbre","vesper-cartable","vesper-siffle","vesper-pomme","vesper-bulles","vesper-vacances"];
 var FUN={
 fr:["Je danse ! Bouger ton corps te donne de l'énergie et de la joie.","Je vole vers la lune ! Rêver grand, c'est déjà voyager.","Des bulles ! Elles sont faites d'eau et d'air, deux trésors de la Terre.","J'ouvre un livre : chaque page est une porte vers un nouveau monde.","Miam, une banane ! Elle me donne de l'énergie, avec du potassium pour mes muscles.","Croque une pomme ! Ses fibres aident mon ventre à bien travailler.","Un kiwi ! Plein de vitamine C pour rester fort et en forme.","Sur le ventre, dans mon lit... Bien dormir aide ton cerveau à grandir."],
 en:["I am dancing! Moving your body gives you energy and joy.","I fly to the moon! Dreaming big is already travelling.","Bubbles! They are made of water and air, two treasures of the Earth.","I open a book: every page is a door to a new world.","Yum, a banana! It gives me energy, with potassium for my muscles.","Crunch an apple! Its fibre helps my tummy work well.","A kiwi! Full of vitamin C to stay strong and fit.","On my belly, in my bed... Sleeping well helps your brain grow."],
@@ -129,7 +129,7 @@ hi:["आज का मज़ाक: भूखा उल्लू क्या �
 function dailyItem(l){
   var now=new Date(),m=now.getMonth()+1,d=now.getDate(),sp=SPECIAL[l]||SPECIAL.fr;
   if(m===12&&(d===24||d===25))return{img:"vesper-noel",text:sp.noel};
-  if(m===1&&d===1)return{img:"vesper-nouvelan",text:(FUN4[l]||FUN4.fr)[6]};
+  if(m===1&&d===1)return{img:"vesper-vacances",text:(FUN4[l]||FUN4.fr)[6]};
   if(m===2&&d===14)return{img:"vesper-valentin",text:sp.valentin};
   var day=Math.floor(Date.UTC(now.getFullYear(),now.getMonth(),d)/86400000);
   var jokes=JOKES[l]||JOKES.fr;
@@ -154,7 +154,7 @@ var css=".vesper-wrap{position:fixed;right:14px;bottom:14px;z-index:60;display:f
 var style=document.createElement("style");style.textContent=css;document.head.appendChild(style);
 var wrap=document.createElement("div");wrap.className="vesper-wrap";
 wrap.innerHTML='<div class="vesper-bulle" hidden role="status"><p class="vesper-texte"></p><div class="vesper-actions"><button type="button" class="vesper-btn vesper-more"></button><button type="button" class="vesper-btn fermer vesper-close"></button></div></div>'
-+'<button type="button" class="vesper-owl" aria-expanded="false"><img class="vesper-img" src="images/vesper.jpg" alt="Vesper"></button>';
++'<button type="button" class="vesper-owl" aria-expanded="false"><img class="vesper-img" src="images/vesper-soleil.jpg" alt="Vesper"></button>';
 document.body.appendChild(wrap);
 var bulle=wrap.querySelector(".vesper-bulle"),texte=wrap.querySelector(".vesper-texte"),
 more=wrap.querySelector(".vesper-more"),close=wrap.querySelector(".vesper-close"),owl=wrap.querySelector(".vesper-owl"),img=wrap.querySelector(".vesper-img");
@@ -184,5 +184,6 @@ if("IntersectionObserver" in window){
   },{rootMargin:"-40% 0px -40% 0px"});
   document.querySelectorAll("section.episode").forEach(function(s){obs.observe(s);});
 }
+img.onerror=function(){img.onerror=null;img.src="images/vesper-soleil.jpg";};
 img.src="images/"+dailyItem(lang).img+".jpg";render();
 })();
