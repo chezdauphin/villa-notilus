@@ -258,6 +258,25 @@ body{padding-bottom:calc(78px + env(safe-area-inset-bottom,0px))!important}
 .savoir-liste strong{color:var(--or)}
 #poeme-texte,#savoir-poeme{white-space:pre-line;font-style:italic}
 @media (max-width:620px){.centre{order:1}aside{order:2}}
+
+/* Fiches et liens éphéméride (Nathalie, 22 déc. 11 h 37) : tout ce qui a été vu ensemble doit se trouver par un lien visible */
+.liens-jour{background:#ffffffcc;border:2px solid #6fe3d4;border-radius:18px;padding:14px 16px;margin:0 0 16px}
+.liens-jour h3{margin:0 0 6px;font-size:19px}
+.liens-jour p{margin:0 0 10px;font-size:15px;line-height:1.5}
+.liens-jour nav{display:flex;flex-wrap:wrap;gap:8px}
+.liens-jour a{display:inline-block;padding:9px 12px;border-radius:999px;background:#fff;border:2px solid #f5c86b;color:#241a05;text-decoration:none;font-weight:700;font-size:14px}
+.liens-jour a:focus-visible,.fiche-filtres button:focus-visible,.fiche-liste button:focus-visible{outline:3px solid #3a86ff;outline-offset:2px}
+.savoir-liste a{color:inherit;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+.carte:target{outline:4px solid #3a86ff;outline-offset:3px}
+.fiche-meta{font-size:14px!important;line-height:1.55!important;background:#fff8;border-radius:12px;padding:9px 11px;margin:10px 0!important}
+.fiches-toutes .fiche-filtres{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}
+.fiche-filtres button{padding:8px 11px;border-radius:999px;border:2px solid #6fe3d4;background:#fff;color:#241a05;font-weight:700;font-size:13px;cursor:pointer}
+.fiche-filtres button[aria-pressed="true"]{background:#241a05;color:#fff;border-color:#241a05}
+.fiche-compte{font-size:14px;font-weight:700}
+.fiche-liste{list-style:none;margin:10px 0;padding:0;max-height:340px;overflow:auto}
+.fiche-liste li{margin:0 0 7px}
+.fiche-liste button{width:100%;text-align:left;padding:10px 12px;border-radius:12px;border:1.5px solid #f5c86b;background:#fff;color:#241a05;font-size:15px;line-height:1.4;cursor:pointer}
+.fiche-liste button:hover{background:#fff7df}
 </style>
 <style id="style-pied-lisible-22dec">
 /* Pied de page lisible (Nathalie, 22 dec. 10h26) : noir sur fond blanc, petite typo legere mais lisible, contraste */
@@ -298,30 +317,56 @@ footer .mention{color:#000!important;font-size:13px!important}
       <p class="etiquette">L'éphéméride du jour</p>
       <h2 id="eph-date"></h2>
       <p class="theme-jour" id="theme-jour"></p>
-      <div class="carte" data-theme="conseil"><h3 id="conseil-titre">🌰 Le premier conseil de Vesper : les questions à l’IA</h3><p id="conseil-texte"></p><button type="button" class="ouvrir" data-titre="conseil-titre" data-texte="conseil-texte">Ouvrir à droite →</button></div>
-      <div class="carte" data-theme="question"><h3 id="question-titre">🌰 Une question à l’IA, c’est gros comment ?</h3><p id="question-texte"></p><button type="button" class="ouvrir" data-titre="question-titre" data-texte="question-texte">Ouvrir à droite →</button><button type="button" class="btn-ecouter" data-ecouter="question-texte" aria-label="Écouter l’équivalence du jour"><span>👂 Écouter</span></button></div>
+      <div class="liens-jour" id="liens-jour">
+        <h3>🧭 Les liens du jour, tout de suite</h3>
+        <p>Touche un lien : tu arrives directement à la fiche, sans chercher en bas de la page. Le menu reste toujours là.</p>
+        <nav aria-label="Liens directs de l’éphéméride du jour">
+          <a href="#carte-conseil">🌰 Premier conseil IA</a>
+          <a href="#savoir-plus">✨ Savoir plus</a>
+          <a href="#carte-decouverte">🔭 Découverte</a>
+          <a href="#carte-jeu">🎲 Jeu du jour</a>
+          <a href="#carte-recette">🍪 Recette du jour</a>
+          <a href="#carte-planter">🌱 Planter ou pas planter</a>
+          <a href="#carte-action">🐚 Petite action</a>
+          <a href="#fiches-toutes">📚 Toutes les fiches</a>
+          <a href="#carte-horoscope">⭐ Horoscope marrant</a>
+          <a href="#carte-poeme">📜 Poème</a>
+          <a href="#carte-ciel">🌞🌙 Soleil et lune</a>
+          <a href="#frame-droite">📖 Histoire du jour</a>
+        </nav>
+      </div>
+      <div class="carte" id="carte-conseil" data-theme="conseil"><h3 id="conseil-titre">🌰 Le premier conseil de Vesper : les questions à l’IA</h3><p id="conseil-texte"></p><button type="button" class="ouvrir" data-titre="conseil-titre" data-texte="conseil-texte">Ouvrir à droite →</button><button type="button" class="btn-ecouter" data-ecouter="conseil-texte" aria-label="Écouter le premier conseil"><span>👂 Écouter</span></button></div>
+      <div class="carte" id="carte-question" data-theme="question"><h3 id="question-titre">🌰 Une question à l’IA, c’est gros comment ?</h3><p id="question-texte"></p><button type="button" class="ouvrir" data-titre="question-titre" data-texte="question-texte">Ouvrir à droite →</button><button type="button" class="btn-ecouter" data-ecouter="question-texte" aria-label="Écouter l’équivalence du jour"><span>👂 Écouter</span></button></div>
       <div class="carte savoir-plus" id="savoir-plus"><h3 id="savoir-titre">✨ Savoir plus sur aujourd'hui</h3><p class="savoir-intro" id="savoir-intro"></p><ul class="savoir-liste" id="savoir-liste">
-        <li><strong>🌰 Le premier conseil, la consommation des questions à l’IA :</strong> <span id="savoir-conseil-ia"></span></li>
-        <li><strong>🔭 La découverte du jour :</strong> <span id="savoir-decouverte"></span></li>
-        <li><strong>🌞🌙 La lune et le soleil à Paris :</strong> <span id="savoir-ciel"></span></li>
-        <li><strong>🌱 Planter ce jour :</strong> <span id="savoir-planter"></span></li>
-        <li><strong>📜 Le poème du jour :</strong><br><span id="savoir-poeme"></span></li>
-        <li><strong>💬 Le dicton du jour :</strong> <span id="savoir-dicton"></span></li>
-        <li><strong>🎲 Le jeu du jour :</strong> <span id="savoir-jeu"></span></li>
-        <li><strong>🍪 La recette du jour :</strong> <span id="savoir-recette"></span></li>
+        <li><strong><a href="#carte-conseil">🌰 Le premier conseil, la consommation des questions à l’IA :</a></strong> <span id="savoir-conseil-ia"></span></li>
+        <li><strong><a href="#carte-decouverte">🔭 La découverte du jour :</a></strong> <span id="savoir-decouverte"></span></li>
+        <li><strong><a href="#carte-ciel">🌞🌙 La lune et le soleil à Paris :</a></strong> <span id="savoir-ciel"></span></li>
+        <li><strong><a href="#carte-planter">🌱 Planter ce jour :</a></strong> <span id="savoir-planter"></span></li>
+        <li><strong><a href="#carte-poeme">📜 Le poème du jour :</a></strong><br><span id="savoir-poeme"></span></li>
+        <li><strong><a href="#carte-dicton">💬 Le dicton du jour :</a></strong> <span id="savoir-dicton"></span></li>
+        <li><strong><a href="#carte-jeu">🎲 Le jeu du jour :</a></strong> <span id="savoir-jeu"></span></li>
+        <li><strong><a href="#carte-recette">🍪 La recette du jour :</a></strong> <span id="savoir-recette"></span></li>
       </ul><button type="button" class="ouvrir" data-titre="savoir-titre" data-texte="savoir-liste">Ouvrir à droite →</button><button type="button" class="btn-ecouter" data-ecouter="savoir-liste" aria-label="Écouter tout savoir sur aujourd'hui"><span>👂 Écouter</span></button></div>
-      <div class="carte"><h3 id="saint-titre">Le saint du jour</h3><p id="saint-texte"></p><button type="button" class="ouvrir" data-titre="saint-titre" data-texte="saint-texte">Ouvrir à droite →</button></div>
-      <div class="carte"><h3 id="lune-titre">La lune</h3><div class="lune-rang"><span class="lune-icone" id="lune-icone">🌙</span><p id="lune-texte"></p></div><button type="button" class="ouvrir" data-titre="lune-titre" data-texte="lune-texte">Ouvrir à droite →</button></div>
-      <div class="carte" data-theme="soleil-lune"><h3 id="soleil-lune-titre">🌞🌙 Le soleil et la lune à Paris</h3><p>Heures calculées pour <strong>Paris</strong>. Ailleurs, ça change un peu.</p><div class="horaires"><div>🌅 Le soleil se lève<span class="heure" id="heure-soleil-leve">…</span></div><div>🌇 Le soleil se couche<span class="heure" id="heure-soleil-couche">…</span></div><div>🌙 La lune se lève<span class="heure" id="heure-lune-leve">…</span></div><div>🌙 La lune se couche<span class="heure" id="heure-lune-couche">…</span></div></div><p id="soleil-lune-texte"></p><button type="button" class="ouvrir" data-titre="soleil-lune-titre" data-texte="soleil-lune-texte">Ouvrir à droite →</button><button type="button" class="btn-ecouter" data-ecouter="soleil-lune-texte" aria-label="Écouter les heures du soleil et de la lune"><span>👂 Écouter</span></button></div>
-      <div class="carte" data-theme="dicton"><h3 id="dicton-titre">💬 Le dicton et la citation du jour</h3><p id="dicton-texte"></p><p id="citation-texte" style="font-style:italic"></p><button type="button" class="ouvrir" data-titre="dicton-titre" data-texte="dicton-texte">Ouvrir à droite →</button><button type="button" class="btn-ecouter" data-ecouter="dicton-texte" aria-label="Écouter le dicton du jour"><span>👂 Écouter</span></button></div>
-      <div class="carte" data-theme="decouverte"><h3 id="decouverte-titre">🔭 La découverte du jour</h3><p id="decouverte-texte"></p><button type="button" class="ouvrir" data-titre="decouverte-titre" data-texte="decouverte-texte">Ouvrir à droite →</button></div>
-      <div class="carte" data-theme="poeme"><h3 id="poeme-titre">📜 Le poème du jour</h3><p id="poeme-texte"></p><button type="button" class="ouvrir" data-titre="poeme-titre" data-texte="poeme-texte">Ouvrir à droite →</button><button type="button" class="btn-ecouter" data-ecouter="poeme-texte" aria-label="Écouter le poème du jour"><span>👂 Écouter</span></button></div>
-            <div class="carte" data-theme="jeu"><h3 id="jeu-titre">🎲 Le jeu du jour</h3><p id="jeu-texte"></p><button type="button" class="ouvrir" data-titre="jeu-titre" data-texte="jeu-texte">Ouvrir à droite →</button></div>
-      <div class="carte" data-theme="recette"><h3 id="recette-titre">🍪 La recette du jour</h3><p id="recette-texte"></p><button type="button" class="ouvrir" data-titre="recette-titre" data-texte="recette-texte">Ouvrir à droite →</button></div>
-      <div class="carte" data-theme="planter"><h3 id="planter-titre">🌱 Planter ou pas planter ?</h3><p id="planter-texte"></p><button type="button" class="ouvrir" data-titre="planter-titre" data-texte="planter-texte">Ouvrir à droite →</button></div>
-<div class="carte" data-theme="action"><h3 id="jardin-titre">🌱 La petite action du jour</h3><p id="jardin-texte"></p><button type="button" class="ouvrir" data-titre="jardin-titre" data-texte="jardin-texte">Ouvrir à droite →</button><button type="button" class="btn-ecouter" data-ecouter="jardin-texte" aria-label="Écouter la petite action du jour"><svg class="oreille" viewBox="0 0 120 110" aria-hidden="true"><title>Oreille-papillon qui lit la fiche</title><path d="M58 48 C38 18 8 14 8 38 C8 58 34 66 56 60" fill="#ffd9b8" stroke="#e8a06a" stroke-width="5"/><path d="M62 48 C82 18 112 14 112 38 C112 58 86 66 64 60" fill="#ffd9b8" stroke="#e8a06a" stroke-width="5"/><path d="M50 42 C38 30 24 28 22 40 C21 50 36 54 50 52 M70 42 C82 30 96 28 98 40 C99 50 84 54 70 52" fill="none" stroke="#e8a06a" stroke-width="4" stroke-linecap="round"/><ellipse cx="60" cy="58" rx="17" ry="24" fill="#ffe7cf" stroke="#e8a06a" stroke-width="4"/><circle cx="53" cy="52" r="5" fill="#fff"/><circle cx="67" cy="52" r="5" fill="#fff"/><circle cx="53" cy="53" r="2.6" fill="#241a05"/><circle cx="67" cy="53" r="2.6" fill="#241a05"/><path d="M52 66 Q60 73 68 66" fill="none" stroke="#241a05" stroke-width="4" stroke-linecap="round"/><circle cx="47" cy="62" r="4" fill="#ffb3c2"/><circle cx="73" cy="62" r="4" fill="#ffb3c2"/><path d="M44 66 Q30 72 26 62 M76 66 Q90 72 94 62" fill="none" stroke="#6fe3d4" stroke-width="6" stroke-linecap="round"/><circle cx="25" cy="60" r="6" fill="#fff" stroke="#6fe3d4" stroke-width="3"/><circle cx="95" cy="60" r="6" fill="#fff" stroke="#6fe3d4" stroke-width="3"/><path d="M52 82 L50 94 M68 82 L70 94" stroke="#ff8fab" stroke-width="7" stroke-linecap="round"/><path d="M46 89 h9 M65 89 h9" stroke="#fff" stroke-width="3"/><ellipse cx="47" cy="99" rx="11" ry="6" fill="#3a86ff"/><ellipse cx="73" cy="99" rx="11" ry="6" fill="#3a86ff"/></svg><span>Écouter la fiche</span></button></div>
-      <div class="carte" data-theme="horoscope"><h3 id="horoscope-titre">⭐ L'horoscope marrant de Vesper</h3><p>Choisis ton signe. C'est un jeu pour rire, pas une vraie prédiction !</p><div class="signes" id="signes" role="group" aria-label="Choisis ton signe"></div><p id="horoscope-texte"></p><p class="horo-note">Les vacances changent selon l'endroit : demande à un grand pour être sûr.</p><button type="button" class="ouvrir" data-titre="horoscope-titre" data-texte="horoscope-texte">Ouvrir à droite →</button><button type="button" class="btn-ecouter" data-ecouter="horoscope-texte" aria-label="Écouter l'horoscope marrant"><span>👂 Écouter</span></button></div>
-      <div class="carte" data-theme="blague"><h3 id="blague-titre">La blague de Vesper</h3><p id="blague-texte"></p><button type="button" class="ouvrir" data-titre="blague-titre" data-texte="blague-texte">Ouvrir à droite →</button></div>
+      <div class="carte" id="carte-saint"><h3 id="saint-titre">Le saint du jour</h3><p id="saint-texte"></p><button type="button" class="ouvrir" data-titre="saint-titre" data-texte="saint-texte">Ouvrir à droite →</button></div>
+      <div class="carte" id="carte-lune"><h3 id="lune-titre">La lune</h3><div class="lune-rang"><span class="lune-icone" id="lune-icone">🌙</span><p id="lune-texte"></p></div><button type="button" class="ouvrir" data-titre="lune-titre" data-texte="lune-texte">Ouvrir à droite →</button></div>
+      <div class="carte" id="carte-ciel" data-theme="soleil-lune"><h3 id="soleil-lune-titre">🌞🌙 Le soleil et la lune à Paris</h3><p>Heures calculées pour <strong>Paris</strong>. Ailleurs, ça change un peu.</p><div class="horaires"><div>🌅 Le soleil se lève<span class="heure" id="heure-soleil-leve">…</span></div><div>🌇 Le soleil se couche<span class="heure" id="heure-soleil-couche">…</span></div><div>🌙 La lune se lève<span class="heure" id="heure-lune-leve">…</span></div><div>🌙 La lune se couche<span class="heure" id="heure-lune-couche">…</span></div></div><p id="soleil-lune-texte"></p><button type="button" class="ouvrir" data-titre="soleil-lune-titre" data-texte="soleil-lune-texte">Ouvrir à droite →</button><button type="button" class="btn-ecouter" data-ecouter="soleil-lune-texte" aria-label="Écouter les heures du soleil et de la lune"><span>👂 Écouter</span></button></div>
+      <div class="carte" id="carte-dicton" data-theme="dicton"><h3 id="dicton-titre">💬 Le dicton et la citation du jour</h3><p id="dicton-texte"></p><p id="citation-texte" style="font-style:italic"></p><button type="button" class="ouvrir" data-titre="dicton-titre" data-texte="dicton-texte">Ouvrir à droite →</button><button type="button" class="btn-ecouter" data-ecouter="dicton-texte" aria-label="Écouter le dicton du jour"><span>👂 Écouter</span></button></div>
+      <div class="carte" id="carte-decouverte" data-theme="decouverte"><h3 id="decouverte-titre">🔭 La découverte du jour</h3><p id="decouverte-texte"></p><button type="button" class="ouvrir" data-titre="decouverte-titre" data-texte="decouverte-texte">Ouvrir à droite →</button><button type="button" class="btn-ecouter" data-ecouter="decouverte-texte" aria-label="Écouter la découverte du jour"><span>👂 Écouter</span></button></div>
+      <div class="carte" id="carte-poeme" data-theme="poeme"><h3 id="poeme-titre">📜 Le poème du jour</h3><p id="poeme-texte"></p><button type="button" class="ouvrir" data-titre="poeme-titre" data-texte="poeme-texte">Ouvrir à droite →</button><button type="button" class="btn-ecouter" data-ecouter="poeme-texte" aria-label="Écouter le poème du jour"><span>👂 Écouter</span></button></div>
+            <div class="carte" id="carte-jeu" data-theme="jeu"><h3 id="jeu-titre">🎲 Le jeu du jour — fiche de jeu</h3><p class="fiche-meta"><strong>Fiche :</strong> 7 à 15 minutes, une action à la fois. Tout seul, avec un camarade ou avec un parent. Matériel simple de la maison, rien à acheter.</p><p id="jeu-texte"></p><button type="button" class="ouvrir" data-titre="jeu-titre" data-texte="jeu-texte">Ouvrir la fiche à droite →</button><button type="button" class="btn-ecouter" data-ecouter="jeu-texte" aria-label="Écouter la fiche de jeu du jour"><span>👂 Écouter la fiche</span></button><p><a href="#fiches-toutes">📚 Voir toutes les fiches de jeu et d’activités</a></p></div>
+      <div class="carte" id="carte-recette" data-theme="recette"><h3 id="recette-titre">🍪 La recette du jour — fiche cuisine</h3><p class="fiche-meta"><strong>Fiche :</strong> dès 4 ans et demi, <strong>toujours avec un adulte</strong>. On se lave les mains avant. L’adulte s’occupe du four, de la poêle et des couteaux. Goûter du mercredi avec les camarades quand c’est mercredi.</p><p id="recette-texte"></p><button type="button" class="ouvrir" data-titre="recette-titre" data-texte="recette-texte">Ouvrir la fiche à droite →</button><button type="button" class="btn-ecouter" data-ecouter="recette-texte" aria-label="Écouter la fiche recette du jour"><span>👂 Écouter la fiche</span></button><p><a href="#fiches-toutes">📚 Voir toutes les fiches recettes et goûters</a></p></div>
+      <div class="carte" id="carte-planter" data-theme="planter"><h3 id="planter-titre">🌱 Planter ou pas planter ? — fiche plantation</h3><p class="fiche-meta"><strong>Fiche :</strong> selon le mois et le froid. À la fenêtre ou au jardin avec un adulte. On arrose doucement, on observe jour après jour, on ne force jamais une graine.</p><p id="planter-texte"></p><button type="button" class="ouvrir" data-titre="planter-titre" data-texte="planter-texte">Ouvrir la fiche à droite →</button><button type="button" class="btn-ecouter" data-ecouter="planter-texte" aria-label="Écouter la fiche plantation du jour"><span>👂 Écouter la fiche</span></button><p><a href="#fiches-toutes">📚 Voir toutes les fiches plantations et jardin</a></p></div>
+<div class="carte" id="carte-action" data-theme="action"><h3 id="jardin-titre">🌱 La petite action du jour</h3><p id="jardin-texte"></p><button type="button" class="ouvrir" data-titre="jardin-titre" data-texte="jardin-texte">Ouvrir à droite →</button><button type="button" class="btn-ecouter" data-ecouter="jardin-texte" aria-label="Écouter la petite action du jour"><svg class="oreille" viewBox="0 0 120 110" aria-hidden="true"><title>Oreille-papillon qui lit la fiche</title><path d="M58 48 C38 18 8 14 8 38 C8 58 34 66 56 60" fill="#ffd9b8" stroke="#e8a06a" stroke-width="5"/><path d="M62 48 C82 18 112 14 112 38 C112 58 86 66 64 60" fill="#ffd9b8" stroke="#e8a06a" stroke-width="5"/><path d="M50 42 C38 30 24 28 22 40 C21 50 36 54 50 52 M70 42 C82 30 96 28 98 40 C99 50 84 54 70 52" fill="none" stroke="#e8a06a" stroke-width="4" stroke-linecap="round"/><ellipse cx="60" cy="58" rx="17" ry="24" fill="#ffe7cf" stroke="#e8a06a" stroke-width="4"/><circle cx="53" cy="52" r="5" fill="#fff"/><circle cx="67" cy="52" r="5" fill="#fff"/><circle cx="53" cy="53" r="2.6" fill="#241a05"/><circle cx="67" cy="53" r="2.6" fill="#241a05"/><path d="M52 66 Q60 73 68 66" fill="none" stroke="#241a05" stroke-width="4" stroke-linecap="round"/><circle cx="47" cy="62" r="4" fill="#ffb3c2"/><circle cx="73" cy="62" r="4" fill="#ffb3c2"/><path d="M44 66 Q30 72 26 62 M76 66 Q90 72 94 62" fill="none" stroke="#6fe3d4" stroke-width="6" stroke-linecap="round"/><circle cx="25" cy="60" r="6" fill="#fff" stroke="#6fe3d4" stroke-width="3"/><circle cx="95" cy="60" r="6" fill="#fff" stroke="#6fe3d4" stroke-width="3"/><path d="M52 82 L50 94 M68 82 L70 94" stroke="#ff8fab" stroke-width="7" stroke-linecap="round"/><path d="M46 89 h9 M65 89 h9" stroke="#fff" stroke-width="3"/><ellipse cx="47" cy="99" rx="11" ry="6" fill="#3a86ff"/><ellipse cx="73" cy="99" rx="11" ry="6" fill="#3a86ff"/></svg><span>Écouter la fiche</span></button></div>
+      <div class="carte" id="carte-horoscope" data-theme="horoscope"><h3 id="horoscope-titre">⭐ L'horoscope marrant de Vesper</h3><p>Choisis ton signe. C'est un jeu pour rire, pas une vraie prédiction !</p><div class="signes" id="signes" role="group" aria-label="Choisis ton signe"></div><p id="horoscope-texte"></p><p class="horo-note">Les vacances changent selon l'endroit : demande à un grand pour être sûr.</p><button type="button" class="ouvrir" data-titre="horoscope-titre" data-texte="horoscope-texte">Ouvrir à droite →</button><button type="button" class="btn-ecouter" data-ecouter="horoscope-texte" aria-label="Écouter l'horoscope marrant"><span>👂 Écouter</span></button></div>
+      <div class="carte fiches-toutes" id="fiches-toutes">
+        <h3>📚 Toutes les fiches de Vesper</h3>
+        <p>Jeux, recettes, plantations, papier, peinture, musique, récup, entraide et tri, goûters du mercredi, vacances de Noël : tout ce qu’on a vu ensemble, rangé par famille. Touche une fiche, elle s’ouvre à droite, avec Écouter, grand écran et retour à l’histoire.</p>
+        <p class="fiche-meta"><strong>Pour les petits :</strong> 7 à 15 minutes, une action à la fois, envie tout de suite. Cuisine, four, ciseaux et découpages : toujours avec un adulte. Jamais de ménage : seulement le tri.</p>
+        <div class="fiche-filtres" id="fiche-filtres" role="group" aria-label="Choisir une famille de fiches"></div>
+        <p class="fiche-compte" id="fiche-compte" aria-live="polite"></p>
+        <ul class="fiche-liste" id="fiche-liste"></ul>
+      </div>
+      <div class="carte" id="carte-blague" data-theme="blague"><h3 id="blague-titre">La blague de Vesper</h3><p id="blague-texte"></p><button type="button" class="ouvrir" data-titre="blague-titre" data-texte="blague-texte">Ouvrir à droite →</button><button type="button" class="btn-ecouter" data-ecouter="blague-texte" aria-label="Écouter la blague du jour"><span>👂 Écouter</span></button></div>
     </section>
     <section class="histoire" id="frame-droite" aria-label="L'histoire et l'activité du jour">
       <div class="activite-droite" id="activite-droite" hidden aria-live="polite">
@@ -642,6 +687,98 @@ function planterDuJour(d){
   if(m===8||m===9)return "En automne, on plante les bulbes de printemps, comme les tulipes et les jonquilles, et on ramasse les feuilles pour protéger la terre.";
   return "En novembre, la terre se repose : on couvre le jardin de feuilles mortes, on range les outils, et on prépare les graines pour le printemps.";
 }
+
+// --- Fiches supplémentaires vues ensemble (22 déc. 11 h 37) : jeux anciens et simples, sans liens extérieurs ---
+var JEUX_SUPPLEMENTAIRES=[
+"Jeu ancien : les bateaux en coquilles de noix, avec un adulte. L’adulte ouvre une noix en deux, tu poses une petite voile en papier sur un cure-dent planté dans un bout de pâte à modeler. Fais flotter ton bateau dans une bassine : c’est un petit navire de Notilus.",
+"Jeu ancien : le téléphone en pots de yaourt, avec un adulte. Deux pots vides et propres, une longue ficelle tendue entre les deux par un adulte. L’un parle tout bas dans son pot, l’autre écoute : la ficelle porte la voix !",
+"Jeu ancien : la cocotte en papier. Plie une feuille en quatre, puis les coins vers le centre, retourne-la et recommence. Écris des couleurs, des nombres et de petits défis dedans, puis joue avec un camarade.",
+"Jeu à fabriquer : ton jeu de société. Dessine un chemin de cases sur un grand carton, une étoile de sel à l’arrivée, des coquillages sur les cases chance. Un dé, des pions en boutons, et on joue en famille.",
+"Jeu de formes au stylo : dessine un rond, un triangle, un carré, puis transforme-les : le rond devient un soleil, le triangle un sapin, le carré une maison. Sur papier ou sur tablette, une forme à la fois.",
+"Jeu d’observation : les images d’Épinal de Vesper. Regarde bien une image du site, ferme les yeux, et dis trois choses que tu as vues. Ouvre les yeux : tu avais tout vu ? Bravo, œil de lynx !",
+"Jeu de mémoire douce : pose trois objets sur la table, regarde-les, ferme les yeux. Un parent en cache un. Lequel a disparu ? On recommence avec quatre objets quand tu es prêt.",
+"Jeu des couleurs de la saison : trouve dans la pièce ou dehors quelque chose de vert, de jaune, de rouge et de marron, comme les fruits et légumes de saison. Touche chaque couleur et dis son nom."
+];
+var RECETTES_SUPPLEMENTAIRES=[
+"Recette facile, avec un adulte : tartines sourire. Sur une tartine, dessine un visage avec des rondelles de banane pour les yeux et des raisins pour la bouche. On mange d’abord avec les yeux, puis on croque !",
+"Recette facile, avec un adulte : brochettes de fruits de saison. Enfile des morceaux de pomme, de poire et de raisin sur un pic en bois, en alternant les couleurs. L’adulte coupe les fruits, toi tu enfiles et tu goûtes.",
+"Recette facile, avec un adulte : petit gâteau au yaourt. Un pot de yaourt, deux pots de farine, un pot de sucre, des œufs : tu mélanges, l’adulte met au four. Quand ça sent bon dans toute la maison, on partage."
+];
+// Familles de fiches : classement par mots-clés, dans l’ordre vu ensemble. Rien n’est inventé hors des fiches existantes + suppléments ci-dessus.
+var FAMILLES_FICHES=[
+["jeux","🎲 Jeux"],
+["recettes","🍪 Recettes et goûters"],
+["plantations","🌱 Plantations et jardin"],
+["papier","✂️ Papier, masques, découpages"],
+["peinture","🎨 Peinture maison"],
+["musique","🎵 Comptines et instruments"],
+["recup","♻️ Récup"],
+["entraide","🤲 Entraide, tri et politesse"],
+["poemes","📜 Poèmes et dessins"],
+["mercredi","🍪 Goûter du mercredi"],
+["noel","🎄 Noël et vacances"],
+["toutes","📚 Toutes"]
+];
+function familleFiche(texte,source){
+  var t=texte.toLowerCase();
+  if(source==="mercredi")return "mercredi";
+  if(source==="noel")return "noel";
+  if(source==="jeu")return "jeux";
+  if(source==="recette")return "recettes";
+  if(/gâteau|muffin|recette|soupe|tartine|brochette|salade de fruits|compote|chocolat chaud|sablés|pain perdu/.test(t))return "recettes";
+  if(/masque|guirlande|avion en papier|bateau en papier|couronne|marionnette|pop-up|flocon découpé|découpage|papier :|chose en papier|cocotte/.test(t))return "papier";
+  if(/peinture/.test(t))return "peinture";
+  if(/comptine|instrument|maraca|tambourin|bâton de pluie|musique avec des verres|chanson/.test(t))return "musique";
+  if(/récup|rouleau|éponge/.test(t))return "recup";
+  if(/lentille|haricot|noyau|pépin|herbier|oiseaux|graine|semer|sème|plante|planter|arrose|arbre|nuages|herbes aromatiques|pomme de terre germée|insectes|eau de pluie|sons de la nature|glaçon|chasse au trésor de la nature|ombre/.test(t))return "plantations";
+  if(/poème|dessin|pâte à modeler|carte de bienveillance/.test(t))return "poemes";
+  if(/jeu|mime|statue|miroir|devinette|labyrinthe|cache-cache|parcours|foulard|balle qui roule|chat qui s’étire|arbre sur la chaise|pont de coussins|épaules qui dansent|dos contre le dos|chaise avion|soleil du matin|cabane/.test(t))return "jeux";
+  return "entraide";
+}
+function titreFiche(texte){
+  var t=texte.replace(/^Aujourd'hui,\s*/,"").replace(/^Recette facile, avec un adulte :\s*/,"").replace(/^Jeu ancien :\s*/,"").replace(/^Jeu à fabriquer :\s*/,"");
+  var coupe=t.split(/[:.!?]/)[0].trim();
+  if(coupe.length>72)coupe=coupe.slice(0,72).trim()+"…";
+  return coupe.charAt(0).toUpperCase()+coupe.slice(1);
+}
+function toutesLesFiches(){
+  var fiches=[];
+  JEUX_JOUR.concat(JEUX_SUPPLEMENTAIRES).forEach(function(x){fiches.push({famille:"jeux",titre:titreFiche(x),texte:x});});
+  RECETTES_JOUR.concat(RECETTES_SUPPLEMENTAIRES).forEach(function(x){fiches.push({famille:"recettes",titre:titreFiche(x),texte:x});});
+  JARDIN.forEach(function(x){fiches.push({famille:familleFiche(x,"action"),titre:titreFiche(x),texte:x});});
+  GOUTERS_MERCREDI.forEach(function(x){fiches.push({famille:"mercredi",titre:titreFiche(x),texte:x});});
+  FICHES_NOEL.forEach(function(x){fiches.push({famille:"noel",titre:titreFiche(x),texte:x});});
+  // Fiche plantation du mois, toujours présente
+  fiches.push({famille:"plantations",titre:"Planter ou pas planter ce mois-ci",texte:planterDuJour(choisi)});
+  return fiches;
+}
+var familleChoisie="jeux";
+function construireFiches(){
+  var boite=document.getElementById("fiche-filtres"), liste=document.getElementById("fiche-liste"), compte=document.getElementById("fiche-compte");
+  if(!boite||!liste)return;
+  var fiches=toutesLesFiches();
+  boite.innerHTML="";
+  FAMILLES_FICHES.forEach(function(f){
+    var nb=f[0]==="toutes"?fiches.length:fiches.filter(function(x){return x.famille===f[0];}).length;
+    var b=document.createElement("button"); b.type="button";
+    b.textContent=f[1]+" ("+nb+")";
+    b.setAttribute("aria-pressed",familleChoisie===f[0]?"true":"false");
+    b.addEventListener("click",function(){familleChoisie=f[0];construireFiches();});
+    boite.appendChild(b);
+  });
+  var visibles=familleChoisie==="toutes"?fiches:fiches.filter(function(x){return x.famille===familleChoisie;});
+  var nomFamille=(FAMILLES_FICHES.filter(function(f){return f[0]===familleChoisie;})[0]||["","Fiches"])[1];
+  compte.textContent=visibles.length+" fiche"+(visibles.length>1?"s":"")+" — "+nomFamille+". Touche une fiche pour l’ouvrir à droite.";
+  liste.innerHTML="";
+  visibles.forEach(function(fiche){
+    var li=document.createElement("li");
+    var b=document.createElement("button"); b.type="button";
+    b.textContent=fiche.titre;
+    b.setAttribute("aria-label","Ouvrir la fiche : "+fiche.titre);
+    b.addEventListener("click",function(){ouvrirActivite(fiche.titre,fiche.texte);});
+    li.appendChild(b); liste.appendChild(li);
+  });
+}
 var choisi=new Date(); choisi.setHours(12,0,0,0);
 var aujourdhui=new Date(); aujourdhui.setHours(12,0,0,0);
 function afficher(){
@@ -684,6 +821,7 @@ function afficher(){
   document.getElementById("savoir-jeu").textContent=document.getElementById("jeu-texte").textContent;
   document.getElementById("savoir-recette").textContent=document.getElementById("recette-texte").textContent;
   varierPagination(n);
+  construireFiches();
   var att=attitudeDuJour(d);
   document.getElementById("vesper-img").src="images/"+att+".jpg";
   document.getElementById("vesper-mot").textContent=MOTS_VESPER[att]||"";
@@ -748,17 +886,19 @@ document.getElementById("plein-retour").addEventListener("click",fermerGrandEcra
 document.addEventListener("keydown",function(e){
   if(e.key==="Escape"&&!document.getElementById("plein-ecran").hidden)fermerGrandEcran();
 });
+function ouvrirActivite(titre,texte){
+  document.getElementById("activite-titre").textContent=titre;
+  document.getElementById("activite-texte").textContent=texte;
+  var panneau=document.getElementById("activite-droite"); panneau.hidden=false;
+  var droite=document.getElementById("frame-droite");
+  droite.scrollTop=0;
+  if(window.innerWidth<=900)panneau.scrollIntoView({behavior:"smooth",block:"start"});
+  document.getElementById("activite-grand").focus();
+}
 document.querySelectorAll(".carte .ouvrir").forEach(function(b){
   b.addEventListener("click",function(){
-    var titre=document.getElementById(b.getAttribute("data-titre")).textContent;
-    var texte=document.getElementById(b.getAttribute("data-texte")).textContent;
-    document.getElementById("activite-titre").textContent=titre;
-    document.getElementById("activite-texte").textContent=texte;
-    var panneau=document.getElementById("activite-droite"); panneau.hidden=false;
-    var droite=document.getElementById("frame-droite");
-    droite.scrollTop=0;
-    if(window.innerWidth<=900)panneau.scrollIntoView({behavior:"smooth",block:"start"});
-    document.getElementById("activite-grand").focus();
+    ouvrirActivite(document.getElementById(b.getAttribute("data-titre")).textContent,
+                   document.getElementById(b.getAttribute("data-texte")).textContent);
   });
 });
 document.getElementById("activite-fermer").addEventListener("click",function(){
