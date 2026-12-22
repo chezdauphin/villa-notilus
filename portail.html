@@ -161,9 +161,17 @@ figcaption{margin-top:10px;font-size:13px;color:#5a6080}
 .langues{width:100%;background:var(--carte);border:1.5px solid #f3dfba;border-radius:24px;padding:16px 14px 14px;box-shadow:0 8px 24px #2b356614}
 .langues h2{margin:0 0 4px;font-family:'Fredoka','Nunito',system-ui,sans-serif;font-size:19px;color:var(--nuit)}
 .langues .aide-langue{margin:0 0 12px;font-size:12.5px;color:#6a7099}
-.langues-rang{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
-.langue-lien{display:flex;flex-direction:column;align-items:center;gap:5px;width:62px;text-decoration:none;color:var(--nuit);font-size:11.5px;font-weight:700}
-.langue-lien img{width:54px;height:54px;object-fit:cover;object-position:top center;border-radius:50%;border:3px solid #fff;box-shadow:0 6px 16px #2b356622;color:transparent;background:#fdf3e3}
+.langues-rang{display:flex;flex-wrap:wrap;justify-content:center;gap:14px 10px}
+.langue-lien{display:flex;flex-direction:column;align-items:center;gap:6px;width:72px;text-decoration:none;color:var(--nuit);font-size:11.5px;font-weight:700;line-height:1.15;text-align:center}
+/* Pastilles langues : recadrage par pays pour voir les visages de Théo et Mete, le drapeau et la tenue locale (pas seulement le haut de l'image). */
+.langue-lien img{width:68px;height:68px;object-fit:cover;object-position:50% 10%;border-radius:50%;border:3px solid #fff;box-shadow:0 6px 16px #2b356622;color:transparent;background:#fdf3e3}
+.langue-lien[data-lang="fr"] img{object-position:50% 8%}
+.langue-lien[data-lang="en"] img{object-position:50% 6%}
+.langue-lien[data-lang="es"] img{object-position:50% 6%}
+.langue-lien[data-lang="zh"] img{object-position:50% 6%}
+.langue-lien[data-lang="pt"] img{object-position:50% 2%}
+.langue-lien[data-lang="ru"] img{object-position:50% 28%}
+.langue-lien[data-lang="hi"] img{object-position:50% 26%}
 .langue-lien:active img{transform:scale(.95)}
 .miroir{width:100%;background:#eef6ffcc;border:1.5px solid #c9dcf5;border-radius:24px;padding:16px 18px}
 .miroir p{margin:0 0 8px;font-size:13.5px;color:#5a6080}
