@@ -4,97 +4,131 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Villa Notilus</title>
-<meta name="description" content="Villa Notilus, le portail : L'Odyssée de Théo et Mete au pays des Éthers et L'éphéméride de Vesper.">
+<meta name="description" content="Villa Notilus : L'éphéméride de Vesper du jour, et L'Odyssée de Théo et Mete au pays des Éthers.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Nunito:wght@400;600;700&family=Quicksand:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* Portail séparé et lisible (22 déc. 9 h 12) :
-   haut fixe / centre / bas fixe, rien ne se superpose,
-   blanc tournant tout autour, tout est centré. */
+/* Portail 22 déc. 9 h 15 : stabilité smartphone/page web,
+   haut fixe / centre / bas fixe, fond clair nacré à petites bulles,
+   détail de la villa grossi en fond léger, blanc tournant, tout centré. */
 :root{
-  --haut:56px;
-  --bas:62px;
-  --nuit:#17204a;
-  --encre:#232946;
+  --haut:54px;
+  --bas:60px;
+  --nuit:#2b3566;
+  --encre:#2e3352;
   --or:#e9a83a;
-  --fond:#fdf7ea;
-  --carte:#ffffff;
+  --rose:#f6c9d8;
+  --menthe:#bfe6dd;
+  --carte:#ffffffee;
 }
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
 body{
   font-family:'Nunito',system-ui,-apple-system,'Segoe UI',sans-serif;
   color:var(--encre);
+  /* Fond clair nacré, petites bulles : jamais noir plat */
   background:
-    radial-gradient(700px 420px at 15% 0%,#ffe9c933,transparent 60%),
-    radial-gradient(700px 420px at 85% 0%,#ffd9ec2e,transparent 60%),
-    var(--fond);
+    radial-gradient(circle 26px at 12% 18%,#ffffffcc 0 55%,transparent 72%),
+    radial-gradient(circle 16px at 86% 12%,#ffffffb3 0 55%,transparent 72%),
+    radial-gradient(circle 20px at 78% 42%,#ffe9f2b3 0 55%,transparent 72%),
+    radial-gradient(circle 13px at 8% 55%,#dff6efb3 0 55%,transparent 72%),
+    radial-gradient(circle 30px at 92% 74%,#ffffff99 0 55%,transparent 72%),
+    radial-gradient(circle 15px at 18% 84%,#fff3d6b3 0 55%,transparent 72%),
+    linear-gradient(160deg,#fdf3e3 0%,#fdeef4 38%,#e9f6f1 72%,#eef0fd 100%);
+  background-attachment:fixed;
   padding-top:var(--haut);
   padding-bottom:calc(var(--bas) + env(safe-area-inset-bottom,0px));
   min-height:100dvh;
 }
+/* Détail de la villa grossi, en fond très léger */
+body::before{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:url("images/villa-notilus-portail.webp") center 30%/180% auto no-repeat;
+  opacity:.14;filter:saturate(1.15);
+}
 a:focus-visible,button:focus-visible{outline:3px solid var(--or);outline-offset:3px;border-radius:8px}
 
-/* ===== HAUT FIXE : bandeau seul, séparé du centre ===== */
+/* ===== HAUT FIXE : bandeau clair seul, séparé ===== */
 .bandeau{
   position:fixed;top:0;left:0;right:0;height:var(--haut);z-index:50;
   display:flex;align-items:center;justify-content:space-between;gap:12px;
   padding:8px 16px;
-  background:var(--nuit);
-  border-bottom:3px solid var(--or);
+  background:linear-gradient(90deg,#fff8ec,#fdf0f5,#edf8f3);
+  border-bottom:2px solid #f0dcb4;
 }
 .bandeau .nom{
   font-family:'Quicksand','Nunito',system-ui,sans-serif;
-  font-size:19px;font-weight:600;letter-spacing:.14em;
-  color:#fff7e8;text-decoration:none;white-space:nowrap;
+  font-size:18px;font-weight:600;letter-spacing:.13em;
+  color:var(--nuit);text-decoration:none;white-space:nowrap;
 }
 .bandeau .nom .etoile{color:var(--or);font-size:12px;vertical-align:2px}
 .btn-ecouter{
   font-family:'Fredoka','Nunito',system-ui,sans-serif;
   font-size:12.5px;font-weight:600;
   padding:7px 14px;border-radius:999px;
-  border:1.5px solid #ffe9b8;background:#fff7e8;color:var(--nuit);
+  border:1.5px solid var(--or);background:#fff;color:var(--nuit);
   cursor:pointer;white-space:nowrap;
 }
 
-/* ===== CENTRE : une colonne centrée, du blanc tournant ===== */
+/* ===== CENTRE : colonne centrée, blanc tournant ===== */
 main{
-  max-width:560px;margin:0 auto;
-  padding:30px 24px 36px;
+  max-width:540px;margin:0 auto;
+  padding:26px 24px 34px;
   display:flex;flex-direction:column;align-items:center;
-  text-align:center;gap:20px;
+  text-align:center;gap:18px;
 }
 
-/* Vesper en haut du centre, dans sa propre bulle, pas sur l'image */
-.vesper{
-  display:flex;align-items:center;gap:12px;
-  background:var(--carte);
-  border:1.5px solid #f3dfba;border-radius:999px;
-  padding:7px 20px 7px 8px;
-  box-shadow:0 4px 16px #17204a14;
+/* Vesper bien visible, animé en flottement doux, nom clair */
+.vesper{display:flex;flex-direction:column;align-items:center;gap:8px}
+.vesper .portrait{
+  width:96px;height:96px;border-radius:50%;object-fit:cover;
+  border:3px solid #fff;
+  box-shadow:0 10px 26px #e9a83a44,0 0 0 2px var(--rose);
+  animation:flotte 3.6s ease-in-out infinite;
 }
-.vesper img{width:46px;height:46px;border-radius:50%;object-fit:cover;border:2px solid var(--or)}
-.vesper p{margin:0;font-size:14px;font-weight:700;color:var(--nuit)}
+@keyframes flotte{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-9px) rotate(1.5deg)}}
+@media (prefers-reduced-motion:reduce){.vesper .portrait{animation:none}}
+.vesper .qui{margin:0;font-size:15px;font-weight:700;color:var(--nuit)}
+.vesper .qui span{display:block;font-size:12.5px;font-weight:600;color:#6a7099;margin-top:2px}
 
 h1{
   margin:0;
   font-family:'Quicksand','Fredoka',system-ui,sans-serif;
-  font-size:clamp(38px,10vw,52px);font-weight:600;letter-spacing:.05em;line-height:1.1;
+  font-size:clamp(36px,10vw,50px);font-weight:600;letter-spacing:.05em;line-height:1.1;
   color:var(--nuit);
 }
-.aventure{margin:-12px 0 0;font-size:16px;color:#5a6080}
+.aventure{margin:-10px 0 0;font-size:15.5px;color:#5a6080}
 .aventure strong{color:var(--nuit)}
 
-/* L'image seule, allégée, rien écrit dessus */
+/* Éphéméride du jour, tout de suite, accrochant, clic pour savoir plus */
+.ephemeride{
+  width:100%;background:var(--carte);
+  border:1.5px solid #f3dfba;border-radius:24px;
+  padding:18px 20px 16px;
+  box-shadow:0 8px 24px #2b356614;
+}
+.ephemeride .jour{
+  margin:0;font-family:'Fredoka','Nunito',system-ui,sans-serif;
+  font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#b07a1e;
+}
+.ephemeride .phrase{margin:10px 0 4px;font-size:19px;font-weight:700;line-height:1.35;color:var(--nuit)}
+.ephemeride .plus{
+  display:inline-block;margin-top:10px;
+  font-size:14px;font-weight:700;color:var(--nuit);
+  text-decoration:underline;text-decoration-color:var(--or);
+  text-decoration-thickness:2px;text-underline-offset:4px;
+}
+
+/* Illustration remontée, seule et lisible, rien écrit dessus */
 figure{margin:0;width:100%}
 figure img{
   display:block;width:100%;
-  aspect-ratio:4/4.4;object-fit:cover;object-position:center 40%;
+  aspect-ratio:4/3.6;object-fit:cover;object-position:center 38%;
   border-radius:26px;border:6px solid #fff;
-  box-shadow:0 14px 38px #17204a26;
+  box-shadow:0 14px 38px #2b356626;
 }
-figcaption{margin-top:12px;font-size:13px;color:#5a6080}
+figcaption{margin-top:10px;font-size:13px;color:#5a6080}
 
 /* Bouton Entrer bien visible, seul sur sa ligne */
 .entrer{
@@ -106,47 +140,44 @@ figcaption{margin-top:12px;font-size:13px;color:#5a6080}
   box-shadow:0 10px 26px #e9a83a55;
 }
 
-/* Liens secondaires séparés, en dessous, lisibles */
-.liens{
-  display:flex;flex-wrap:wrap;justify-content:center;gap:10px 22px;
-  margin:0;padding:0;list-style:none;
-}
-.liens a{
-  font-size:14.5px;font-weight:700;color:var(--nuit);
+/* Rubriques ludiques : petit coquillage / étoile de mer devant */
+.rubriques{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px}
+.rubriques a{
+  font-size:15px;font-weight:700;color:var(--nuit);
   text-decoration:underline;text-decoration-color:var(--or);
   text-decoration-thickness:2px;text-underline-offset:4px;
 }
+.rubriques .motif{margin-right:8px;text-decoration:none}
 .version-douce{font-size:13.5px;color:#5a6080;margin:0}
 .version-douce a{color:var(--nuit);font-weight:700}
 
-/* Pied du centre, petit, séparé par du blanc */
 .pied{
-  margin-top:14px;padding-top:18px;width:100%;
+  margin-top:10px;padding-top:16px;width:100%;
   border-top:1px solid #eadfc6;
   font-size:11.5px;line-height:1.7;color:#7a7f99;
 }
 .pied a{color:#7a7f99}
 
-/* ===== BAS FIXE : menu seul, séparé du centre ===== */
+/* ===== BAS FIXE : menu clair seul, séparé ===== */
 .menu-bas{
   position:fixed;left:0;right:0;bottom:0;z-index:50;
   height:calc(var(--bas) + env(safe-area-inset-bottom,0px));
   padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));
-  background:var(--nuit);
-  border-top:3px solid var(--or);
+  background:linear-gradient(90deg,#fff8ec,#fdf0f5,#edf8f3);
+  border-top:2px solid #f0dcb4;
   display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;
 }
 .menu-bas a{
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
-  color:#fff7e8;text-decoration:none;
+  color:var(--nuit);text-decoration:none;
   font-family:'Fredoka','Nunito',system-ui,sans-serif;
   font-size:11px;font-weight:500;border-radius:14px;padding:4px 2px;
 }
 .menu-bas .icone{font-size:17px;line-height:1}
 
-/* Tablette et ordinateur : même séparation, plus d'air */
+/* Tablette et ordinateur : même stabilité, plus d'air */
 @media (min-width:760px){
-  main{max-width:680px;padding:44px 32px 48px;gap:24px}
+  main{max-width:660px;padding:40px 32px 46px;gap:22px}
   figure img{aspect-ratio:16/10.5}
   .menu-bas{grid-template-columns:repeat(5,minmax(0,140px));justify-content:center;gap:10px}
   .menu-bas a{flex-direction:row;gap:7px;font-size:12.5px}
@@ -162,12 +193,18 @@ figcaption{margin-top:12px;font-size:13px;color:#5a6080}
 
 <main>
   <div class="vesper">
-    <img src="images/vesper.jpg" alt="Vesper, l'étoile de sel">
-    <p>Bonjour ! Je suis Vesper.</p>
+    <img class="portrait" src="images/vesper.jpg" alt="Vesper, l'étoile de sel, petit hibou aux plumes douces">
+    <p class="qui">Bonjour ! Je suis Vesper<span>l'étoile de sel, je t'accueille à la Villa</span></p>
   </div>
 
   <h1>Villa Notilus</h1>
-  <p class="aventure"><strong>L'Odyssée de Théo et Mete</strong><br>au pays des Éthers</p>
+  <p class="aventure"><strong>L'Odyssée de Théo et Mete</strong> au pays des Éthers</p>
+
+  <section class="ephemeride" aria-labelledby="ephemeride-titre">
+    <p class="jour" id="ephemeride-titre">🐚 L'éphéméride de Vesper · <span id="jour-date">aujourd'hui</span></p>
+    <p class="phrase" id="phrase-jour">« Savoir, c’est voir. »</p>
+    <a class="plus" href="almanach.html">Savoir plus sur aujourd'hui →</a>
+  </section>
 
   <figure>
     <img src="images/villa-notilus-portail.webp" alt="La Villa Notilus, villa en coquillages et perles dans les Éthers, Théo et Mete la regardent, les anneaux rouges de la Pax Cultura dans le ciel">
@@ -176,9 +213,9 @@ figcaption{margin-top:12px;font-size:13px;color:#5a6080}
 
   <a class="entrer" href="accueil.html">Entrer ✦</a>
 
-  <ul class="liens">
-    <li><a href="episodes.html">Les épisodes</a></li>
-    <li><a href="almanach.html">L'éphéméride de Vesper</a></li>
+  <ul class="rubriques">
+    <li><a href="episodes.html"><span class="motif" aria-hidden="true">🐚</span>Les épisodes de l'Odyssée</a></li>
+    <li><a href="almanach.html"><span class="motif" aria-hidden="true">⭐</span>L'éphéméride de Vesper, jour par jour</a></li>
   </ul>
 
   <p class="version-douce">Pour écouter et découvrir autrement :<br>
@@ -201,12 +238,40 @@ figcaption{margin-top:12px;font-size:13px;color:#5a6080}
 </nav>
 
 <script>
+/* Éphéméride du jour, tout de suite : le jour + la petite phrase du jour.
+   Rotation quotidienne, même esprit que les dictons de l'éphéméride. */
+(function () {
+  var PHRASES = [
+    "Savoir, c’est voir.",
+    "Petit à petit, l'oiseau fait son nid.",
+    "Étoile du soir, espoir du lendemain.",
+    "Regarder le ciel, c'est lire un grand livre.",
+    "Dire bonjour ouvre les portes.",
+    "Les petits ruisseaux font les grandes rivières.",
+    "Une graine semée est une promesse.",
+    "Compter les étoiles, c'est rêver les yeux ouverts.",
+    "Partager un livre, c'est partager un trésor.",
+    "La nuit porte conseil.",
+    "Théo et Mete avancent, épaule contre épaule.",
+    "Lire un peu chaque jour fait grandir la tête.",
+    "Un ami, c'est un soleil dans la poche.",
+    "Vesper veille, la nuit est douce."
+  ];
+  var d = new Date();
+  var debut = new Date(d.getFullYear(), 0, 0);
+  var n = Math.floor((d - debut) / 86400000);
+  document.getElementById('jour-date').textContent =
+    d.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' });
+  document.getElementById('phrase-jour').textContent =
+    "« " + PHRASES[Math.abs(n) % PHRASES.length] + " »";
+})();
+
 /* Bouton Écouter : lit le mot de bienvenue à voix haute.
    Séparé de la version non-voyants et malvoyants, qui a son propre lien. */
 document.getElementById('btn-ecouter').addEventListener('click', function () {
   var texte = "Bonjour ! Je suis Vesper, l'étoile de sel. Bienvenue à la Villa Notilus. " +
-    "Ici commence L'Odyssée de Théo et Mete, au pays des Éthers. " +
-    "Appuie sur Entrer pour commencer l'aventure.";
+    document.getElementById('phrase-jour').textContent + " " +
+    "Appuie sur Entrer pour commencer l'aventure de Théo et Mete.";
   if ('speechSynthesis' in window) {
     window.speechSynthesis.cancel();
     var voix = new SpeechSynthesisUtterance(texte);
