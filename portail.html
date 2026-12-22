@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Villa Notilus</title>
-<meta name="description" content="Villa Notilus : L'éphéméride de Vesper du jour, et L'Odyssée de Théo et Mete au pays des Éthers.">
+<meta name="description" content="Villa Notilus : L'éphéméride de Vesper du jour, et L'Odyssée de Théo et Mete au pays des Éthers de la création.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Nunito:wght@400;600;700&family=Quicksand:wght@400;500;600&display=swap" rel="stylesheet">
@@ -262,11 +262,11 @@ footer .mention{color:#333!important;font-size:15px!important}
 
 <main>
   <h1>Villa Notilus</h1>
-  <p class="aventure"><strong>L'Odyssée de Théo et Mete</strong> au pays des Éthers</p>
+  <p class="aventure"><strong>L'Odyssée de Théo et Mete</strong><br>au pays des Éthers de la création</p>
 
-  <div class="vesper vesper-espace" data-vesper-espace aria-label="L'espace de Vesper, l'étoile de sel">
-    <img class="portrait" src="images/vesper-soleil.jpg" alt="Vesper, l'étoile de sel, petit hibou aux plumes douces">
-    <p class="qui">Bonjour ! Je suis Vesper.<span>Je t'accueille à la Villa</span></p>
+  <div class="vesper vesper-espace" data-vesper-espace aria-label="L'espace de Vesper, ton guide pour la Villa Notilus">
+    <img class="portrait" src="images/vesper-soleil.jpg" alt="Vesper, petit hibou aux plumes douces">
+    <p class="qui">Bonjour, bienvenue. Je suis Vesper, ton guide pour la Villa Notilus.</p>
     <p class="vesper-tenue"></p>
   </div>
 
@@ -376,7 +376,7 @@ document.querySelectorAll('.langue-lien').forEach(function (lien) {
   var generation = 0; /* invalide une lecture annulée avant son départ */
 
   function texteBienvenue() {
-    return "Bonjour ! Je suis Vesper. Bienvenue à la Villa Notilus. " +
+    return "Bonjour, bienvenue. Je suis Vesper, ton guide pour la Villa Notilus. " +
       document.getElementById('phrase-jour').textContent + " " +
       "Appuie sur Entrer pour commencer l'aventure de Théo et Mete.";
   }

@@ -3,7 +3,7 @@
 (function(){
 "use strict";
 var TIPS={
-fr:{hello:"Bonjour ! Je suis Vesper. Touche-moi quand tu veux un petit conseil.",more:"Encore un conseil",close:"Fermer",open:"Conseil de Vesper",tips:[
+fr:{hello:"Bonjour, bienvenue. Je suis Vesper, ton guide pour la Villa Notilus. Touche-moi quand tu veux un petit conseil.",more:"Encore un conseil",close:"Fermer",open:"Conseil de Vesper",tips:[
 "Avant de poser une question, réfléchis un petit moment. Une bonne question vaut de l'or.",
 "Une question à l'IA allume une petite lumière quelque part : environ une ampoule LED pendant deux minutes.",
 "Pose des questions qui comptent, comme Théo et Mete dans leur voyage.",
@@ -168,9 +168,9 @@ if(!espace){
   espace=document.createElement("section");
   espace.className="vesper-espace";
   espace.setAttribute("data-vesper-espace","");
-  espace.setAttribute("aria-label","L'espace de Vesper, l'étoile de sel");
+  espace.setAttribute("aria-label","L'espace de Vesper, ton guide pour la Villa Notilus");
   espace.innerHTML='<button type="button" class="vesper-owl" aria-expanded="false"><img class="vesper-img" src="images/vesper-soleil.jpg" alt="Vesper"></button>'
-  +'<p class="vesper-qui">Vesper, l\'étoile de sel</p><p class="vesper-tenue"></p>';
+  +'<p class="vesper-qui">Vesper, ton guide pour la Villa Notilus</p><p class="vesper-tenue"></p>';
   var main=document.querySelector("main");
   if(main&&main.firstChild)main.insertBefore(espace,main.firstChild);
   else if(main)main.appendChild(espace);
@@ -195,7 +195,7 @@ function poserTenue(nom){
   if(!img)return;
   img.onerror=function(){img.onerror=null;img.src="images/vesper-soleil.jpg";};
   img.src="images/"+nom+".jpg";
-  img.alt="Vesper, l'étoile de sel, petit hibou aux plumes douces, dans sa tenue du jour : "+(TENUES[nom]||nom);
+  img.alt="Vesper, petit hibou aux plumes douces, dans sa tenue du jour : "+(TENUES[nom]||nom);
   if(tenueEl)tenueEl.textContent="Tenue du jour : "+(TENUES[nom]||"")+" — touche Vesper pour un petit conseil.";
 }
 function render(msg){
