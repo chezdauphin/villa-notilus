@@ -117,6 +117,7 @@ body{padding-top:52px}
 @keyframes promenade{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-16px) rotate(8deg)}}
 @media (prefers-reduced-motion:reduce){.coquillages-promenade span{animation:none}}
 .adresse-etoiles{text-align:center;color:#c9c2ec;font-size:13px;letter-spacing:.04em;margin:26px 0 8px}
+#popup-definition[hidden]{display:none!important}
 </style>
 <style id="style-btn-malvoyants">
 .bandeau-notilus{flex-wrap:wrap}
@@ -466,7 +467,7 @@ document.querySelectorAll('audio').forEach(function(a){a.addEventListener('play'
 <div class="pied-notilus" role="contentinfo" style="text-align:center;font-size:12px;line-height:1.5;opacity:.85;padding:14px 12px 92px">© 2026 Villa Notilus™ · « Savoir, c’est voir »<br><a href="mailto:vesper.villanotilus@gmail.com" aria-label="Écrire à Vesper" style="color:inherit">✦ 26, passage de l’Opale, troisième planète après la Lune, pays des Éthers ✦</a><br><span style="font-size:11px">Adresse imaginaire, pour rêver — le lien ouvre la boîte aux lettres de Vesper.</span></div>
 <nav class="menu-bas-fixe" aria-label="Menu fixe du bas"><a href="accueil.html"><span class="icone" aria-hidden="true">🏠</span><span>Accueil</span></a><a href="episodes.html" class="actif" aria-current="page"><span class="icone" aria-hidden="true">📖</span><span>Épisodes</span></a><a href="almanach.html"><span class="icone" aria-hidden="true">📅</span><span>Éphéméride</span></a><a href="renseignements.html"><span class="icone" aria-hidden="true">ℹ️</span><span>Renseignements</span></a><a class="contact-mail" href="mailto:vesper.villanotilus@gmail.com" aria-label="Écrire à Vesper : vesper.villanotilus@gmail.com" title="Écrire à Vesper"><span class="icone" aria-hidden="true">📬</span><span class="adresse">vesper.villanotilus@gmail.com</span></a></nav>
 
-<div id="popup-definition" hidden role="dialog" aria-modal="true" aria-labelledby="popup-mot" style="position:fixed;inset:0;z-index:90;background:#0b1026aa;display:flex;align-items:center;justify-content:center;padding:18px">
+<div id="popup-definition" hidden role="dialog" aria-modal="true" aria-labelledby="popup-mot" style="position:fixed;inset:0;z-index:120;background:#0b1026aa;display:none;align-items:center;justify-content:center;padding:18px">
  <div style="background:#171d42;border:2px solid #f5c86b;border-radius:20px;max-width:420px;width:100%;padding:22px;color:#fff7e8">
   <h3 id="popup-mot" style="margin:0 0 10px;color:#f5c86b;font-family:'Fredoka',sans-serif"></h3>
   <p id="popup-texte" style="line-height:1.6;margin:0 0 18px"></p>
@@ -489,9 +490,9 @@ document.querySelectorAll('audio').forEach(function(a){a.addEventListener('play'
  document.querySelectorAll('.mot-gras').forEach(function(b){b.addEventListener('click',function(){
    dernier=b;document.getElementById('popup-mot').textContent=b.textContent;
    document.getElementById('popup-texte').textContent=DEFS[b.dataset.mot]||'';
-   pop.hidden=false;document.getElementById('popup-retour').focus();
+   pop.hidden=false;pop.style.display='flex';document.getElementById('popup-retour').focus();
  });});
- function fermer(){pop.hidden=true;if(dernier)dernier.focus();}
+ function fermer(){pop.hidden=true;pop.style.display='none';if(dernier&&document.contains(dernier))dernier.focus();}
  document.getElementById('popup-retour').addEventListener('click',fermer);
  pop.addEventListener('click',function(e){if(e.target===pop)fermer();});
  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!pop.hidden)fermer();});
