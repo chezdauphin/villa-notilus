@@ -75,7 +75,11 @@ hi:{hello:"नमस्ते! मैं Vesper हूँ। जब छोटी
 "आज रात तारों को देखो। नमक का तारा Vesper तुम्हारी रक्षा करता है।"]}
 };
 
-var MOODS=["vesper-danse","vesper-vole","vesper-bulles","vesper-livre","vesper-banane","vesper-pomme","vesper-kiwi","vesper-lit","vesper-cartable","vesper-vacances","vesper-camarades","vesper-siffle","vesper-arbre","vesper-voyage","vesper-dentiste","vesper-medecin","vesper-campagne","vesper-neige","vesper-barque","vesper-plage","vesper-pluie","vesper-soleil","vesper-bulles","vesper-arbre","vesper-cartable","vesper-siffle","vesper-pomme","vesper-bulles","vesper-vacances"];
+/* Tenues du jour : même liste, même ordre que l'éphéméride (almanach.html),
+   pour retrouver le même petit Vesper habillé sur chaque page, le même jour.
+   Pas de lune qui se promène : Vesper reste dans son espace, en haut de la page. */
+var MOODS=["vesper-danse","vesper-vole","vesper-bulles","vesper-livre","vesper-banane","vesper-pomme","vesper-kiwi","vesper-lit","vesper-cartable","vesper-vacances","vesper-camarades","vesper-siffle","vesper-arbre","vesper-voyage","vesper-dentiste","vesper-medecin","vesper-campagne","vesper-neige","vesper-barque","vesper-plage","vesper-pluie","vesper-soleil"];
+var TENUES={"vesper-danse":"il danse","vesper-vole":"il vole","vesper-bulles":"il souffle des bulles","vesper-livre":"il ouvre un grand livre","vesper-banane":"miam, une banane","vesper-pomme":"il croque une pomme","vesper-kiwi":"un kiwi plein de vitamine C","vesper-lit":"il se repose sur son lit","vesper-cartable":"cartable sur le dos, direction l'école","vesper-vacances":"il part en vacances","vesper-camarades":"il retrouve ses camarades","vesper-siffle":"il siffle une petite chanson","vesper-arbre":"il monte dans les arbres","vesper-voyage":"il voyage très loin","vesper-dentiste":"chez le dentiste, en prévention","vesper-medecin":"chez le médecin, en prévention","vesper-campagne":"à la campagne, bottes et chapeau de paille","vesper-neige":"dans la neige, bonnet et écharpe","vesper-barque":"en barque, sous le palmier","vesper-plage":"à la plage, les pieds dans le sable","vesper-pluie":"sous la pluie, avec son parapluie","vesper-soleil":"au soleil, il se réchauffe les plumes","vesper-noel":"habillé en Père Noël","vesper-valentin":"avec un grand cœur"};
 var FUN={
 fr:["Je danse ! Bouger ton corps te donne de l'énergie et de la joie.","Je vole vers la lune ! Rêver grand, c'est déjà voyager.","Des bulles ! Elles sont faites d'eau et d'air, deux trésors de la Terre.","J'ouvre un livre : chaque page est une porte vers un nouveau monde.","Miam, une banane ! Elle me donne de l'énergie, avec du potassium pour mes muscles.","Croque une pomme ! Ses fibres aident mon ventre à bien travailler.","Un kiwi ! Plein de vitamine C pour rester fort et en forme.","Sur le ventre, dans mon lit... Bien dormir aide ton cerveau à grandir."],
 en:["I am dancing! Moving your body gives you energy and joy.","I fly to the moon! Dreaming big is already travelling.","Bubbles! They are made of water and air, two treasures of the Earth.","I open a book: every page is a door to a new world.","Yum, a banana! It gives me energy, with potassium for my muscles.","Crunch an apple! Its fibre helps my tummy work well.","A kiwi! Full of vitamin C to stay strong and fit.","On my belly, in my bed... Sleeping well helps your brain grow."],
@@ -131,41 +135,77 @@ function dailyItem(l){
   if(m===12&&(d===24||d===25))return{img:"vesper-noel",text:sp.noel};
   if(m===1&&d===1)return{img:"vesper-vacances",text:(FUN4[l]||FUN4.fr)[6]};
   if(m===2&&d===14)return{img:"vesper-valentin",text:sp.valentin};
-  var day=Math.floor(Date.UTC(now.getFullYear(),now.getMonth(),d)/86400000);
+  var debut=new Date(now.getFullYear(),0,0);
+  var jourAnnee=Math.floor((now-debut)/86400000);
   var jokes=JOKES[l]||JOKES.fr;
-  return{img:MOODS[Math.abs(day)%MOODS.length],text:jokes[Math.abs(day)%jokes.length]};
+  return{img:MOODS[jourAnnee%MOODS.length],text:jokes[jourAnnee%jokes.length]};
 }
-function playlist(l){var out=[],d=TIPS[l]||TIPS.fr,f=FUN[l]||FUN.fr;d.tips.forEach(function(t,i){out.push({img:MOODS[i%MOODS.length],text:t});if(f[i])out.push({img:MOODS[i],text:f[i]});});(FUN2[l]||FUN2.fr).forEach(function(t,i){out.push({img:MOODS[8+i],text:t});});(FUN3[l]||FUN3.fr).forEach(function(t,i){out.push({img:MOODS[14+i],text:t});});(FUN4[l]||FUN4.fr).forEach(function(t,i){out.push({img:MOODS[22+i],text:t});});return out;}
+function playlist(l){var out=[],d=TIPS[l]||TIPS.fr,f=FUN[l]||FUN.fr;d.tips.forEach(function(t,i){out.push({img:MOODS[i%MOODS.length],text:t});if(f[i])out.push({img:MOODS[i],text:f[i]});});(FUN2[l]||FUN2.fr).forEach(function(t,i){out.push({img:MOODS[8+i],text:t});});(FUN3[l]||FUN3.fr).forEach(function(t,i){out.push({img:MOODS[14+i],text:t});});return out;}
 var lang="fr",idx=0,open=false,episodeTip=null,shownDaily=false;
 try{lang=localStorage.getItem("villa-lang")||"fr";}catch(e){}
 if(!TIPS[lang])lang="fr";
-var css=".vesper-wrap{position:fixed;right:14px;bottom:14px;z-index:60;display:flex;flex-direction:column;align-items:flex-end;gap:10px;font-family:'Nunito',system-ui,sans-serif}"
-+".vesper-bulle{max-width:min(320px,calc(100vw - 40px));background:#171d42f2;border:2px solid #f5c86b;border-radius:18px;padding:16px 18px;color:#fff7e8;font-size:17px;line-height:1.55;box-shadow:0 14px 36px #00000088}"
-+".vesper-bulle p{margin:0 0 12px}"
-+".vesper-actions{display:flex;gap:10px;flex-wrap:wrap}"
-+".vesper-btn{font-family:'Fredoka','Nunito',system-ui,sans-serif;min-height:52px;padding:12px 20px;border-radius:999px;border:none;background:#f5c86b;color:#241a05;font-size:16px;font-weight:bold;cursor:pointer}"
-+".vesper-btn.fermer{background:#ffffff22;color:#fff7e8;border:2px solid #ffffff55}"
-+".vesper-owl{width:76px;height:76px;border-radius:50%;border:3px solid #f5c86b;padding:0;cursor:pointer;background:#171d42;box-shadow:0 10px 28px #00000088;overflow:hidden}"
-+".vesper-owl img{width:100%;height:100%;object-fit:cover;display:block}"
-+".vesper-owl:active{transform:scale(.95)}"
-+".vesper-owl{animation:vesperFloat 3.2s ease-in-out infinite}"
-+"@keyframes vesperFloat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-6px) rotate(2deg)}}"
-+"@media (max-width:560px){.vesper-owl{width:68px;height:68px}}";
+var css=".vesper-espace{display:flex;flex-direction:column;align-items:center;gap:.35em;text-align:center;margin:1em auto;padding:.8em 1em;max-width:34em;font-family:'Nunito',system-ui,sans-serif}"
++".vesper-espace .vesper-owl{width:5.2em;height:5.2em;border-radius:50%;border:3px solid #f5c86b;padding:0;cursor:pointer;background:#171d42;box-shadow:0 8px 22px #00000055;overflow:hidden;animation:vesperFloat 3.2s ease-in-out infinite}"
++".vesper-espace .vesper-owl img{width:100%;height:100%;object-fit:cover;display:block}"
++".vesper-espace .vesper-owl:active{transform:scale(.96)}"
++".vesper-espace .vesper-owl:focus-visible{outline:3px solid #f5c86b;outline-offset:3px}"
++"@keyframes vesperFloat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-5px) rotate(2deg)}}"
++"@media (prefers-reduced-motion:reduce){.vesper-espace .vesper-owl{animation:none}}"
++".vesper-espace .vesper-qui{margin:0;font-weight:700}"
++".vesper-espace .vesper-tenue{margin:0;font-size:.85em;opacity:.85}"
++".vesper-bulle{max-width:min(24em,calc(100vw - 2.5em));background:#171d42f2;border:2px solid #f5c86b;border-radius:1em;padding:1em 1.1em;color:#fff7e8;font-size:1em;line-height:1.55;box-shadow:0 14px 36px #00000066;text-align:left}"
++".vesper-bulle p{margin:0 0 .8em}"
++".vesper-actions{display:flex;gap:.6em;flex-wrap:wrap}"
++".vesper-btn{font-family:'Fredoka','Nunito',system-ui,sans-serif;min-height:3em;padding:.7em 1.2em;border-radius:999px;border:none;background:#f5c86b;color:#241a05;font-size:.95em;font-weight:bold;cursor:pointer}"
++".vesper-btn.fermer{background:#ffffff22;color:#fff7e8;border:2px solid #ffffff55}";
 var style=document.createElement("style");style.textContent=css;document.head.appendChild(style);
-var wrap=document.createElement("div");wrap.className="vesper-wrap";
-wrap.innerHTML='<div class="vesper-bulle" hidden role="status"><p class="vesper-texte"></p><div class="vesper-actions"><button type="button" class="vesper-btn vesper-more"></button><button type="button" class="vesper-btn fermer vesper-close"></button></div></div>'
-+'<button type="button" class="vesper-owl" aria-expanded="false"><img class="vesper-img" src="images/vesper-soleil.jpg" alt="Vesper"></button>';
-document.body.appendChild(wrap);
-var bulle=wrap.querySelector(".vesper-bulle"),texte=wrap.querySelector(".vesper-texte"),
-more=wrap.querySelector(".vesper-more"),close=wrap.querySelector(".vesper-close"),owl=wrap.querySelector(".vesper-owl"),img=wrap.querySelector(".vesper-img");
+/* L'espace de Vesper : déjà présent dans la page (portail, éphéméride,
+   malvoyants) ou créé en haut du contenu. Toujours au même endroit,
+   jamais en bas, jamais une lune qui se promène. */
+var espace=document.querySelector("[data-vesper-espace]");
+var manuel=espace&&espace.getAttribute("data-vesper-espace")==="manuel";
+if(!espace){
+  espace=document.createElement("section");
+  espace.className="vesper-espace";
+  espace.setAttribute("data-vesper-espace","");
+  espace.setAttribute("aria-label","L'espace de Vesper, l'étoile de sel");
+  espace.innerHTML='<button type="button" class="vesper-owl" aria-expanded="false"><img class="vesper-img" src="images/vesper-soleil.jpg" alt="Vesper"></button>'
+  +'<p class="vesper-qui">Vesper, l\'étoile de sel</p><p class="vesper-tenue"></p>';
+  var main=document.querySelector("main");
+  if(main&&main.firstChild)main.insertBefore(espace,main.firstChild);
+  else if(main)main.appendChild(espace);
+  else document.body.insertBefore(espace,document.body.firstChild);
+}
+var img=espace.querySelector("img");
+if(img&&!img.closest("button")){
+  var bouton=document.createElement("button");
+  bouton.type="button";bouton.className="vesper-owl";bouton.setAttribute("aria-expanded","false");
+  img.parentNode.insertBefore(bouton,img);bouton.appendChild(img);
+}
+var owl=espace.querySelector(".vesper-owl");
+var tenueEl=espace.querySelector(".vesper-tenue");
+if(!tenueEl&&!manuel){tenueEl=document.createElement("p");tenueEl.className="vesper-tenue";espace.appendChild(tenueEl);}
+var bulle=document.createElement("div");
+bulle.className="vesper-bulle";bulle.hidden=true;bulle.setAttribute("role","status");
+bulle.innerHTML='<p class="vesper-texte"></p><div class="vesper-actions"><button type="button" class="vesper-btn vesper-more"></button><button type="button" class="vesper-btn fermer vesper-close"></button></div>';
+espace.appendChild(bulle);
+var texte=bulle.querySelector(".vesper-texte"),
+more=bulle.querySelector(".vesper-more"),close=bulle.querySelector(".vesper-close");
+function poserTenue(nom){
+  if(!img)return;
+  img.onerror=function(){img.onerror=null;img.src="images/vesper-soleil.jpg";};
+  img.src="images/"+nom+".jpg";
+  img.alt="Vesper, l'étoile de sel, petit hibou aux plumes douces, dans sa tenue du jour : "+(TENUES[nom]||nom);
+  if(tenueEl)tenueEl.textContent="Tenue du jour : "+(TENUES[nom]||"")+" — touche Vesper pour un petit conseil.";
+}
 function render(msg){
   var d=TIPS[lang]||TIPS.fr;
-  if(msg&&typeof msg==="object"){texte.textContent=msg.text;img.src="images/"+msg.img+".jpg";}
+  if(msg&&typeof msg==="object"){texte.textContent=msg.text;if(!manuel)poserTenue(msg.img);}
   else texte.textContent=msg||d.hello;
   more.textContent=d.more;close.textContent=d.close;owl.setAttribute("aria-label",d.open);
 }
 function show(msg){open=true;bulle.hidden=false;owl.setAttribute("aria-expanded","true");render(msg);}
-function hide(){open=false;bulle.hidden=true;owl.setAttribute("aria-expanded","false");}
+function hide(){open=false;bulle.hidden=true;owl.setAttribute("aria-expanded","false");if(!manuel)poserTenue(dailyItem(lang).img);}
 owl.addEventListener("click",function(){ if(open){hide();}else if(!shownDaily){shownDaily=true;show(dailyItem(lang));}else{show(episodeTip!=null?playlist(lang)[episodeTip%playlist(lang).length]:null);} });
 more.addEventListener("click",function(){ var pl=playlist(lang); idx=(idx+1)%pl.length; render(pl[idx]); });
 close.addEventListener("click",hide);
@@ -184,6 +224,6 @@ if("IntersectionObserver" in window){
   },{rootMargin:"-40% 0px -40% 0px"});
   document.querySelectorAll("section.episode").forEach(function(s){obs.observe(s);});
 }
-img.onerror=function(){img.onerror=null;img.src="images/vesper-soleil.jpg";};
-img.src="images/"+dailyItem(lang).img+".jpg";render();
+if(!manuel)poserTenue(dailyItem(lang).img);
+render();
 })();

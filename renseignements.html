@@ -45,7 +45,6 @@ body{padding-bottom:calc(var(--menu-bas-hauteur) + env(safe-area-inset-bottom,0p
 .menu-bas-fixe a.actif{background:linear-gradient(135deg,#ffe9b8,#f5c86b 45%,#ffd9ec);border-color:#fff3d6;color:#241a05;text-shadow:none;box-shadow:inset 0 1px 0 #ffffff88,0 8px 24px #f5c86b55}
 .menu-bas-fixe .icone{font-size:23px;line-height:1}
 .menu-bas-fixe .adresse{font-size:12.5px;line-height:1.15;overflow-wrap:anywhere;text-align:left}
-.vesper-wrap{bottom:calc(var(--menu-bas-hauteur) + env(safe-area-inset-bottom,0px) + 12px)!important}
 @media (max-width:700px){
  :root{--menu-bas-hauteur:82px}
  .menu-bas-fixe{gap:5px;padding:7px 6px calc(7px + env(safe-area-inset-bottom,0px))}
@@ -135,7 +134,6 @@ p,li{font-size:14.5px!important}
 .menu-bas-fixe a{flex-direction:column!important;gap:0!important;min-height:36px!important;padding:3px 2px!important;border-radius:12px!important;border-width:1px!important;font-size:9.5px!important;font-weight:500!important}
 .menu-bas-fixe a::after{width:9px!important;height:9px!important;top:3px!important;right:4px!important;opacity:.55!important}
 .menu-bas-fixe .icone{font-size:13px!important}
-.vesper-wrap .vesper-owl{width:46px!important;height:46px!important}
 @media (min-width:900px){
  .menu-bas-fixe{grid-template-columns:repeat(5,minmax(0,130px))!important;justify-content:center!important;gap:6px!important}
  .menu-bas-fixe a{flex-direction:row!important;gap:5px!important;min-height:34px!important;font-size:11px!important}
