@@ -252,6 +252,15 @@ body{padding-bottom:calc(78px + env(safe-area-inset-bottom,0px))!important}
  .menu-bas a,.menu-bas-fixe a{flex-direction:row!important;gap:7px!important;font-size:12.5px!important;min-height:44px!important}}
 #sommaire{scroll-margin-top:64px}
 </style>
+<style id="style-savoir-plus-22dec">
+.savoir-plus{border:2px solid var(--or);background:linear-gradient(135deg,#f5c86b26,#6fe3d41f)}
+.savoir-plus .savoir-intro{color:var(--doux);margin:0 0 10px}
+.savoir-liste{margin:0;padding-left:20px}
+.savoir-liste li{margin:0 0 10px;font-size:16px;line-height:1.6}
+.savoir-liste strong{color:var(--or)}
+#poeme-texte,#savoir-poeme{white-space:pre-line;font-style:italic}
+@media (max-width:620px){.centre{order:1}aside{order:2}}
+</style>
 </head>
 <body><div class="bandeau-notilus"><span class="petite-etoile" aria-hidden="true">✦</span><a href="index.html" aria-label="Portail Villa Notilus">Villa Notilus</a><span class="petite-etoile" aria-hidden="true">✦</span><a class="btn-malvoyants" href="malvoyants.html" aria-label="Version malvoyants et non-voyants : écouter la Villa Notilus"><span aria-hidden="true">🎧</span> Écouter ✦</a></div><div class="coquillages-promenade" aria-hidden="true"><span>🐚</span><span>🫧</span><span>🐚</span></div>
 <header>
@@ -279,11 +288,21 @@ body{padding-bottom:calc(78px + env(safe-area-inset-bottom,0px))!important}
       <p class="etiquette">L'éphéméride du jour</p>
       <h2 id="eph-date"></h2>
       <p class="theme-jour" id="theme-jour"></p>
+      <div class="carte savoir-plus" id="savoir-plus"><h3 id="savoir-titre">✨ Savoir plus sur aujourd'hui</h3><p class="savoir-intro" id="savoir-intro"></p><ul class="savoir-liste" id="savoir-liste">
+        <li><strong>🔭 La découverte du jour :</strong> <span id="savoir-decouverte"></span></li>
+        <li><strong>🌞🌙 La lune et le soleil à Paris :</strong> <span id="savoir-ciel"></span></li>
+        <li><strong>🌱 Planter ce jour :</strong> <span id="savoir-planter"></span></li>
+        <li><strong>📜 Le poème du jour :</strong><br><span id="savoir-poeme"></span></li>
+        <li><strong>💬 Le dicton du jour :</strong> <span id="savoir-dicton"></span></li>
+        <li><strong>🎲 Le jeu du jour :</strong> <span id="savoir-jeu"></span></li>
+        <li><strong>🍪 La recette du jour :</strong> <span id="savoir-recette"></span></li>
+      </ul><button type="button" class="ouvrir" data-titre="savoir-titre" data-texte="savoir-liste">Ouvrir à droite →</button><button type="button" class="btn-ecouter" data-ecouter="savoir-liste" aria-label="Écouter tout savoir sur aujourd'hui"><span>👂 Écouter</span></button></div>
       <div class="carte"><h3 id="saint-titre">Le saint du jour</h3><p id="saint-texte"></p><button type="button" class="ouvrir" data-titre="saint-titre" data-texte="saint-texte">Ouvrir à droite →</button></div>
       <div class="carte"><h3 id="lune-titre">La lune</h3><div class="lune-rang"><span class="lune-icone" id="lune-icone">🌙</span><p id="lune-texte"></p></div><button type="button" class="ouvrir" data-titre="lune-titre" data-texte="lune-texte">Ouvrir à droite →</button></div>
       <div class="carte" data-theme="soleil-lune"><h3 id="soleil-lune-titre">🌞🌙 Le soleil et la lune à Paris</h3><p>Heures calculées pour <strong>Paris</strong>. Ailleurs, ça change un peu.</p><div class="horaires"><div>🌅 Le soleil se lève<span class="heure" id="heure-soleil-leve">…</span></div><div>🌇 Le soleil se couche<span class="heure" id="heure-soleil-couche">…</span></div><div>🌙 La lune se lève<span class="heure" id="heure-lune-leve">…</span></div><div>🌙 La lune se couche<span class="heure" id="heure-lune-couche">…</span></div></div><p id="soleil-lune-texte"></p><button type="button" class="ouvrir" data-titre="soleil-lune-titre" data-texte="soleil-lune-texte">Ouvrir à droite →</button><button type="button" class="btn-ecouter" data-ecouter="soleil-lune-texte" aria-label="Écouter les heures du soleil et de la lune"><span>👂 Écouter</span></button></div>
       <div class="carte" data-theme="dicton"><h3 id="dicton-titre">💬 Le dicton et la citation du jour</h3><p id="dicton-texte"></p><p id="citation-texte" style="font-style:italic"></p><button type="button" class="ouvrir" data-titre="dicton-titre" data-texte="dicton-texte">Ouvrir à droite →</button><button type="button" class="btn-ecouter" data-ecouter="dicton-texte" aria-label="Écouter le dicton du jour"><span>👂 Écouter</span></button></div>
       <div class="carte" data-theme="decouverte"><h3 id="decouverte-titre">🔭 La découverte du jour</h3><p id="decouverte-texte"></p><button type="button" class="ouvrir" data-titre="decouverte-titre" data-texte="decouverte-texte">Ouvrir à droite →</button></div>
+      <div class="carte" data-theme="poeme"><h3 id="poeme-titre">📜 Le poème du jour</h3><p id="poeme-texte"></p><button type="button" class="ouvrir" data-titre="poeme-titre" data-texte="poeme-texte">Ouvrir à droite →</button><button type="button" class="btn-ecouter" data-ecouter="poeme-texte" aria-label="Écouter le poème du jour"><span>👂 Écouter</span></button></div>
             <div class="carte" data-theme="jeu"><h3 id="jeu-titre">🎲 Le jeu du jour</h3><p id="jeu-texte"></p><button type="button" class="ouvrir" data-titre="jeu-titre" data-texte="jeu-texte">Ouvrir à droite →</button></div>
       <div class="carte" data-theme="recette"><h3 id="recette-titre">🍪 La recette du jour</h3><p id="recette-texte"></p><button type="button" class="ouvrir" data-titre="recette-titre" data-texte="recette-texte">Ouvrir à droite →</button></div>
       <div class="carte" data-theme="planter"><h3 id="planter-titre">🌱 Planter ou pas planter ?</h3><p id="planter-texte"></p><button type="button" class="ouvrir" data-titre="planter-titre" data-texte="planter-texte">Ouvrir à droite →</button></div>
@@ -457,7 +476,7 @@ function construireSignes(d,n){
   document.getElementById("horoscope-texte").textContent=texteHoroscope(d,n);
 }
 function varierPagination(n){
-  var ordre=["action","jeu","recette","planter","horoscope","blague","conseil","question"]; /* saint, lune, soleil, dicton et découverte restent toujours en premier, bien visibles au centre */
+  var ordre=["action","jeu","recette","planter","poeme","horoscope","blague","conseil","question"]; /* saint, lune, soleil, dicton et découverte restent toujours en premier, bien visibles au centre */
   var debut=n%ordre.length, rotation=ordre.slice(debut).concat(ordre.slice(0,debut));
   var parent=document.querySelector(".ephemeride");
   rotation.forEach(function(nom){
@@ -586,6 +605,21 @@ function afficherSoleilLuneDicton(d,n){
 
 var JEUX_JOUR=["Devinette : je brille la nuit, je me cache le jour, qui suis-je ? Touche « Ouvrir à droite »… la réponse est dans ta tête : une étoile !","Cherche dans la pièce un objet rond comme la lune, un objet doux comme une plume, un objet qui fait du bruit. Tu as trois minutes !","Cocotte en papier : plie une feuille en quatre, puis les coins vers le centre, retourne et recommence. Écris des couleurs et des petits défis dedans.","Jeu de piste : cache une petite étoile en papier, dessine trois indices, et laisse un camarade la retrouver.","Dessine Théo ou Mete sans lever ton crayon. Si tu rates, ris et recommence : c'est le jeu !","Mimes : mime la renarde aux trois queues de feu, puis l'albatros qui déploie ses ailes. Les autres devinent.","Labyrinthe sur papier : dessine un chemin qui tourne, une entrée, une sortie, et une étoile de sel au bout.","Jeu des sons : ferme les yeux, écoute trois sons de la maison, et dis d'où ils viennent."];
 var RECETTES_JOUR=["Recette facile, avec un adulte : tartine banane. Écrase une banane à la fourchette, étale-la sur du pain, ajoute quelques raisins secs. Miam, plein d'énergie !","Recette facile, avec un adulte : salade de fruits d'hiver. Coupe une pomme, une poire et une orange en petits morceaux, mélange doucement.","Recette facile, avec un adulte : chocolat chaud doux. Chauffe du lait, ajoute une cuillère de cacao et un peu de sucre, remue.","Recette facile, avec un adulte : sablés en étoile. Mélange farine, beurre mou et sucre, découpe des étoiles, un adulte les fait cuire.","Recette facile, avec un adulte : compote de pommes. Coupe les pommes, cuis-les doucement avec un peu d'eau, écrase à la fourchette.","Recette facile, avec un adulte : brochettes de fruits. Enfile pomme, banane et kiwi sur un pic en bois, en alternant les couleurs.","Recette facile, avec un adulte : pain perdu. Trempe du pain rassis dans du lait et un œuf battu, un adulte le dore à la poêle.","Recette facile, avec un adulte : soupe douce de carottes. Carottes, eau, un peu de sel, on cuit et on mixe avec l'aide d'un grand."];
+var POEMES_JOUR=[
+"La lune monte sur la mer,\nVesper allume son étoile,\nThéo et Mete, dans les airs,\nSuivent le vent qui les dévoile.",
+"Un coquillage sur la plage\nGarde le bruit de l'océan,\nÉcoute-le, petit voyage,\nIl chante doucement le temps.",
+"La graine dort sous la terre,\nElle rêve de soleil clair,\nUn matin, feuille légère,\nElle saluera l'univers.",
+"Perle de nacre, perle d'eau,\nTu brilles au fond du ruisseau,\nQui te trouve, cœur nouveau,\nGarde un trésor tout doux, tout beau.",
+"L'albatros ouvre ses ailes,\nIl traverse le ciel immense,\nLes nuages sont des dentelles,\nEt le vent chante en cadence.",
+"Étoile de sel sur la vague,\nTu scintilles dans la nuit,\nLes marins, sans faire de vagues,\nSuivent ta lumière qui luit.",
+"Le jardin boit la rosée,\nLes fleurs ouvrent leurs yeux,\nUne abeille, toute dorée,\nDanse sous le ciel bleu.",
+"Plume d'argent, plume légère,\nTu écris des mots de lumière,\nSur la page de l'univers,\nUne histoire commence à peine.",
+"Le phare veille sur le port,\nIl cligne de l'œil aux bateaux,\nRentre, petit navire, au port,\nLa soupe chaude t'attend là-haut.",
+"Neige douce sur les toits,\nLe village dort sous un drap,\nVesper compte, un, deux, trois,\nLes flocons qui dansent là-bas.",
+"La rivière court et rit,\nElle emporte les feuilles d'or,\nSous le pont, un poisson gris\nFait des bulles, encore, encore.",
+"Clé de sol, Elif chante,\nLes notes montent en rubans,\nLa musique, douce et vivante,\nFait danser petits et grands.",
+"Le pain chaud sort du four,\nIl sent bon le blé et le jour,\nOn le partage, tour à tour,\nC'est meilleur quand c'est l'amour du jour.",
+"Regarde le ciel, ce soir,\nUne étoile te fait signe,\nGarde-la dans ta mémoire,\nC'est ta petite lanterne digne."];
 function planterDuJour(d){
   var m=d.getMonth();
   if(m===11||m===0)return "En décembre et en janvier, il fait froid dehors : on ne plante pas au jardin. À la fenêtre, on peut faire pousser des lentilles sur du coton mouillé et regarder les racines. Les graines du jardin dorment, on les laisse tranquilles.";
@@ -625,8 +659,17 @@ function afficher(){
   document.getElementById("jeu-texte").textContent=JEUX_JOUR[n%JEUX_JOUR.length];
   document.getElementById("recette-texte").textContent=RECETTES_JOUR[n%RECETTES_JOUR.length];
   document.getElementById("planter-texte").textContent=planterDuJour(d);
+  document.getElementById("poeme-texte").textContent=POEMES_JOUR[n%POEMES_JOUR.length];
   construireSignes(d,n);
   afficherSoleilLuneDicton(d,n);
+  document.getElementById("savoir-intro").textContent="Voici tout ce que Vesper a préparé pour le "+dateLongue(d)+" : la découverte, le ciel, le jardin, un poème, un dicton, un jeu et une recette.";
+  document.getElementById("savoir-decouverte").textContent=document.getElementById("decouverte-texte").textContent;
+  document.getElementById("savoir-ciel").textContent=document.getElementById("lune-texte").textContent+" "+document.getElementById("soleil-lune-texte").textContent;
+  document.getElementById("savoir-planter").textContent=document.getElementById("planter-texte").textContent;
+  document.getElementById("savoir-poeme").textContent=document.getElementById("poeme-texte").textContent;
+  document.getElementById("savoir-dicton").textContent=document.getElementById("dicton-texte").textContent;
+  document.getElementById("savoir-jeu").textContent=document.getElementById("jeu-texte").textContent;
+  document.getElementById("savoir-recette").textContent=document.getElementById("recette-texte").textContent;
   varierPagination(n);
   var att=attitudeDuJour(d);
   document.getElementById("vesper-img").src="images/"+att+".jpg";
