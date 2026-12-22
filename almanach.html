@@ -298,7 +298,10 @@ footer .mention{color:#333!important;font-size:15px!important}
       <p class="etiquette">L'éphéméride du jour</p>
       <h2 id="eph-date"></h2>
       <p class="theme-jour" id="theme-jour"></p>
+      <div class="carte" data-theme="conseil"><h3 id="conseil-titre">🌰 Le premier conseil de Vesper : les questions à l’IA</h3><p id="conseil-texte"></p><button type="button" class="ouvrir" data-titre="conseil-titre" data-texte="conseil-texte">Ouvrir à droite →</button></div>
+      <div class="carte" data-theme="question"><h3 id="question-titre">🌰 Une question à l’IA, c’est gros comment ?</h3><p id="question-texte"></p><button type="button" class="ouvrir" data-titre="question-titre" data-texte="question-texte">Ouvrir à droite →</button><button type="button" class="btn-ecouter" data-ecouter="question-texte" aria-label="Écouter l’équivalence du jour"><span>👂 Écouter</span></button></div>
       <div class="carte savoir-plus" id="savoir-plus"><h3 id="savoir-titre">✨ Savoir plus sur aujourd'hui</h3><p class="savoir-intro" id="savoir-intro"></p><ul class="savoir-liste" id="savoir-liste">
+        <li><strong>🌰 Le premier conseil, la consommation des questions à l’IA :</strong> <span id="savoir-conseil-ia"></span></li>
         <li><strong>🔭 La découverte du jour :</strong> <span id="savoir-decouverte"></span></li>
         <li><strong>🌞🌙 La lune et le soleil à Paris :</strong> <span id="savoir-ciel"></span></li>
         <li><strong>🌱 Planter ce jour :</strong> <span id="savoir-planter"></span></li>
@@ -319,8 +322,6 @@ footer .mention{color:#333!important;font-size:15px!important}
 <div class="carte" data-theme="action"><h3 id="jardin-titre">🌱 La petite action du jour</h3><p id="jardin-texte"></p><button type="button" class="ouvrir" data-titre="jardin-titre" data-texte="jardin-texte">Ouvrir à droite →</button><button type="button" class="btn-ecouter" data-ecouter="jardin-texte" aria-label="Écouter la petite action du jour"><svg class="oreille" viewBox="0 0 120 110" aria-hidden="true"><title>Oreille-papillon qui lit la fiche</title><path d="M58 48 C38 18 8 14 8 38 C8 58 34 66 56 60" fill="#ffd9b8" stroke="#e8a06a" stroke-width="5"/><path d="M62 48 C82 18 112 14 112 38 C112 58 86 66 64 60" fill="#ffd9b8" stroke="#e8a06a" stroke-width="5"/><path d="M50 42 C38 30 24 28 22 40 C21 50 36 54 50 52 M70 42 C82 30 96 28 98 40 C99 50 84 54 70 52" fill="none" stroke="#e8a06a" stroke-width="4" stroke-linecap="round"/><ellipse cx="60" cy="58" rx="17" ry="24" fill="#ffe7cf" stroke="#e8a06a" stroke-width="4"/><circle cx="53" cy="52" r="5" fill="#fff"/><circle cx="67" cy="52" r="5" fill="#fff"/><circle cx="53" cy="53" r="2.6" fill="#241a05"/><circle cx="67" cy="53" r="2.6" fill="#241a05"/><path d="M52 66 Q60 73 68 66" fill="none" stroke="#241a05" stroke-width="4" stroke-linecap="round"/><circle cx="47" cy="62" r="4" fill="#ffb3c2"/><circle cx="73" cy="62" r="4" fill="#ffb3c2"/><path d="M44 66 Q30 72 26 62 M76 66 Q90 72 94 62" fill="none" stroke="#6fe3d4" stroke-width="6" stroke-linecap="round"/><circle cx="25" cy="60" r="6" fill="#fff" stroke="#6fe3d4" stroke-width="3"/><circle cx="95" cy="60" r="6" fill="#fff" stroke="#6fe3d4" stroke-width="3"/><path d="M52 82 L50 94 M68 82 L70 94" stroke="#ff8fab" stroke-width="7" stroke-linecap="round"/><path d="M46 89 h9 M65 89 h9" stroke="#fff" stroke-width="3"/><ellipse cx="47" cy="99" rx="11" ry="6" fill="#3a86ff"/><ellipse cx="73" cy="99" rx="11" ry="6" fill="#3a86ff"/></svg><span>Écouter la fiche</span></button></div>
       <div class="carte" data-theme="horoscope"><h3 id="horoscope-titre">⭐ L'horoscope marrant de Vesper</h3><p>Choisis ton signe. C'est un jeu pour rire, pas une vraie prédiction !</p><div class="signes" id="signes" role="group" aria-label="Choisis ton signe"></div><p id="horoscope-texte"></p><p class="horo-note">Les vacances changent selon l'endroit : demande à un grand pour être sûr.</p><button type="button" class="ouvrir" data-titre="horoscope-titre" data-texte="horoscope-texte">Ouvrir à droite →</button><button type="button" class="btn-ecouter" data-ecouter="horoscope-texte" aria-label="Écouter l'horoscope marrant"><span>👂 Écouter</span></button></div>
       <div class="carte" data-theme="blague"><h3 id="blague-titre">La blague de Vesper</h3><p id="blague-texte"></p><button type="button" class="ouvrir" data-titre="blague-titre" data-texte="blague-texte">Ouvrir à droite →</button></div>
-      <div class="carte" data-theme="conseil"><h3 id="conseil-titre">🌍 Le conseil planète du jour</h3><p id="conseil-texte"></p><button type="button" class="ouvrir" data-titre="conseil-titre" data-texte="conseil-texte">Ouvrir à droite →</button></div>
-      <div class="carte" data-theme="question"><h3 id="question-titre">🌰 Une question à l’IA, c’est gros comment ?</h3><p id="question-texte"></p><button type="button" class="ouvrir" data-titre="question-titre" data-texte="question-texte">Ouvrir à droite →</button><button type="button" class="btn-ecouter" data-ecouter="question-texte" aria-label="Écouter l’équivalence du jour"><span>👂 Écouter</span></button></div>
     </section>
     <section class="histoire" id="frame-droite" aria-label="L'histoire et l'activité du jour">
       <div class="activite-droite" id="activite-droite" hidden aria-live="polite">
@@ -386,8 +387,8 @@ var BLAGUES=[
 "Pourquoi le jardinier parle-t-il à ses plantes ? Pour qu'elles poussent en souriant.",
 "Que dit le soleil à la lune ? « À toi la nuit, à moi le jour, on se partage le ciel. »"];
 var CONSEILS=[
-"Avant de poser une question, réfléchis un petit moment. Une bonne question vaut de l'or.",
 "Une question à l'IA allume une petite lumière quelque part : environ une ampoule LED pendant deux minutes. Pose des questions qui comptent.",
+"Avant de poser une question, réfléchis un petit moment. Une bonne question vaut de l'or.",
 "Éteins la lumière quand tu sors d'une pièce. La Terre te dit merci.",
 "L'eau est précieuse, comme les gouttes de Lueur. Ne la gaspille pas.",
 "Le pourpre et le magenta n'existent pas dans l'univers : c'est ton cerveau qui les invente !",
@@ -487,7 +488,7 @@ function construireSignes(d,n){
   document.getElementById("horoscope-texte").textContent=texteHoroscope(d,n);
 }
 function varierPagination(n){
-  var ordre=["action","jeu","recette","planter","poeme","horoscope","blague","conseil","question"]; /* saint, lune, soleil, dicton et découverte restent toujours en premier, bien visibles au centre */
+  var ordre=["action","jeu","recette","planter","poeme","horoscope","blague"]; /* Le premier conseil (consommation des questions à l’IA) et la carte question restent épinglés tout en haut, avant l’horoscope et ses fruits/légumes de saison ; les autres thèmes tournent. */
   var debut=n%ordre.length, rotation=ordre.slice(debut).concat(ordre.slice(0,debut));
   var parent=document.querySelector(".ephemeride");
   rotation.forEach(function(nom){
@@ -665,7 +666,7 @@ function afficher(){
   else if((d.getMonth()===11&&d.getDate()>=15)||(d.getMonth()===0&&d.getDate()<=6)){document.getElementById("jardin-titre").textContent="🎄 La petite action des vacances";document.getElementById("jardin-texte").textContent=FICHES_NOEL[n%FICHES_NOEL.length];}
   else{document.getElementById("jardin-titre").textContent="🌱 La petite action du jour";document.getElementById("jardin-texte").textContent=JARDIN[n%JARDIN.length];}
   document.getElementById("blague-texte").textContent=BLAGUES[n%BLAGUES.length];
-  document.getElementById("conseil-texte").textContent=(n%5===2)?CONSEILS_IA[Math.floor(n/5)%CONSEILS_IA.length]:CONSEILS_PLANETE[n%CONSEILS_PLANETE.length];
+  document.getElementById("conseil-texte").textContent=CONSEILS_IA[n%CONSEILS_IA.length]+" "+CONSEILS_PLANETE[n%CONSEILS_PLANETE.length]; /* consommation IA en premier, chaque jour, avant tout conseil fruit/légume de saison */
   document.getElementById("question-texte").textContent=equivalenceQuestion(n);
   document.getElementById("jeu-texte").textContent=JEUX_JOUR[n%JEUX_JOUR.length];
   document.getElementById("recette-texte").textContent=RECETTES_JOUR[n%RECETTES_JOUR.length];
@@ -673,7 +674,8 @@ function afficher(){
   document.getElementById("poeme-texte").textContent=POEMES_JOUR[n%POEMES_JOUR.length];
   construireSignes(d,n);
   afficherSoleilLuneDicton(d,n);
-  document.getElementById("savoir-intro").textContent="Voici tout ce que Vesper a préparé pour le "+dateLongue(d)+" : la découverte, le ciel, le jardin, un poème, un dicton, un jeu et une recette.";
+  document.getElementById("savoir-intro").textContent="Voici tout ce que Vesper a préparé pour le "+dateLongue(d)+" : d’abord le premier conseil sur la consommation des questions à l’IA, puis la découverte, le ciel, le jardin, un poème, un dicton, un jeu et une recette.";
+  document.getElementById("savoir-conseil-ia").textContent=document.getElementById("conseil-texte").textContent;
   document.getElementById("savoir-decouverte").textContent=document.getElementById("decouverte-texte").textContent;
   document.getElementById("savoir-ciel").textContent=document.getElementById("lune-texte").textContent+" "+document.getElementById("soleil-lune-texte").textContent;
   document.getElementById("savoir-planter").textContent=document.getElementById("planter-texte").textContent;

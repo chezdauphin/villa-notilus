@@ -4,8 +4,8 @@
 "use strict";
 var TIPS={
 fr:{hello:"Bonjour, bienvenue. Je suis Vesper, ton guide pour la Villa Notilus. Touche-moi quand tu veux un petit conseil.",more:"Encore un conseil",close:"Fermer",open:"Conseil de Vesper",tips:[
-"Avant de poser une question, réfléchis un petit moment. Une bonne question vaut de l'or.",
 "Une question à l'IA allume une petite lumière quelque part : environ une ampoule LED pendant deux minutes.",
+"Avant de poser une question, réfléchis un petit moment. Une bonne question vaut de l'or.",
 "Pose des questions qui comptent, comme Théo et Mete dans leur voyage.",
 "Le pourpre et le magenta n'existent pas dans l'univers : c'est ton cerveau qui les invente !",
 "Éteins la lumière quand tu sors d'une pièce. La Terre te dit merci.",
@@ -14,8 +14,8 @@ fr:{hello:"Bonjour, bienvenue. Je suis Vesper, ton guide pour la Villa Notilus. 
 "Amour, paix, culture : ce sont les trésors de la Pax Cultura.",
 "Regarde les étoiles ce soir. Vesper, l'étoile de sel, veille sur toi."]},
 en:{hello:"Hello! I am Vesper. Touch me when you want a little tip.",more:"Another tip",close:"Close",open:"Vesper's tip",tips:[
-"Before you ask a question, think for a moment. A good question is worth gold.",
 "A question to AI lights a little lamp somewhere: about an LED bulb for two minutes.",
+"Before you ask a question, think for a moment. A good question is worth gold.",
 "Ask questions that matter, like Théo and Mete on their journey.",
 "Purple and magenta do not exist in the universe: your brain invents them!",
 "Turn off the light when you leave a room. The Earth says thank you.",
@@ -24,8 +24,8 @@ en:{hello:"Hello! I am Vesper. Touch me when you want a little tip.",more:"Anoth
 "Love, peace, culture: these are the treasures of Pax Cultura.",
 "Look at the stars tonight. Vesper, the salt star, watches over you."]},
 es:{hello:"¡Hola! Soy Vesper. Tócame cuando quieras un consejo.",more:"Otro consejo",close:"Cerrar",open:"Consejo de Vesper",tips:[
-"Antes de hacer una pregunta, piensa un momento. Una buena pregunta vale oro.",
 "Una pregunta a la IA enciende una lucecita en algún lugar: como una bombilla LED durante dos minutos.",
+"Antes de hacer una pregunta, piensa un momento. Una buena pregunta vale oro.",
 "Haz preguntas que importan, como Théo y Mete en su viaje.",
 "El púrpura y el magenta no existen en el universo: ¡tu cerebro los inventa!",
 "Apaga la luz cuando salgas de una habitación. La Tierra te da las gracias.",
@@ -34,8 +34,8 @@ es:{hello:"¡Hola! Soy Vesper. Tócame cuando quieras un consejo.",more:"Otro co
 "Amor, paz, cultura: son los tesoros de la Pax Cultura.",
 "Mira las estrellas esta noche. Vesper, la estrella de sal, te cuida."]},
 zh:{hello:"你好！我是 Vesper。想要小建议时，点一点我。",more:"再来一个建议",close:"关闭",open:"Vesper 的建议",tips:[
-"提问之前，先想一想。好问题像金子一样珍贵。",
 "向人工智能提一个问题，会在某个地方点亮一盏小灯：大约是一盏 LED 灯亮两分钟。",
+"提问之前，先想一想。好问题像金子一样珍贵。",
 "提出重要的问题，像 Théo 和 Mete 在旅行中那样。",
 "紫红色和品红色在宇宙中并不存在：是你的大脑发明了它们！",
 "离开房间时关灯。地球会感谢你。",
@@ -44,8 +44,8 @@ zh:{hello:"你好！我是 Vesper。想要小建议时，点一点我。",more:"
 "爱、和平、文化：这是 Pax Cultura 的宝藏。",
 "今晚看看星星。盐之星 Vesper 守护着你。"]},
 pt:{hello:"Olá! Sou a Vesper. Toca-me quando quiseres um conselho.",more:"Outro conselho",close:"Fechar",open:"Conselho da Vesper",tips:[
-"Antes de fazer uma pergunta, pensa um bocadinho. Uma boa pergunta vale ouro.",
 "Uma pergunta à IA acende uma luzinha algures: como uma lâmpada LED durante dois minutos.",
+"Antes de fazer uma pergunta, pensa um bocadinho. Uma boa pergunta vale ouro.",
 "Faz perguntas que contam, como o Théo e o Mete na sua viagem.",
 "O púrpura e o magenta não existem no universo: é o teu cérebro que os inventa!",
 "Apaga a luz quando saíres de uma divisão. A Terra agradece-te.",
@@ -54,8 +54,8 @@ pt:{hello:"Olá! Sou a Vesper. Toca-me quando quiseres um conselho.",more:"Outro
 "Amor, paz, cultura: são os tesouros da Pax Cultura.",
 "Olha para as estrelas esta noite. Vesper, a estrela de sal, vela por ti."]},
 ru:{hello:"Привет! Я Vesper. Нажми на меня, когда захочешь совет.",more:"Ещё совет",close:"Закрыть",open:"Совет Vesper",tips:[
-"Прежде чем задать вопрос, подумай немного. Хороший вопрос стоит золота.",
 "Вопрос к ИИ зажигает где-то маленькую лампочку: примерно светодиодную лампу на две минуты.",
+"Прежде чем задать вопрос, подумай немного. Хороший вопрос стоит золота.",
 "Задавай важные вопросы, как Théo и Mete в своём путешествии.",
 "Пурпурного и мадженты нет во Вселенной: их придумывает твой мозг!",
 "Выключай свет, когда выходишь из комнаты. Земля говорит спасибо.",
@@ -64,8 +64,8 @@ ru:{hello:"Привет! Я Vesper. Нажми на меня, когда зах�
 "Любовь, мир, культура — сокровища Pax Cultura.",
 "Посмотри сегодня на звёзды. Vesper, соляная звезда, охраняет тебя."]},
 hi:{hello:"नमस्ते! मैं Vesper हूँ। जब छोटी सलाह चाहिए, मुझे छुओ।",more:"एक और सलाह",close:"बंद करो",open:"Vesper की सलाह",tips:[
-"सवाल पूछने से पहले थोड़ा सोचो। अच्छा सवाल सोने जैसा होता है।",
 "AI से एक सवाल कहीं एक छोटी रोशनी जलाता है: करीब दो मिनट तक एक LED बल्ब जितनी।",
+"सवाल पूछने से पहले थोड़ा सोचो। अच्छा सवाल सोने जैसा होता है।",
 "ऐसे सवाल पूछो जो मायने रखते हैं, जैसे Théo और Mete अपनी यात्रा में।",
 "बैंगनी-गुलाबी और मैजेंटा ब्रह्मांड में नहीं हैं: तुम्हारा दिमाग उन्हें बनाता है!",
 "कमरे से निकलते समय बत्ती बंद करो। धरती तुम्हें धन्यवाद कहती है।",
@@ -206,7 +206,7 @@ function render(msg){
 }
 function show(msg){open=true;bulle.hidden=false;owl.setAttribute("aria-expanded","true");render(msg);}
 function hide(){open=false;bulle.hidden=true;owl.setAttribute("aria-expanded","false");if(!manuel)poserTenue(dailyItem(lang).img);}
-owl.addEventListener("click",function(){ if(open){hide();}else if(!shownDaily){shownDaily=true;show(dailyItem(lang));}else{show(episodeTip!=null?playlist(lang)[episodeTip%playlist(lang).length]:null);} });
+owl.addEventListener("click",function(){ if(open){hide();}else if(!shownDaily){shownDaily=true;idx=0;var d0=dailyItem(lang);show({img:d0.img,text:(TIPS[lang]||TIPS.fr).tips[0]+" "+d0.text});}else{show(episodeTip!=null?playlist(lang)[episodeTip%playlist(lang).length]:null);} }); /* premier conseil : la consommation des questions à l’IA, avant tout fruit/légume de saison ; la blague du jour suit */
 more.addEventListener("click",function(){ var pl=playlist(lang); idx=(idx+1)%pl.length; render(pl[idx]); });
 close.addEventListener("click",hide);
 document.querySelectorAll(".langue-bouton").forEach(function(b){
