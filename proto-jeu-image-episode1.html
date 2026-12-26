@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Villa Notilus — Prototype jeu dans l'image, épisode 1</title>
-<meta name="description" content="Prototype local : chercher dans l'image d'Épinal de l'épisode 1, La goutte qui ne tombait pas. Trois modes : voyant qui ne sait pas lire, malvoyant, non-voyant, jeu collaboratif à deux.">
+<meta name="description" content="Maquette rattachée au site Villa Notilus : chercher dans l'image d'Épinal de l'épisode 1, La goutte qui ne tombait pas. Trois modes : voyant qui ne sait pas lire, malvoyant, non-voyant, jeu collaboratif à deux.">
 <style>
   :root{--nacre:#fff8ee;--ivoire:#fdf3e3;--bleute:#e8f1f8;--rose:#fbe9ec;--encre:#26324a;--or:#c99700;--taille:20px}
   *{box-sizing:border-box}
@@ -47,12 +47,16 @@
   #statut{font-weight:bold;min-height:1.6em}
   .secours{font-style:italic}
   footer{text-align:center;font-size:.85em}
+  .retours{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:10px 0}
+  .retours a{font-weight:bold;background:var(--bleute);color:var(--encre);border:3px solid var(--encre);border-radius:16px;padding:14px 18px;min-height:64px;display:inline-flex;align-items:center;text-decoration:none}
+  body.contraste .retours a{background:#000;color:#ffe600;border-color:#ffe600}
 </style>
 </head>
 <body>
 <header>
+<nav class="retours" aria-label="Retours dans le site Villa Notilus"><a href="index.html">← Portail Villa Notilus</a><a href="malvoyants.html">Version non-voyantes et malvoyantes</a></nav>
   <h1>Villa Notilus<br>La goutte qui ne tombait pas</h1>
-  <p class="texte-long">Prototype local du jeu « chercher dans l'image », épisode 1 de L'Odyssée de Théo et Mete.
+  <p class="texte-long">Maquette rattachée au site Villa Notilus : le jeu « chercher dans l'image », épisode 1 de L'Odyssée de Théo et Mete.
   Touche une fois l'écran : Vesper parle. Le téléphone ne peut pas parler tout seul avant un toucher, c'est sa règle.</p>
   <button id="btn-navigation" class="gros" aria-label="Écouter la navigation et les trois modes">🎧 Écouter la navigation</button>
 </header>
@@ -183,6 +187,8 @@
     </div>
   </section>
 </main>
+<nav class="retours" aria-label="Retours dans le site Villa Notilus, en bas de page"><a href="index.html">← Portail Villa Notilus</a><a href="malvoyants.html">Version non-voyantes et malvoyantes</a></nav>
+
 <footer>
   <p>© 2026 Villa Notilus · ™ Vesper · Prototype local, pas encore en ligne</p>
 </footer>
