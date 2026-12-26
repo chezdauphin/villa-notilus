@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Villa Notilus — Prototype jeu dans l'image, épisode 1</title>
+<meta name="description" content="Prototype local : chercher dans l'image d'Épinal de l'épisode 1, La goutte qui ne tombait pas. Trois modes : voyant qui ne sait pas lire, malvoyant, non-voyant, jeu collaboratif à deux.">
+<style>
+  :root{--nacre:#fff8ee;--ivoire:#fdf3e3;--bleute:#e8f1f8;--rose:#fbe9ec;--encre:#26324a;--or:#c99700;--taille:20px}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Verdana,Geneva,sans-serif;font-size:var(--taille);line-height:1.5;background:var(--nacre);color:var(--encre)}
+  body.plus-grand{--taille:26px}
+  body.contraste{background:#000;color:#ffe600}
+  body.contraste .carte,body.contraste button{background:#000;color:#ffe600;border-color:#ffe600}
+  body.contraste svg{background:#000}
+  body.contraste svg .trait{stroke:#ffe600}
+  body.contraste svg text{fill:#ffe600}
+  header,main,footer{max-width:900px;margin:0 auto;padding:16px}
+  h1{font-size:1.6em;text-align:center;margin:.3em 0}
+  h2{font-size:1.25em;margin:.8em 0 .4em}
+  .carte{background:#fff;border:3px solid var(--encre);border-radius:18px;padding:16px;margin:14px 0}
+  button{font:inherit;font-weight:bold;cursor:pointer;background:var(--bleute);color:var(--encre);border:3px solid var(--encre);border-radius:16px;padding:16px 18px;margin:6px;min-height:64px}
+  button:active{transform:scale(.98)}
+  :focus-visible{outline:6px solid var(--or);outline-offset:3px;box-shadow:0 0 0 10px #000}
+  .modes{display:grid;grid-template-columns:1fr;gap:10px}
+  @media(min-width:640px){.modes{grid-template-columns:1fr 1fr 1fr}}
+  .mode-btn{min-height:150px;font-size:1.05em;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
+  .mode-btn .picto{font-size:2.6em;line-height:1}
+  .mode-btn[aria-pressed="true"]{background:var(--rose);border-width:6px}
+  .gros{width:100%;min-height:96px;font-size:1.2em}
+  .choix{display:grid;grid-template-columns:1fr;gap:8px}
+  @media(min-width:640px){.choix{grid-template-columns:1fr 1fr 1fr}}
+  .choix button{min-height:110px;font-size:1.1em}
+  .choix .picto{display:block;font-size:2em}
+  svg{width:100%;height:auto;background:var(--ivoire);border:3px solid var(--encre);border-radius:18px}
+  svg .trait{stroke:var(--encre);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+  body.mode2 svg .trait{stroke-width:8}
+  svg text{font-family:Verdana,sans-serif;font-size:26px;font-weight:bold;fill:var(--encre)}
+  svg .zone{fill:transparent;stroke:transparent;cursor:pointer}
+  svg .zone:focus{outline:none;stroke:var(--or);stroke-width:8;stroke-dasharray:14 8}
+  svg .trouve{stroke:var(--or)!important;stroke-width:10!important}
+  #etoile-gagnee{font-size:3em;text-align:center;min-height:1.2em}
+  .cache{display:none!important}
+  body.mode1 .texte-long{display:none}
+  body.mode1 .choix button{min-height:140px}
+  .duo button{min-height:72px}
+  #statut{font-weight:bold;min-height:1.6em}
+  .secours{font-style:italic}
+  footer{text-align:center;font-size:.85em}
+</style>
+</head>
+<body>
+<header>
+  <h1>Villa Notilus<br>La goutte qui ne tombait pas</h1>
+  <p class="texte-long">Prototype local du jeu « chercher dans l'image », épisode 1 de L'Odyssée de Théo et Mete.
+  Touche une fois l'écran : Vesper parle. Le téléphone ne peut pas parler tout seul avant un toucher, c'est sa règle.</p>
+  <button id="btn-navigation" class="gros" aria-label="Écouter la navigation et les trois modes">🎧 Écouter la navigation</button>
+</header>
+<main>
+  <section class="carte" aria-labelledby="titre-modes">
+    <h2 id="titre-modes">Choisis comment tu joues</h2>
+    <div class="modes" role="group" aria-label="Trois modes de jeu">
+      <button class="mode-btn" id="mode1" aria-pressed="false" aria-label="Mode un : je vois, je ne sais pas encore lire. Tout en sons et en grandes formes.">
+        <span class="picto" aria-hidden="true">👀👂</span>Je vois,<br>je ne lis pas encore
+      </button>
+      <button class="mode-btn" id="mode2" aria-pressed="false" aria-label="Mode deux : je vois un peu. Image agrandie, trait épais, grandes lettres, sons et image.">
+        <span class="picto" aria-hidden="true">🔎👂</span>Je vois un peu
+      </button>
+      <button class="mode-btn" id="mode3" aria-pressed="false" aria-label="Mode trois : j'écoute. Sons d'abord, description détaillée, jeu à deux possible avec une personne qui voit.">
+        <span class="picto" aria-hidden="true">🎧🤝</span>J'écoute
+      </button>
+    </div>
+    <div id="reglages" class="cache">
+      <button id="btn-plus-grand" aria-label="Lettres encore plus grandes">🔠 Encore plus grand</button>
+      <button id="btn-contraste" aria-label="Contraste renforcé, noir et jaune">◐ Contraste renforcé</button>
+    </div>
+  </section>
+
+  <section class="carte" aria-labelledby="titre-image">
+    <h2 id="titre-image">L'image d'Épinal</h2>
+    <p class="texte-long">Au trait, comme à l'école : nacre blanche, ivoire bleuté, rosé. Pas d'effets, des formes grandes et séparées.</p>
+    <svg id="image-epinal" viewBox="0 0 800 600" role="img"
+         aria-label="Image d'Épinal au trait : sur un îlot de nuage bordé de coquillages, Théo à gauche et Mete à droite tiennent le cristal de pluie entre leurs mains qui se touchent. Au-dessus du bassin, Lueur, la goutte qui ne tombe pas. Le grand albatros déplie une aile en haut à gauche. Vesper, l'étoile de sel, brille en haut à droite. Une grande coquille nacrée est en bas à gauche.">
+      <rect class="paintable" data-couleur="#fdf3e3" x="0" y="0" width="800" height="600" fill="#fdf3e3"/>
+      <path class="trait paintable" data-couleur="#ffffff" fill="#ffffff" d="M80 470 Q60 400 160 395 Q200 350 300 375 Q400 340 500 375 Q610 345 660 400 Q750 405 725 470 Q700 530 560 525 L240 525 Q100 530 80 470 Z"/>
+      <ellipse class="trait paintable" data-couleur="#cfe6f5" cx="400" cy="470" rx="150" ry="34" fill="#cfe6f5"/>
+      <path class="trait" fill="none" d="M300 470 Q340 455 380 470 Q420 485 460 470 Q490 458 510 470"/>
+      <g id="forme-coquille">
+        <path class="trait paintable" data-couleur="#fbe9ec" fill="#fbe9ec" d="M95 520 Q70 450 140 435 Q215 450 195 520 Q145 545 95 520 Z"/>
+        <path class="trait" fill="none" d="M145 445 L145 530 M115 455 L125 530 M175 455 L168 530"/>
+      </g>
+      <g id="forme-albatros">
+        <path class="trait paintable" data-couleur="#ffffff" fill="#ffffff" d="M120 150 Q60 90 30 95 Q80 60 150 105 Q210 70 265 100 Q205 105 185 140 Q215 175 180 195 Q130 205 120 150 Z"/>
+        <circle class="trait paintable" data-couleur="#ffffff" cx="185" cy="130" r="24" fill="#ffffff"/>
+        <path class="trait paintable" data-couleur="#f6c453" fill="#f6c453" d="M205 125 L245 138 L205 150 Z"/>
+        <circle cx="192" cy="124" r="5" fill="#26324a"/>
+      </g>
+      <g id="forme-etoile">
+        <path class="trait paintable" data-couleur="#ffe9a8" fill="#ffe9a8" d="M665 55 L685 110 L742 112 L697 146 L713 202 L665 168 L617 202 L633 146 L588 112 L645 110 Z"/>
+        <circle cx="650" cy="128" r="5" fill="#26324a"/><circle cx="680" cy="128" r="5" fill="#26324a"/>
+        <path class="trait" fill="none" d="M650 148 Q665 160 680 148"/>
+      </g>
+      <g id="forme-lueur">
+        <path class="trait paintable" data-couleur="#a8d8f0" fill="#a8d8f0" d="M400 120 Q450 195 450 240 Q450 290 400 290 Q350 290 350 240 Q350 195 400 120 Z"/>
+        <circle cx="382" cy="235" r="6" fill="#26324a"/><circle cx="418" cy="235" r="6" fill="#26324a"/>
+        <path class="trait" fill="none" d="M382 258 Q400 272 418 258"/>
+        <circle cx="368" cy="255" r="10" fill="#f6b8c4" opacity=".8"/><circle cx="432" cy="255" r="10" fill="#f6b8c4" opacity=".8"/>
+      </g>
+      <g fill="#cfe6f5" class="trait">
+        <path class="paintable" data-couleur="#cfe6f5" d="M300 210 Q318 238 318 252 Q318 268 300 268 Q282 268 282 252 Q282 238 300 210 Z"/>
+        <path class="paintable" data-couleur="#cfe6f5" d="M505 200 Q523 228 523 242 Q523 258 505 258 Q487 258 487 242 Q487 228 505 200 Z"/>
+        <path class="paintable" data-couleur="#cfe6f5" d="M545 300 Q560 324 560 336 Q560 350 545 350 Q530 350 530 336 Q530 324 545 300 Z"/>
+      </g>
+      <g id="forme-theo">
+        <path class="trait paintable" data-couleur="#8a5a33" fill="#8a5a33" d="M215 470 L235 380 L300 380 L315 470 Z"/>
+        <path class="trait paintable" data-couleur="#fff6e8" fill="#fff6e8" d="M252 470 L262 390 L285 390 L292 470 Z"/>
+        <circle class="trait paintable" data-couleur="#f2c9a4" cx="268" cy="330" r="46" fill="#f2c9a4"/>
+        <path class="trait paintable" data-couleur="#6b4226" fill="#6b4226" d="M222 322 Q215 275 268 272 Q322 275 314 322 Q300 295 285 308 Q272 288 255 305 Q238 290 222 322 Z"/>
+        <path class="trait paintable" data-couleur="#7a4a21" fill="#7a4a21" d="M228 292 Q268 258 308 292 L308 272 Q268 245 228 272 Z"/>
+        <g fill="none" class="trait"><circle cx="248" cy="292" r="15" stroke="#2b5ea7"/><circle cx="290" cy="292" r="15" stroke="#2b5ea7"/><path d="M263 292 L275 292" stroke="#2b5ea7"/></g>
+        <circle cx="252" cy="335" r="5" fill="#26324a"/><circle cx="286" cy="335" r="5" fill="#26324a"/>
+        <path class="trait" fill="none" d="M252 355 Q269 367 286 355"/>
+        <path class="trait" fill="none" d="M305 405 Q345 420 368 415"/>
+      </g>
+      <g id="forme-mete">
+        <path class="trait paintable" data-couleur="#222222" fill="#222222" d="M490 470 L505 380 L575 380 L590 470 Z"/>
+        <circle class="trait paintable" data-couleur="#f2c9a4" cx="540" cy="330" r="46" fill="#f2c9a4"/>
+        <path class="trait paintable" data-couleur="#111111" fill="#111111" d="M498 315 L505 262 L525 300 L540 250 L555 300 L575 262 L582 315 Q540 292 498 315 Z"/>
+        <g fill="none" class="trait"><circle cx="522" cy="335" r="17" stroke="#2b5ea7"/><circle cx="560" cy="335" r="17" stroke="#2b5ea7"/><path d="M539 335 L543 335" stroke="#2b5ea7"/></g>
+        <circle cx="522" cy="335" r="5" fill="#26324a"/><circle cx="560" cy="335" r="5" fill="#26324a"/>
+        <path class="trait" fill="none" d="M525 360 Q541 372 557 360"/>
+        <path class="trait" fill="none" d="M500 405 Q462 420 438 415"/>
+      </g>
+      <g id="forme-cristal">
+        <path class="trait paintable" data-couleur="#bfe3f2" fill="#bfe3f2" d="M403 360 L438 405 L403 452 L368 405 Z"/>
+        <path class="trait" fill="none" d="M368 405 L438 405 M403 360 L403 452"/>
+        <circle cx="370" cy="418" r="13" fill="#f2c9a4" class="trait"/>
+        <circle cx="436" cy="418" r="13" fill="#f2c9a4" class="trait"/>
+      </g>
+      <text x="215" y="565">Théo</text>
+      <text x="505" y="565">Mete</text>
+      <text x="360" y="105">Lueur</text>
+      <g id="zones">
+        <circle class="zone" data-objet="lueur" tabindex="0" role="button" aria-label="Toucher Lueur, la goutte qui ne tombe pas, au centre en haut" cx="400" cy="215" r="85"/>
+        <circle class="zone" data-objet="cristal" tabindex="0" role="button" aria-label="Toucher le cristal de pluie, entre les mains de Théo et Mete, au centre" cx="403" cy="408" r="72"/>
+        <circle class="zone" data-objet="albatros" tabindex="0" role="button" aria-label="Toucher le grand albatros, en haut à gauche" cx="150" cy="140" r="95"/>
+        <circle class="zone" data-objet="etoile" tabindex="0" role="button" aria-label="Toucher Vesper, l'étoile de sel, en haut à droite" cx="665" cy="130" r="82"/>
+        <circle class="zone" data-objet="coquille" tabindex="0" role="button" aria-label="Toucher la grande coquille nacrée, en bas à gauche" cx="145" cy="485" r="75"/>
+        <circle class="zone" data-objet="theo" tabindex="0" role="button" aria-label="Toucher Théo, à gauche, casquette d'aviateur marron" cx="268" cy="380" r="80"/>
+        <circle class="zone" data-objet="mete" tabindex="0" role="button" aria-label="Toucher Mete, à droite, cheveux noirs en pics" cx="540" cy="380" r="80"/>
+      </g>
+    </svg>
+    <button id="btn-histoire" class="gros" aria-label="Écouter l'histoire, La goutte qui ne tombait pas">👂 Écouter l'histoire</button>
+    <button id="btn-description" class="gros" aria-label="Écouter la description de l'image, matières et sons">🖼️ Décrire l'image</button>
+    <button id="btn-coloriage" class="gros" aria-pressed="false" aria-label="Mode coloriage : le même trait sans couleurs, touche une forme pour la colorer en nacre douce">🖍️ Coloriage</button>
+  </section>
+
+  <section class="carte" aria-labelledby="titre-jeu">
+    <h2 id="titre-jeu">Chercher dans l'image</h2>
+    <div id="etoile-gagnee" aria-hidden="true">☆</div>
+    <p id="question" aria-live="polite">Choisis d'abord comment tu joues, en haut. Puis appuie sur Commencer.</p>
+    <div class="choix" id="choix" role="group" aria-label="Réponses à toucher"></div>
+    <p id="statut" aria-live="polite"></p>
+    <p class="secours texte-long">Touche une forme ou appuie sur Suivant pour continuer.</p>
+    <button id="btn-commencer" class="gros" aria-label="Commencer le jeu, première question">▶️ Commencer</button>
+    <button id="btn-indice" class="gros cache" aria-label="Écouter un indice">💡 Un indice</button>
+    <button id="btn-suivant" class="gros cache" aria-label="Question suivante">➡️ Suivant</button>
+    <button id="btn-arreter" class="gros" aria-label="Arrêter la voix">⏹️ Arrêter la voix</button>
+  </section>
+
+  <section class="carte duo" id="panneau-duo" aria-labelledby="titre-duo">
+    <h2 id="titre-duo">Jeu à deux 🤝</h2>
+    <p class="texte-long"><strong>Celui qui écoute</strong> décide et répond. <strong>Celui qui regarde</strong> cherche avec les yeux
+    et guide avec des mots, sans donner la réponse. Les rôles peuvent tourner à chaque question.
+    Celui qui regarde peut toucher ces boutons pour guider :</p>
+    <div role="group" aria-label="Guider avec des mots, pour la personne qui voit">
+      <button data-guide="Chaud, chaud, tu approches !">🔥 Chaud</button>
+      <button data-guide="Froid, cherche ailleurs, doucement.">❄️ Froid</button>
+      <button data-guide="À gauche.">⬅️ À gauche</button>
+      <button data-guide="À droite.">➡️ À droite</button>
+      <button data-guide="Plus haut.">⬆️ Plus haut</button>
+      <button data-guide="Plus bas.">⬇️ Plus bas</button>
+    </div>
+  </section>
+</main>
+<footer>
+  <p>© 2026 Villa Notilus · ™ Vesper · Prototype local, pas encore en ligne</p>
+</footer>
+<script>
+"use strict";
+var voixPrete = false;
+function parler(texte){
+  try{
+    var synth = window.speechSynthesis;
+    if(!synth) return;
+    synth.cancel();
+    var u = new SpeechSynthesisUtterance(texte);
+    u.lang = "fr-FR"; u.rate = 0.92; u.pitch = 1.05;
+    var voix = synth.getVoices().filter(function(v){ return v.lang && v.lang.indexOf("fr") === 0; });
+    if(voix.length) u.voice = voix[0];
+    synth.speak(u);
+  }catch(e){}
+}
+function arreterVoix(){ try{ window.speechSynthesis.cancel(); }catch(e){} }
+var NAVIGATION = "Bonjour, bienvenue. Je suis Vesper, ton guide pour la Villa Notilus. " +
+  "Ici, on joue à chercher dans l'image de l'épisode un, La goutte qui ne tombait pas. " +
+  "Choisis comment tu joues. Mode un : je vois, je ne lis pas encore, tout en sons et en grandes formes. " +
+  "Mode deux : je vois un peu, image agrandie, trait épais, grandes lettres. " +
+  "Mode trois : j'écoute, sons d'abord, description détaillée, et jeu à deux possible avec une personne qui voit. " +
+  "Ensuite, écoute l'histoire, écoute la description, puis appuie sur Commencer.";
+var HISTOIRE = "La goutte qui ne tombait pas. Tout là-haut, dans le pays des Éthers de la création, " +
+  "il y avait un petit îlot de nuage, doux comme de la nacre, bordé de coquillages clairs. " +
+  "Au milieu brillait un bassin d'eau tranquille. Ce matin-là, les mains de Théo et de Mete se touchaient. " +
+  "Entre leurs mains, ils tenaient pour la toute première fois le cristal de pluie. " +
+  "Plip. Plip. Plip. Une goutte est montée du bassin. Puis une autre. Puis dix, puis cent ! " +
+  "Elles flottaient en plein ciel, rondes et lumineuses. Toutes les gouttes étaient immobiles. Toutes, sauf une. " +
+  "Au-dessus du bassin, une seule goutte brillait plus fort que les autres. Elle tremblait un petit peu, " +
+  "avec des couleurs de perle, de ciel et de matin. Elle nous regarde, a murmuré Mete. Ou elle nous attend, a dit Théo. " +
+  "Alors le grand albatros a déplié une aile, tout doucement. La goutte a fait un petit tintement clair. Ting !";
+var DESCRIPTION = "Description de l'image. C'est une image d'Épinal au trait, comme à l'école, " +
+  "en nacre blanche, ivoire bleuté et rosé, sans effets. En bas, un îlot de nuage doux, bordé de coquillages clairs, " +
+  "avec un bassin d'eau tranquille au milieu, on entend l'eau qui clapote doucement. " +
+  "À gauche, Théo : cheveux bruns ondulés, casquette d'aviateur marron, lunettes bleues relevées, gilet marron. " +
+  "À droite, Mete : cheveux noirs en pics, lunettes bleues, t-shirt noir. " +
+  "Au centre, leurs mains se touchent autour du cristal de pluie, frais et léger, une petite lumière tourne dedans. " +
+  "Au-dessus du bassin, au centre en haut, Lueur, la goutte qui ne tombe pas, ronde et lumineuse, couleurs de perle. " +
+  "En haut à gauche, le grand albatros déplie une aile, on entend le souffle de ses plumes. " +
+  "En haut à droite, Vesper, l'étoile de sel, sourit. En bas à gauche, une grande coquille nacrée, douce sous les doigts.";
+var ETAPES = [
+  { type:"objet", objet:"lueur", bonne:"lueur",
+    question:"Première recherche. Dans l'histoire, une seule goutte ne tombe pas et elle tinte : Ting ! Touche Lueur, la goutte qui ne tombe pas, dans l'image.",
+    choix:[["💧","Lueur, la goutte","lueur"],["🐚","La coquille","coquille"],["⭐","L'étoile de sel","etoile"]],
+    indices:["Elle est ronde, lumineuse, et elle flotte au-dessus de l'eau.",
+             "Cherche au centre, en haut, au-dessus du bassin.",
+             "Elle est juste au-dessus des mains de Théo et Mete, au milieu de l'image."],
+    bravo:"Bravo, tu as trouvé ! Lueur, la goutte qui ne tombait pas. C'est elle qui va raconter son souvenir." },
+  { type:"objet", objet:"cristal", bonne:"cristal",
+    question:"Deuxième recherche. Théo et Mete tiennent quelque chose de frais et léger entre leurs mains qui se touchent. Touche le cristal de pluie.",
+    choix:[["🐦","Le grand albatros","albatros"],["💎","Le cristal de pluie","cristal"],["🐚","La coquille","coquille"]],
+    indices:["Il brille doucement, comme une étoile qui se réveille.",
+             "Cherche au centre, entre Théo à gauche et Mete à droite.",
+             "Il est entre leurs mains, juste au-dessus du bassin."],
+    bravo:"Bravo, tu as trouvé ! Le cristal de pluie, tenu entre leurs mains qui se touchent." },
+  { type:"objet", objet:"albatros", bonne:"albatros",
+    question:"Troisième recherche. Quelqu'un déplie une aile tout doucement, pas surpris du tout, comme s'il connaissait déjà la suite. Touche le grand albatros.",
+    choix:[["⭐","L'étoile de sel","etoile"],["💧","Lueur, la goutte","lueur"],["🐦","Le grand albatros","albatros"]],
+    indices:["C'est un grand oiseau blanc, on entend le souffle de ses plumes.",
+             "Cherche en haut, du côté de Théo.",
+             "Il est en haut à gauche, son aile est grande ouverte."],
+    bravo:"Bravo, tu as trouvé ! Le grand albatros, qui connaît déjà la suite de l'histoire." },
+  { type:"histoire", bonne:"cristal",
+    question:"Question d'histoire. Qu'est-ce que Théo et Mete tiennent entre leurs mains, pour la toute première fois ?",
+    choix:[["🐚","Une coquille","coquille"],["💎","Le cristal de pluie","cristal"],["🪶","Une plume","plume"]],
+    indices:["C'est frais, léger, et une petite lumière tourne dedans.",
+             "Les gouttes du bassin se sont mises à flotter quand ils l'ont tenu.",
+             "Son nom dit ce qu'il contient : de la pluie."],
+    bravo:"Bravo, tu as trouvé ! Le cristal de pluie, tenu pour la toute première fois." },
+  { type:"histoire", bonne:"tinte",
+    question:"Dernière question. Qu'est-ce que la goutte spéciale fait, que les autres gouttes ne font pas ?",
+    choix:[["💤","Elle dort","dort"],["🔔","Elle ne tombe pas et elle tinte","tinte"],["🎵","Elle chante très fort","chante"]],
+    indices:["Toutes les gouttes sont immobiles. Toutes, sauf une.",
+             "Elle tremble un petit peu, elle regarde Théo et Mete.",
+             "Écoute : Ting ! Un petit tintement clair."],
+    bravo:"Bravo, tu as trouvé ! Elle ne tombe pas, et elle tinte : Ting ! La suite, c'est le souvenir de Lueur." }
+];
+var mode = null, etape = -1, indice = 0, coloriage = false;
+var elQuestion = document.getElementById("question");
+var elChoix = document.getElementById("choix");
+var elStatut = document.getElementById("statut");
+var elEtoile = document.getElementById("etoile-gagnee");
+var btnCommencer = document.getElementById("btn-commencer");
+var btnIndice = document.getElementById("btn-indice");
+var btnSuivant = document.getElementById("btn-suivant");
+function dire(texte){ elStatut.textContent = texte; parler(texte); }
+function choisirMode(n){
+  mode = n;
+  document.body.classList.remove("mode1","mode2","mode3");
+  document.body.classList.add("mode" + n);
+  [1,2,3].forEach(function(i){
+    document.getElementById("mode"+i).setAttribute("aria-pressed", i===n ? "true" : "false");
+  });
+  document.getElementById("reglages").classList.toggle("cache", n !== 2);
+  var textes = {
+    1:"Mode un : je vois, je ne lis pas encore. Tout en sons et en grandes formes. Écoute l'histoire, puis appuie sur Commencer, le grand bouton avec la flèche.",
+    2:"Mode deux : je vois un peu. Image agrandie, trait épais, grandes lettres. Tu peux encore agrandir, ou mettre le contraste renforcé noir et jaune.",
+    3:"Mode trois : j'écoute. Sons d'abord. Écoute la description de l'image. Si une personne qui voit est avec toi, vous jouez à deux : toi tu décides et tu réponds, elle cherche avec les yeux et te guide, chaud, froid, à gauche, à droite, sans donner la réponse. Tout seul, ça marche aussi."
+  };
+  dire(textes[n]);
+}
+[1,2,3].forEach(function(n){
+  document.getElementById("mode"+n).addEventListener("click", function(){ choisirMode(n); });
+});
+document.getElementById("btn-navigation").addEventListener("click", function(){ parler(NAVIGATION); });
+document.getElementById("btn-histoire").addEventListener("click", function(){ parler(HISTOIRE); });
+document.getElementById("btn-description").addEventListener("click", function(){ parler(DESCRIPTION); });
+document.getElementById("btn-arreter").addEventListener("click", arreterVoix);
+document.getElementById("btn-plus-grand").addEventListener("click", function(){
+  document.body.classList.toggle("plus-grand"); dire("Lettres plus grandes.");
+});
+document.getElementById("btn-contraste").addEventListener("click", function(){
+  document.body.classList.toggle("contraste"); dire("Contraste renforcé, noir et jaune.");
+});
+document.querySelectorAll("[data-guide]").forEach(function(b){
+  b.addEventListener("click", function(){ dire(b.getAttribute("data-guide")); });
+});
+var palette = ["#fbe9ec","#cfe6f5","#fff3c9","#e6f4e3","#f3e8fb","#ffffff"];
+var couleur = 0;
+document.getElementById("btn-coloriage").addEventListener("click", function(){
+  coloriage = !coloriage;
+  this.setAttribute("aria-pressed", coloriage ? "true" : "false");
+  document.querySelectorAll(".paintable").forEach(function(f){
+    f.setAttribute("fill", coloriage ? "#ffffff" : f.getAttribute("data-couleur"));
+  });
+  dire(coloriage
+    ? "Coloriage : le même trait, sans couleurs, comme à l'école. Touche une forme pour la colorer en nacre douce."
+    : "Coloriage terminé. L'image retrouve ses couleurs nacrées.");
+});
+document.querySelectorAll(".paintable").forEach(function(f){
+  f.addEventListener("click", function(){
+    if(!coloriage) return;
+    f.setAttribute("fill", palette[couleur % palette.length]); couleur++;
+  });
+});
+function montrerEtape(){
+  var e = ETAPES[etape]; indice = 0;
+  elEtoile.textContent = "☆";
+  elQuestion.textContent = e.question;
+  elChoix.innerHTML = "";
+  e.choix.forEach(function(c){
+    var b = document.createElement("button");
+    b.innerHTML = "<span class='picto' aria-hidden='true'>" + c[0] + "</span>" + c[1];
+    b.setAttribute("aria-label", "Répondre : " + c[1]);
+    b.addEventListener("click", function(){ repondre(c[2]); });
+    elChoix.appendChild(b);
+  });
+  btnCommencer.classList.add("cache");
+  btnSuivant.classList.add("cache");
+  btnIndice.classList.remove("cache");
+  document.querySelectorAll(".zone").forEach(function(z){ z.classList.remove("trouve"); });
+  parler(e.question);
+}
+function repondre(valeur){
+  if(etape < 0 || etape >= ETAPES.length) return;
+  var e = ETAPES[etape];
+  if(valeur === e.bonne){
+    elEtoile.textContent = "⭐";
+    var zone = document.querySelector(".zone[data-objet='" + valeur + "']");
+    if(zone) zone.classList.add("trouve");
+    dire(e.bravo);
+    btnIndice.classList.add("cache");
+    if(etape < ETAPES.length - 1){
+      btnSuivant.classList.remove("cache");
+    }else{
+      btnCommencer.textContent = "▶️ Rejouer";
+      btnCommencer.classList.remove("cache");
+      etape = -1;
+    }
+  }else{
+    dire("Pas encore, mais aucun point perdu. Touche une forme ou appuie sur Suivant pour continuer. " +
+         (indice < e.indices.length ? "Indice : " + e.indices[indice] : "Écoute encore la description, doucement."));
+    if(indice < e.indices.length) indice++;
+  }
+}
+btnCommencer.addEventListener("click", function(){
+  if(!mode){ dire("Choisis d'abord comment tu joues, en haut : mode un, mode deux, ou mode trois."); return; }
+  etape = 0; montrerEtape();
+});
+btnSuivant.addEventListener("click", function(){ etape++; montrerEtape(); });
+btnIndice.addEventListener("click", function(){
+  if(etape < 0) return;
+  var e = ETAPES[etape];
+  if(indice < e.indices.length){ dire("Indice : " + e.indices[indice]); indice++; }
+  else dire("Tu as tous les indices. Touche une forme ou appuie sur Suivant pour continuer.");
+});
+document.querySelectorAll(".zone").forEach(function(z){
+  function toucher(){
+    if(coloriage) return;
+    var objet = z.getAttribute("data-objet");
+    if(etape >= 0 && ETAPES[etape].type === "objet"){ repondre(objet); }
+    else{
+      var noms = {lueur:"Lueur, la goutte qui ne tombe pas, au centre en haut.",
+        cristal:"Le cristal de pluie, entre les mains de Théo et Mete.",
+        albatros:"Le grand albatros, en haut à gauche, aile dépliée.",
+        etoile:"Vesper, l'étoile de sel, en haut à droite.",
+        coquille:"La grande coquille nacrée, en bas à gauche.",
+        theo:"Théo, à gauche, casquette d'aviateur marron, lunettes bleues relevées.",
+        mete:"Mete, à droite, cheveux noirs en pics, lunettes bleues."};
+      dire(noms[objet] || "");
+    }
+  }
+  z.addEventListener("click", toucher);
+  z.addEventListener("keydown", function(ev){
+    if(ev.key === "Enter" || ev.key === " "){ ev.preventDefault(); toucher(); }
+  });
+});
+document.addEventListener("pointerdown", function premier(){
+  if(voixPrete) return; voixPrete = true;
+  parler(NAVIGATION);
+  document.removeEventListener("pointerdown", premier);
+});
+document.addEventListener("keydown", function premierTouche(){
+  if(voixPrete) return; voixPrete = true;
+  parler(NAVIGATION);
+  document.removeEventListener("keydown", premierTouche);
+});
+</script>
+</body>
+</html>
