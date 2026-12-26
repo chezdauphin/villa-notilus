@@ -4,7 +4,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>L'Éphéméride de Vesper — Villa Notilus</title>
-<meta name="description" content="Chaque jour, une page d'éphéméride pour les enfants : le saint du jour, la lune, une blague, un conseil de Vesper et l'histoire de Théo et Mete en 1886.">
+<meta name="description" content="L'éphéméride de Vesper, almanach interactif pour les enfants : chaque jour le saint du jour, le soleil et la lune, une découverte, une blague, un dicton, une recette, un jeu et l'histoire de Théo et Mete en 1886, dans l'esprit de l'Almanach Vermot.">
+<!-- Référencement, Nathalie 24 déc. 2026 : informations cachées dans le code pour les annuaires de recherche. Nous revenons à la tradition orale. -->
+<meta name="keywords" content="éphéméride, almanach Vermot, saint du jour, lune, soleil, découverte du jour, dicton, recette enfants, jeu du jour, Théo et Mete 1886">
+<meta name="author" content="Nathalie Dauphin">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://chezdauphin.github.io/villa-notilus/almanach.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Villa Notilus">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="L'Éphéméride de Vesper — Villa Notilus">
+<meta property="og:description" content="L'éphéméride de Vesper, almanach interactif pour les enfants : chaque jour le saint du jour, le soleil et la lune, une découverte, une blague, un dicton, une recette, un jeu et l'histoire de Théo et Mete en 1886, dans l'esprit de l'Almanach Vermot.">
+<meta property="og:url" content="https://chezdauphin.github.io/villa-notilus/almanach.html">
+<meta property="og:image" content="https://chezdauphin.github.io/villa-notilus/images/accueil.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="L'Éphéméride de Vesper — Villa Notilus">
+<meta name="twitter:description" content="L'éphéméride de Vesper, almanach interactif pour les enfants : chaque jour le saint du jour, le soleil et la lune, une découverte, une blague, un dicton, une recette, un jeu et l'histoire de Théo et Mete en 1886, dans l'esprit de l'Almanach Vermot.">
+<meta name="twitter:image" content="https://chezdauphin.github.io/villa-notilus/images/accueil.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "L'Éphéméride de Vesper — Villa Notilus", "description": "L'éphéméride de Vesper, almanach interactif pour les enfants : chaque jour le saint du jour, le soleil et la lune, une découverte, une blague, un dicton, une recette, un jeu et l'histoire de Théo et Mete en 1886, dans l'esprit de l'Almanach Vermot.", "url": "https://chezdauphin.github.io/villa-notilus/almanach.html", "inLanguage": "fr", "keywords": "éphéméride, almanach Vermot, saint du jour, lune, soleil, découverte du jour, dicton, recette enfants, jeu du jour, Théo et Mete 1886", "author": {"@type": "Person", "name": "Nathalie Dauphin"}, "isPartOf": {"@type": "WebSite", "name": "Villa Notilus", "url": "https://chezdauphin.github.io/villa-notilus/"}, "about": ["tradition orale", "conte pour enfants", "accessibilité malvoyants et non-voyants", "Pax Cultura"]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Nunito:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
@@ -298,6 +315,41 @@ footer .mention{color:#000!important;font-size:13px!important}
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<style id="bureau-frames-22dec">
+/* Version bureau frames (22 dec.) : mobile inchange (<1024px).
+   Ordinateur : haut fixe, bas fixe, centre cadre en deux tableaux. */
+@media (min-width:1024px){
+  body{padding-left:28px;padding-right:28px}
+  main{max-width:1180px!important;margin:22px auto 30px!important;
+    background:rgba(255,255,255,.72);border:2px solid #f0dcb4;border-radius:28px;
+    box-shadow:0 18px 50px #2b356622, inset 0 0 0 6px #ffffff88;
+    padding:36px 44px 48px!important}
+  .bandeau,header.bandeau{padding-left:36px;padding-right:36px}
+}
+/* Portail/accueil : centre en deux colonnes sur bureau */
+@media (min-width:1024px){
+  main:has(> .ephemeride),main:has(> .langues){display:grid!important;grid-template-columns:1fr 1fr;align-items:start;column-gap:36px}
+  main:has(> .ephemeride)>*:first-child{grid-column:1/-1}
+}
+</style>
+<style id="bureau-almanach-bleu-22dec">
+/* Bureau almanach fond bleu (Nathalie 22 dec.) : frames haut/bas, centre deux tableaux, mobile inchange */
+@media (min-width:1024px){
+ body{background:radial-gradient(1200px 650px at 50% -10%,#2c2c72 0%,#0b1026 62%)!important;padding-left:0!important;padding-right:0!important}
+ .milieu{max-width:1280px;width:100%;margin:0 auto;grid-template-columns:260px 1fr;border-left:2px solid #f5c86b55;border-right:2px solid #f5c86b55;background:#0b1026cc;box-shadow:0 18px 50px #0008}
+ .centre{grid-template-columns:1fr 1.15fr}
+ .menu-bas-fixe{background:linear-gradient(180deg,#171b42f2,#0b1026fa)!important;border-top:2px solid #f5c86b66!important}
+ .menu-bas-fixe a{color:#fff7e8!important}
+ .menu-bas-fixe a.actif{background:#f5c86b!important;color:#241a05!important}
+}
+</style>
+
+<style id="beta-26dec-ancres-telephone">
+.carte,[id]{scroll-margin-top:118px;scroll-margin-bottom:96px}
+.liens-jour a{min-height:48px;display:inline-flex;align-items:center}
+.carte.cible-jour{outline:4px solid #f5c86b;outline-offset:3px}
+button,a{touch-action:manipulation}
+</style>
 </head>
 <body><div class="bandeau-notilus"><span class="petite-etoile" aria-hidden="true">✦</span><a href="index.html" aria-label="Portail Villa Notilus">Villa Notilus</a><span class="petite-etoile" aria-hidden="true">✦</span><a class="btn-malvoyants" href="malvoyants.html" aria-label="Version malvoyants et non-voyants : écouter la Villa Notilus"><span aria-hidden="true">🎧</span> Écouter ✦</a></div><div class="coquillages-promenade" aria-hidden="true"><span>🐚</span><span>🫧</span><span>🐚</span></div>
 <header>
@@ -901,7 +953,7 @@ function ouvrirActivite(titre,texte){
   var droite=document.getElementById("frame-droite");
   droite.scrollTop=0;
   if(window.innerWidth<=900)panneau.scrollIntoView({behavior:"smooth",block:"start"});
-  document.getElementById("activite-grand").focus();
+  document.getElementById("activite-grand").focus({preventScroll:true});
 }
 document.querySelectorAll(".carte .ouvrir").forEach(function(b){
   b.addEventListener("click",function(){
@@ -940,6 +992,25 @@ document.querySelectorAll("[data-ecouter]").forEach(function(b){
   });
 });
 afficher();
+
+/* Bêta 26 déc. : ancres téléphone. Les cartes tournent après le chargement,
+   donc un lien venu du portail (jeu/recette/planter/fiches) perdait sa cible.
+   On refait le saut après afficher(), et chaque lien # défile dans le
+   conteneur réel, sous le bandeau fixe, avec la carte entourée. */
+function allerCarte(id){
+  var el=document.getElementById(id); if(!el)return false;
+  document.querySelectorAll('.carte.cible-jour').forEach(function(c){c.classList.remove('cible-jour');});
+  if(el.classList.contains('carte'))el.classList.add('cible-jour');
+  el.scrollIntoView({behavior:'smooth',block:'start'});
+  return true;
+}
+document.querySelectorAll('a[href^="#"]').forEach(function(a){
+  a.addEventListener('click',function(e){
+    var id=a.getAttribute('href').slice(1);
+    if(id&&allerCarte(id)){e.preventDefault();try{history.replaceState(null,'','#'+id);}catch(err){}}
+  });
+});
+if(location.hash){var cible=location.hash.slice(1);setTimeout(function(){allerCarte(cible);},120);setTimeout(function(){allerCarte(cible);},600);}
 })();
 </script>
 <script src="vesper.js"></script>

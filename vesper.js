@@ -229,3 +229,68 @@ if("IntersectionObserver" in window){
 if(!manuel)poserTenue(dailyItem(lang).img);
 render();
 })();
+
+/* Menu en haut sur écran rectangulaire — Nathalie, 24 décembre 2026.
+   Ordinateur et tablette (760 px et plus) : le menu quitte le bas, où il
+   formait deux bandeaux avec le pied, et devient une frame sobre et séparée
+   juste sous le bandeau du haut. En bas, un seul bandeau simple : les
+   mentions, le contact, la naissance du site, © et ™ en petits signes.
+   Téléphone (< 760 px) : rien ne change, menu en bas comme avant. */
+(function(){
+"use strict";
+var style=document.createElement("style");
+style.id="menu-haut-rectangulaire-24dec";
+style.textContent=[
+".pied-legal{display:none}",
+"@media (min-width:760px) and (orientation:landscape), (min-width:1024px){",
+" html{scroll-padding-top:118px!important;scroll-padding-bottom:52px!important}",
+" body{padding-bottom:52px!important}",
+" .menu-bas,.menu-bas-fixe{top:var(--bandeau-hauteur,52px)!important;bottom:auto!important;",
+"  border-top:none!important;border-bottom:1px solid #e8dcc0!important;",
+"  box-shadow:0 4px 14px #2b356614!important;",
+"  background:rgba(255,253,248,.96)!important;padding:4px 6px!important}",
+" .menu-bas a,.menu-bas-fixe a{min-height:40px!important;font-size:13px!important}",
+" .pied-legal{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:89;",
+"  align-items:center;justify-content:center;flex-wrap:wrap;gap:4px 10px;",
+"  padding:7px 14px calc(7px + env(safe-area-inset-bottom,0px));",
+"  background:rgba(255,253,248,.96);border-top:1px solid #e8dcc0;",
+"  color:#4a4f6a;font-size:12px;line-height:1.4;text-align:center}",
+" .pied-legal a{color:#4a4f6a;text-decoration:underline;text-underline-offset:2px}",
+" .pied-legal .signe{font-size:11px;vertical-align:2px}",
+"}"
+].join("\n");
+document.head.appendChild(style);
+
+
+/* Anti double bandeau : si une page ouverte en fenêtre imbriquée ou un
+   script chargé deux fois crée un second menu/bandeau, on ne garde que le premier. */
+['.menu-bas,.menu-bas-fixe','.bandeau-notilus','.pied-legal'].forEach(function(sel){
+  var tous=document.querySelectorAll(sel);
+  for(var i=1;i<tous.length;i++)tous[i].remove();
+});
+var pied=document.createElement("div");
+pied.className="pied-legal";
+pied.setAttribute("role","contentinfo");
+pied.innerHTML="<span>© 2026 Villa Notilus</span><span aria-hidden=\"true\">·</span>"
++"<span><span class=\"signe\">™</span> Vesper</span><span aria-hidden=\"true\">·</span>"
++"<a href=\"renseignements.html\">Mentions légales</a>";
+if(!document.querySelector(".pied-legal"))document.body.appendChild(pied);
+
+var menu=document.querySelector(".menu-bas,.menu-bas-fixe");
+if(menu)menu.setAttribute("aria-label","Menu");
+var bandeau=document.querySelector(".bandeau,.bandeau-notilus");
+var baseTop=null;
+function ajuster(){
+  var large=window.matchMedia("(min-width:760px) and (orientation:landscape), (min-width:1024px)").matches;
+  if(baseTop===null)baseTop=parseFloat(getComputedStyle(document.body).paddingTop)||0;
+  if(large&&bandeau){
+    var h=bandeau.getBoundingClientRect().height;
+    document.documentElement.style.setProperty("--bandeau-hauteur",h+"px");
+    document.body.style.paddingTop=(baseTop+50)+"px";
+  }else{
+    document.body.style.paddingTop="";
+  }
+}
+ajuster();
+window.addEventListener("resize",ajuster);
+})();

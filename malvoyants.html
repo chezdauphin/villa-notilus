@@ -3,387 +3,244 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Villa Notilus — Version malvoyants et non-voyants</title>
-<meta name="description" content="Villa Notilus à écouter : L'Odyssée de Théo et Mete au pays des Éthers de la création et L'éphéméride de Vesper, descriptions audio, gros caractères, jeux d'écoute.">
-<style>
-:root{--nuit:#0b1026;--or:#f5c86b;--texte:#fff7e8;--doux:#e6e0ff;--carte:#171d42;--menu-bas-hauteur:66px}
-*{box-sizing:border-box}
-body{margin:0;padding-top:104px;padding-bottom:calc(var(--menu-bas-hauteur) + env(safe-area-inset-bottom,0px) + 16px);font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--nuit);color:var(--texte);font-size:22px;line-height:1.7}
-body.tres-grand{font-size:28px}
-body.contraste{--nuit:#000;--carte:#000;--texte:#fff;--doux:#fff;--or:#ffd700}
-a{color:#ffe9b8}
-:focus-visible{outline:4px solid #fff;outline-offset:3px;border-radius:6px}
-.saut{position:absolute;left:-9999px;top:0;background:var(--or);color:#241a05;padding:14px 22px;font-weight:700;z-index:99}
-.saut:focus{left:10px;top:110px}
-.bandeau-notilus{position:fixed;top:0;left:0;right:0;z-index:80;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;padding:8px 12px;background:#10153a;border-bottom:3px solid var(--or)}
-.bandeau-notilus .nom{font-size:26px;font-weight:700;letter-spacing:.06em;color:#ffe9b8;text-decoration:none}
-.btn-malvoyants{display:inline-flex;align-items:center;gap:7px;min-height:46px;padding:8px 18px;border-radius:999px;border:2px solid #ffe9b8;background:var(--or);color:#241a05;font-size:16px;font-weight:700;text-decoration:none}
-main{max-width:860px;margin:0 auto;padding:20px}
-h1{font-size:1.9em;line-height:1.25;margin:.3em 0}
-h2{font-size:1.45em;line-height:1.3;margin:0 0 .4em;color:#ffe9b8}
-section{background:var(--carte);border:2px solid #f5c86b88;border-radius:18px;padding:22px;margin:22px 0}
-button,.gros-lien{font:inherit;font-weight:700;min-height:58px;padding:12px 24px;border-radius:999px;border:3px solid var(--or);background:var(--or);color:#241a05;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px;margin:6px 8px 6px 0}
-button.secondaire,.gros-lien.secondaire{background:transparent;color:#ffe9b8}
-button:active{transform:scale(.98)}
-img.visuel{width:100%;max-width:520px;height:auto;display:block;margin:0 auto;border-radius:16px;color:transparent;background:#171d42}
-audio{width:100%;min-height:56px;margin:10px 0}
-.reponse{font-weight:700;min-height:1.7em}
-.menu-bas-fixe{position:fixed;left:0;right:0;bottom:0;z-index:70;display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,1.9fr);gap:8px;padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px));background:#0b1026fa;border-top:2px solid #f5c86b66}
-.menu-bas-fixe a{display:flex;align-items:center;justify-content:center;gap:7px;min-height:48px;padding:7px 10px;border-radius:999px;border:2px solid #dfe9f288;color:#f2f6fb;text-decoration:none;font-size:15px;font-weight:600;text-align:center}
-.menu-bas-fixe .adresse{font-size:12px;overflow-wrap:anywhere;text-align:left}
-@media (max-width:700px){.menu-bas-fixe a{flex-direction:column;gap:2px;font-size:13px;border-radius:18px}.menu-bas-fixe a.contact-mail{flex-direction:row}}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-</style>
-<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600&display=swap" rel="stylesheet">
-
-<style id="style-typo-nacre-22dec">
-/* Fond nacre etoile, marcassite sur noir : reflets irises + fines paillettes, jamais plat */
-body{background:
- radial-gradient(1px 1px at 12% 22%,#fffbeedd 50%,transparent 51%),
- radial-gradient(1.5px 1.5px at 78% 14%,#ffe9b8cc 50%,transparent 51%),
- radial-gradient(1px 1px at 34% 64%,#d9f4ffcc 50%,transparent 51%),
- radial-gradient(1px 1px at 88% 48%,#ffd9ecbb 50%,transparent 51%),
- radial-gradient(1.5px 1.5px at 56% 82%,#fff3c4bb 50%,transparent 51%),
- radial-gradient(1px 1px at 6% 88%,#c9f2e4bb 50%,transparent 51%),
- radial-gradient(900px 520px at 18% -8%,#ffd9ec33,transparent 60%),
- radial-gradient(900px 560px at 86% 6%,#b8f1e62e,transparent 62%),
- radial-gradient(1100px 700px at 50% 112%,#d9e6ff2b,transparent 65%),
- radial-gradient(1200px 650px at 50% -10%,#2c2c72 0%,#0b1026 62%)!important;
- background-attachment:fixed!important}
-.bandeau-notilus{background:linear-gradient(115deg,#171b42f2,#2a2358ee 45%,#123a4aee)!important}
-.bandeau-notilus>a:not(.btn-malvoyants){font-family:'Quicksand','Nunito',system-ui,sans-serif!important;font-weight:500!important;letter-spacing:.14em!important;background:linear-gradient(100deg,#fff7e8,#ffe9b8 38%,#ffd9ec 68%,#b8f1e6);-webkit-background-clip:text;background-clip:text;color:transparent!important;text-shadow:none}
-</style>
-
-<style id="regle-navigation-villa">
-/* Règle fixe Villa Notilus (22 déc. 9 h 34) : même menu du bas partout,
-   toujours apparent, 5 boutons égaux, icône + un mot court, aucun chevauchement. */
-html{scroll-padding-top:64px;scroll-padding-bottom:84px}
-body{padding-bottom:calc(78px + env(safe-area-inset-bottom,0px))!important}
-.menu-bas,.menu-bas-fixe{position:fixed!important;left:0!important;right:0!important;bottom:0!important;z-index:90!important;
- display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:4px!important;
- height:auto!important;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px))!important;
- background:linear-gradient(90deg,#fff8ec,#fdf0f5,#edf8f3)!important;border-top:2px solid #f0dcb4!important;
- box-shadow:0 -6px 20px #2b35661a!important;backdrop-filter:none!important}
-.menu-bas a,.menu-bas-fixe a{min-width:0!important;min-height:52px!important;padding:5px 1px!important;
- display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:2px!important;
- border:1px solid transparent!important;border-radius:14px!important;background:transparent!important;box-shadow:none!important;
- color:#2b3566!important;text-shadow:none!important;text-decoration:none!important;overflow:hidden!important;
- font-family:'Fredoka','Nunito',system-ui,sans-serif!important;font-size:clamp(9px,2.7vw,12px)!important;
- font-weight:600!important;line-height:1.1!important;letter-spacing:0!important;white-space:nowrap!important}
-.menu-bas a::after,.menu-bas-fixe a::after{display:none!important}
-.menu-bas a span,.menu-bas-fixe a span{max-width:100%!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important}
-.menu-bas .icone,.menu-bas-fixe .icone{font-size:17px!important;line-height:1!important}
-.menu-bas a.actif,.menu-bas-fixe a.actif,.menu-bas a[aria-current="page"],.menu-bas-fixe a[aria-current="page"]{
- background:#fff!important;border-color:#f0dcb4!important;color:#2b3566!important}
-.menu-bas a:active,.menu-bas-fixe a:active{transform:scale(.96)}
-@media(min-width:760px){.menu-bas,.menu-bas-fixe{grid-template-columns:repeat(5,minmax(0,140px))!important;justify-content:center!important;gap:10px!important}
- .menu-bas a,.menu-bas-fixe a{flex-direction:row!important;gap:7px!important;font-size:12.5px!important;min-height:44px!important}}
-#sommaire{scroll-margin-top:64px}
-</style>
-<style id="style-pied-lisible-22dec">
-/* Pied de page lisible (Nathalie, 22 dec. 10h26) : noir sur fond blanc, petite typo legere mais lisible, contraste */
-footer,.pied,.pied-notilus,.adresse-etoiles{
-  color:#000!important;background:#ffffff!important;opacity:1!important;
-  font-size:13px!important;font-weight:400!important;line-height:1.55!important;
-  padding:12px 14px!important;border-radius:14px;
-}
-footer a,.pied a,.pied-notilus a{color:#000!important}
-.pied span,.pied-notilus span{font-size:12px!important}
-footer .mention{color:#000!important;font-size:13px!important}
-.pied-notilus{margin:18px 12px 92px!important}
-</style>
-<meta name="theme-color" content="#2b3566">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="Villa Notilus">
+<title>Villa Notilus — Version miroir malvoyants et non-voyants</title>
+<meta name="description" content="Villa Notilus à écouter : version miroir pensée d'abord pour les personnes aveugles, malvoyantes ou ne sachant pas lire. Chapitres navigables façon DAISY, voix dès la première touche, gros caractères, fort contraste.">
+<meta name="author" content="Nathalie Dauphin">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://chezdauphin.github.io/villa-notilus/malvoyants.html">
+<meta name="theme-color" content="#0b1026">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<style>
+:root{--fond:#0b1026;--carte:#141a3d;--texte:#ffffff;--or:#ffd166;--lien:#ffe9a8}
+*{box-sizing:border-box}
+html{scroll-padding-top:90px;scroll-padding-bottom:110px}
+body{margin:0;background:var(--fond);color:var(--texte);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:24px;line-height:1.65;padding:96px 16px 120px}
+body.tres-grand{font-size:32px}
+body.contraste{--fond:#000;--carte:#000;--or:#ffff00;--lien:#ffff00}
+a{color:var(--lien)}
+:focus{outline:6px solid #fff;outline-offset:4px;border-radius:8px}
+:focus-visible{outline:6px solid var(--or);box-shadow:0 0 0 10px #000}
+.saut{position:absolute;left:-9999px;top:0;background:var(--or);color:#000;padding:16px 24px;font-weight:800;z-index:200}
+.saut:focus{left:12px;top:100px}
+header.bandeau{position:fixed;top:0;left:0;right:0;z-index:100;background:#0b1026;border-bottom:4px solid var(--or);display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;padding:10px}
+header.bandeau .nom{font-size:28px;font-weight:800;color:#fff;text-decoration:none}
+main{max-width:900px;margin:0 auto}
+section{background:var(--carte);border:3px solid var(--or);border-radius:20px;padding:24px;margin:24px 0}
+h1{font-size:2em;line-height:1.2}h2{font-size:1.5em;color:var(--or);line-height:1.25}h3{font-size:1.25em}
+button,.gros{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:72px;padding:16px 26px;margin:8px 8px 8px 0;border-radius:999px;border:4px solid var(--or);background:var(--or);color:#000;font:inherit;font-weight:800;cursor:pointer;text-decoration:none;text-align:center}
+button.secondaire,.gros.secondaire{background:#000;color:#fff}
+button[aria-pressed="true"]{background:#fff;color:#000}
+#ecouter-navigation{width:100%;min-height:120px;font-size:1.35em}
+img.visuel{width:100%;max-width:560px;height:auto;display:block;margin:16px auto;border:4px solid #fff;border-radius:16px;filter:contrast(1.08) saturate(1.05)}
+.phrase-lue{background:#fff;color:#000;border-radius:6px}
+nav.menu{position:fixed;left:0;right:0;bottom:0;z-index:100;background:#0b1026;border-top:4px solid var(--or);display:grid;grid-template-columns:repeat(5,1fr);gap:4px;padding:6px}
+nav.menu a{color:#fff;text-decoration:none;text-align:center;font-size:16px;font-weight:700;padding:12px 2px;border-radius:12px;min-height:56px}
+footer{max-width:900px;margin:24px auto;background:#fff;color:#000;border-radius:14px;padding:16px;font-size:18px}
+footer a{color:#000}
+.formes{display:flex;flex-wrap:wrap;gap:16px}
+.forme{width:150px;height:150px;border-radius:24px;font-size:64px}
+select{font:inherit;min-height:64px;border-radius:12px;padding:8px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
 </head>
 <body>
-<a class="saut" href="#contenu">Aller au contenu</a>
-<header class="bandeau-notilus"><a class="nom" href="index.html" aria-label="Portail Villa Notilus">✦ Villa Notilus ✦</a><a class="btn-malvoyants" href="malvoyants.html" aria-current="page" aria-label="Version malvoyants et non-voyants : écouter la Villa Notilus"><span aria-hidden="true">🔊</span> Écouter la Villa ✦</a></header>
-<main id="contenu">
-<h1>Bonjour, bienvenue. Je suis Vesper, ton guide pour la Villa Notilus.</h1>
-<section class="vesper-espace" data-vesper-espace aria-label="L'espace de Vesper, ton guide pour la Villa Notilus">
-<img src="images/vesper-soleil.jpg" alt="Vesper, petit hibou aux plumes douces, dans sa tenue du jour">
-<p class="vesper-qui">Vesper est là tous les jours, en haut de chaque page, dans sa tenue du jour.</p>
-<p class="vesper-tenue"></p>
-</section>
-<p id="intro">Ici, c'est la version à écouter. Tout se lit à voix haute : L'Odyssée de Théo et Mete, au pays des Éthers de la création, l'éphéméride du jour, et des jeux d'écoute. Utilise la touche Tab pour passer d'un bouton à l'autre, et Entrée pour choisir. Le bouton Retour est toujours là, en haut et en bas de la page.</p>
-<p><a class="gros-lien secondaire" href="index.html">← Retour au portail Villa Notilus</a></p>
-<div role="group" aria-label="Réglages d'écoute et de lecture">
-<button type="button" id="tout-ecouter">🔊 Tout écouter</button>
-<button type="button" id="arreter" class="secondaire">⏹ Arrêter la voix</button>
-<button type="button" id="plus-grand" class="secondaire" aria-pressed="false">🔎 Caractères encore plus grands</button>
-<button type="button" id="contraste" class="secondaire" aria-pressed="false">◐ Contraste renforcé</button>
-<button type="button" id="parler" class="secondaire">🎙 Parler à Vesper (essai)</button>
-</div>
-<p class="reponse" id="voix-statut" role="status" aria-live="polite"></p>
+<a class="saut" href="#contenu">Aller directement au contenu</a>
+<header class="bandeau" role="banner">
+<a class="nom" href="index.html" aria-label="Portail Villa Notilus, retour à la première page">Villa Notilus</a>
+<a class="gros secondaire" href="index.html" aria-label="Retour à la version voyante, le portail">Version voyante</a>
+</header>
+<main id="contenu" role="main" aria-label="Version miroir à écouter">
+<h1>Villa Notilus à écouter</h1>
+<p>Bonjour, bienvenue. Je suis Vesper, ton guide pour la Villa Notilus. Cette page parle dès la première touche. Appuie sur le très grand bouton ci-dessous, ou sur n'importe quelle touche du clavier, et je te dis comment naviguer.</p>
+<button id="ecouter-navigation" type="button" aria-label="Écouter la navigation : Vesper explique tous les boutons de cette page">🎧 Écouter la navigation</button>
+<p id="annonce" role="status" aria-live="polite">En bas de l'écran : Accueil, Épisodes, Éphéméride, Infos, Écrire. Au clavier : Tab pour avancer, Entrée pour choisir.</p>
 
-<section aria-labelledby="t-univers">
-<h2 id="t-univers">La Villa Notilus, décrite pour tes oreilles</h2>
-<img class="visuel" src="images/accueil.jpg" alt="La Villa Notilus dans les Éthers" onerror="this.style.display='none'">
-<p id="desc-univers">Imagine une villa comme une cathédrale de conte, construite en coquillages nacrés, doux et lisses sous les doigts, avec des perles rondes qui tombent lentement comme une pluie de lumière. Autour, la mer est montée dans le ciel : on entend le vent, l'eau qui clapote, les voiles des navires-coquillages. Théo et Mete, deux amis, sont assis côte à côte et regardent la villa. Un grand albatros passe en battant des ailes. Près de la Lune brille Vesper, l'étoile de sel, petite et lumineuse. Dans le ciel, trois anneaux rouges en triangle, dans un grand anneau rouge, flottent comme une vague de vent : c'est le symbole de la Pax Cultura : les trois anneaux représentent la philosophie et la spiritualité, l'art et les sciences, réunis dans l'unité de la culture, l'amour de l'humanité, l'accès au savoir pour tous.</p>
-<button type="button" data-lire="desc-univers">🔊 Écouter la description</button>
+<section aria-labelledby="titre-reglages">
+<h2 id="titre-reglages">Réglages pour écouter et voir</h2>
+<button type="button" id="btn-grand" aria-pressed="false" aria-label="Caractères encore plus grands">Caractères encore plus grands</button>
+<button type="button" id="btn-contraste" aria-pressed="false" aria-label="Contraste renforcé, noir et jaune">Contraste renforcé</button>
+<button type="button" id="btn-arreter" aria-label="Arrêter la voix">Arrêter la voix</button>
+<p><label for="vitesse">Vitesse de la voix :</label>
+<select id="vitesse" aria-label="Choisir la vitesse de lecture de la voix">
+<option value="0.75">Lente</option><option value="0.92" selected>Douce</option><option value="1.1">Normale</option><option value="1.3">Rapide</option>
+</select></p>
 </section>
 
-<section aria-labelledby="t-odyssee">
-<h2 id="t-odyssee">L'Odyssée de Théo et Mete</h2>
-<p>au pays des Éthers de la création</p>
-<p id="desc-odyssee">Théo et Mete naviguent entre les mondes sur des navires-coquillages. Ils rencontrent la renarde blanche aux trois queues de feu, la Plume d'Argent, Elif la clé de sol qui chante, la vieille tisseuse aux cheveux blancs, le Forgeron d'étain, le vieil albatros capitaine, et Vesper l'étoile de sel, qui est là tous les jours. Ensemble, ils protègent leur royaume et découvrent des planètes : la planète Cristal, la planète musicale, la planète jardinière, la planète qui garde la mémoire du monde. Chaque histoire a son bouton pour l'écouter.</p>
-<button type="button" data-lire="desc-odyssee">🔊 Écouter la présentation</button>
-<p><label for="audio-ep1"><strong>Écouter le premier épisode</strong></label></p>
-<audio id="audio-ep1" controls preload="none" src="audio/episode-01.mp3">Ton navigateur ne peut pas jouer ce son.</audio>
-<p><a class="gros-lien" href="episodes.html#sommaire">📖 Tous les épisodes de l'Odyssée</a></p>
+<section aria-labelledby="titre-chapitres">
+<h2 id="titre-chapitres">L'Odyssée de Théo et Mete, chapitre par chapitre</h2>
+<p>Bêta français : les 10 premiers chapitres pour tester la mécanique. Boutons Précédent et Suivant, ou saut direct dans la liste. La page se souvient où tu t'es arrêté.</p>
+<nav aria-label="Choisir un chapitre directement"><div id="liste-chapitres"></div></nav>
+<article aria-labelledby="chapitre-titre">
+<h3 id="chapitre-titre" tabindex="-1"></h3>
+<img class="visuel" id="chapitre-image" src="images/episode-01.jpg" alt="">
+<p id="chapitre-texte"></p>
+<button type="button" id="btn-lire" aria-label="Écouter ce chapitre à voix haute">▶ Écouter ce chapitre</button>
+<button type="button" id="btn-description" class="secondaire" aria-label="Écouter la description de l'image de ce chapitre">Décrire l'image</button>
+<button type="button" id="btn-marque" class="secondaire" aria-label="Mettre un marque-page à ce chapitre">🔖 Marque-page ici</button>
+<p id="marque-info" role="status" aria-live="polite"></p>
+<nav aria-label="Navigation entre chapitres">
+<button type="button" id="btn-prec" aria-label="Chapitre précédent">← Précédent</button>
+<button type="button" id="btn-suiv" aria-label="Chapitre suivant">Suivant →</button>
+</nav>
+<audio id="lecteur" controls preload="none" aria-label="Lecteur audio du chapitre"></audio>
+</article>
 </section>
 
-<section aria-labelledby="t-ephemeride">
-<h2 id="t-ephemeride">L'éphéméride de Vesper, aujourd'hui</h2>
-<p id="ephemeride-texte">Je prépare la page du jour…</p>
-<button type="button" data-lire="ephemeride-texte">🔊 Écouter l'éphéméride du jour</button>
-<p><a class="gros-lien secondaire" href="almanach.html">📅 Ouvrir l'éphéméride complète</a></p>
+<section aria-labelledby="titre-exercices">
+<h2 id="titre-exercices">Petits exercices doux pour les yeux</h2>
+<p>Pour les personnes malvoyantes qui perçoivent encore les formes, et pour jouer avec un accompagnant. Touche une forme, ou appuie sur Suivant pour continuer.</p>
+<p id="exercice-consigne" role="status" aria-live="polite">Choisis un exercice : trouve la goutte d'eau, trouve l'étoile, ou trouve l'arbre creux.</p>
+<button type="button" data-exercice="goutte" aria-label="Exercice : trouve la goutte d'eau">💧 Trouve la goutte</button>
+<button type="button" data-exercice="etoile" aria-label="Exercice : trouve l'étoile">⭐ Trouve l'étoile</button>
+<button type="button" data-exercice="arbre" aria-label="Exercice : trouve l'arbre creux">🌳 Trouve l'arbre creux</button>
+<div class="formes" id="formes" aria-label="Formes à toucher"></div>
 </section>
 
-<section aria-labelledby="t-histoire">
-<h2 id="t-histoire">L'histoire du jour</h2>
-<p id="histoire-jour">…</p>
-<button type="button" data-lire="histoire-jour">🔊 Écouter l'histoire du jour</button>
+<section aria-labelledby="titre-villa">
+<h2 id="titre-villa">La Villa Notilus</h2>
+<img class="visuel" src="images/accueil.jpg" alt="Théo et Mete, deux garçons avec leurs lunettes, devant la Villa Notilus, maison de coquillages et de perles dans les Éthers, avec la renarde blanche aux trois queues de feu.">
+<p>Parce que la connaissance et l'émerveillement appartiennent à tous, la Villa Notilus est pensée pour être accessible à chacun : même sans savoir lire, on peut écouter les images d'un simple clic, et même lorsque l'on est malvoyant, on peut écouter les histoires facilement.</p>
+<button type="button" data-dire="villa" aria-label="Écouter la présentation de la Villa Notilus">Écouter la présentation</button>
+<a class="gros secondaire" href="almanach.html" aria-label="Aller à l'éphéméride de Vesper">L'éphéméride de Vesper</a>
+<a class="gros secondaire" href="episodes.html#sommaire" aria-label="Aller à tous les épisodes">Tous les épisodes</a>
 </section>
-
-<section aria-labelledby="t-jeux">
-<h2 id="t-jeux">Jeux d'écoute</h2>
-<h3>Le petit quiz de Vesper</h3>
-<p id="quiz-question">Question : comment s'appelle l'étoile de sel qui veille près de la Lune ?</p>
-<button type="button" data-lire="quiz-question" class="secondaire">🔊 Écouter la question</button>
-<div role="group" aria-label="Réponses du quiz">
-<button type="button" class="quiz-rep" data-bonne="0">Lueur</button>
-<button type="button" class="quiz-rep" data-bonne="1">Vesper</button>
-<button type="button" class="quiz-rep" data-bonne="0">Elif</button>
-</div>
-<h3>L'objet caché, à deviner en écoutant</h3>
-<p id="objet-desc">Écoute bien : je suis ronde, douce et lumineuse, je tombe lentement de la villa de coquillages, et les huîtres me fabriquent. Qui suis-je ?</p>
-<button type="button" data-lire="objet-desc" class="secondaire">🔊 Écouter l'indice</button>
-<div role="group" aria-label="Réponses de l'objet caché">
-<button type="button" class="quiz-rep" data-bonne="0">Une étoile de mer</button>
-<button type="button" class="quiz-rep" data-bonne="1">Une perle</button>
-<button type="button" class="quiz-rep" data-bonne="0">Une pomme de pin</button>
-</div>
-<p class="reponse" id="jeu-reponse" role="status" aria-live="polite"></p>
-</section>
-
-<section aria-labelledby="t-aide">
-<h2 id="t-aide">Comment naviguer ici</h2>
-<p id="aide-texte">Avec un lecteur d'écran, navigue par titres : chaque rubrique commence par un grand titre. Au clavier, Tab avance, Majuscule plus Tab recule, Entrée choisit. Chaque bouton Écouter lit la rubrique à voix haute avec la voix de ton appareil. Le bouton Parler à Vesper est un essai : si ton navigateur l'autorise, dis par exemple « éphéméride », « histoire », « quiz » ou « retour ». Pour les sourds et malentendants, tout est aussi écrit en gros caractères.</p>
-<button type="button" data-lire="aide-texte">🔊 Écouter l'aide</button>
-<p><a class="gros-lien secondaire" href="index.html">← Retour au portail Villa Notilus</a></p>
-</section>
-<p>✦ Villa Notilus, Impasse des 7 piliers — cap sur les Éthers, cap sur Vesper, l’étoile de sel qui dirige la Villa ✦</p>
 </main>
-<div class="pied-notilus" role="contentinfo" style="text-align:center;font-size:12px;line-height:1.5;opacity:.85;padding:14px 12px 92px">© 2026 Villa Notilus™ · « Savoir, c’est voir »<br><span style="font-size:11px">Autrice : Nathalie Dauphin</span><br><a href="mailto:vesper.villanotilus@gmail.com" aria-label="Écrire à Vesper" style="color:inherit">✦ Villa Notilus, Impasse des 7 piliers — cap sur les Éthers, cap sur Vesper, l’étoile de sel qui dirige la Villa ✦</a><br><span style="font-size:11px">Adresse imaginaire, pour rêver — le lien ouvre la boîte aux lettres de Vesper.</span></div>
-<nav class="menu-bas-fixe" aria-label="Menu fixe du bas"><a href="index.html"><span aria-hidden="true">🏠</span><span>Accueil</span></a><a href="episodes.html#sommaire"><span aria-hidden="true">📖</span><span>Épisodes</span></a><a href="almanach.html"><span aria-hidden="true">📅</span><span>Éphéméride</span></a><a href="renseignements.html"><span aria-hidden="true">ℹ️</span><span>Infos</span></a><a class="contact-mail" href="mailto:vesper.villanotilus@gmail.com" aria-label="Écrire à Vesper : vesper.villanotilus@gmail.com"><span aria-hidden="true">📬</span><span>Écrire</span></a></nav>
+<footer role="contentinfo">
+<p>© 2026 Villa Notilus · <span aria-label="marque déposée">™</span> Vesper · <a href="renseignements.html">Mentions légales</a></p>
+<p>✦ Villa Notilus, Impasse des 7 piliers — cap sur les Éthers, cap sur Vesper, l'étoile de sel qui dirige la Villa ✦</p>
+</footer>
+<nav class="menu" aria-label="Menu">
+<a href="index.html" aria-label="Accueil, portail Villa Notilus">🏠 Accueil</a>
+<a href="episodes.html#sommaire" aria-label="Épisodes de l'Odyssée">📖 Épisodes</a>
+<a href="almanach.html" aria-label="Éphéméride de Vesper">📅 Éphéméride</a>
+<a href="renseignements.html" aria-label="Informations et mentions légales">ℹ️ Infos</a>
+<a href="mailto:vesper.villanotilus@gmail.com" aria-label="Écrire à Vesper">📬 Écrire</a>
+</nav>
 <script>
+(function(){
 "use strict";
-var MOIS=["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"];
-var JOURS=["dimanche","lundi","mardi","mercredi","jeudi","vendredi","samedi"];
-var SAINTS={
-11:["Florence","Viviane","François-Xavier","Barbara","Gérald","Nicolas","Ambroise","Elfried","Pierre Fourier","Romaric","Daniel","Jeanne-Françoise","Lucie","Odile","Ninon","Alice","Gaël","Gatien","Urbain","Abraham","Pierre Canisius","Françoise-Xavière","Armand","Adèle","Noël","Étienne","Jean","Innocents","David","Roger","Sylvestre"],
-0:["Jour de l'an","Basile","Geneviève","Odilon","Édouard","Mélaine","Raymond","Lucien","Alix","Guillaume","Paulin","Tatiana","Yvette","Nina","Rémi","Marcel","Roseline","Prisca","Marius","Sébastien","Agnès","Vincent","Barnard","François de Sales","Paul","Paule","Angèle","Thomas d'Aquin","Gildas","Martine","Marcelle"]};
-var FETES_NATURE=["les perce-neige","les oiseaux du matin","la première étoile","les graines qui dorment","le vent doux","les nuages voyageurs","la rosée du matin","les feuilles nouvelles","le soleil qui se lève","les abeilles","les rivières claires","les arbres amis","la pluie douce","les fleurs des champs","les papillons","la lune ronde","les étoiles filantes","le jardin de Vesper","les pommes du verger","les châtaignes","le brouillard léger","les flocons","la mer calme","les coquillages","le pain chaud","les livres ouverts","les chansons","les camarades","les grands-parents","la lumière du soir","les rêves"];
-var DECOUVERTES={"11": ["Le 1er décembre 1959, à Washington, aux États-Unis, un très grand pays, des pays signent un accord. L'Antarctique, le pays de glace, reste pour la science et la paix. On y étudie les manchots et la neige.", "Le 2 décembre 1942, à Chicago, aux États-Unis, des savants font marcher une machine de l'atome. Ils veulent comprendre une immense énergie cachée. Il faut l'utiliser avec beaucoup de prudence.", "Le 3 décembre 1967, au Cap, en Afrique du Sud, le docteur Christiaan Barnard met un nouveau cœur à un malade. Les médecins apprennent à réparer le cœur. C'est le moteur qui bat dans ta poitrine.", "Le 4 décembre 1965, en Floride, aux États-Unis, la fusée Gemini 7 décolle. Deux astronautes restent 14 jours dans l'espace. Ils apprennent à vivre longtemps là-haut.", "Le 5 décembre 1901, à Chicago, aux États-Unis, naît Walt Disney. Enfant, il dessine partout. Plus tard, ses dessins animés font rire les enfants du monde entier.", "Le 6 décembre 1768, à Édimbourg, en Écosse, des savants publient un énorme livre de savoirs. Il explique plein de choses, pour que tout le monde apprenne. Partager les connaissances, c'est déjà la Pax Cultura !", "Le 7 décembre 1972, en Floride, aux États-Unis, la fusée Apollo 17 part vers la Lune. C'est le dernier voyage d'humains là-bas. Ils rapportent des pierres de Lune à étudier.", "Le 8 décembre 2010, en Floride, aux États-Unis, le vaisseau Dragon tourne autour de la Terre. Puis il revient dans l'océan. On apprend ainsi à faire des allers-retours dans l'espace.", "Le 9 décembre 1968, à San Francisco, aux États-Unis, Douglas montre la souris d'ordinateur. Avec elle, on clique et on dessine sur un écran. Tu l'utilises peut-être tous les jours !", "Le 10 décembre 1901, à Stockholm, en Suède, on donne les premiers prix Nobel. Des savants et des écrivains sont récompensés. C'est une fête pour les découvertes et la paix.", "Le 11 décembre 1843, à Clausthal, en Allemagne, naît Robert Koch. Il découvre de tout petits microbes invisibles. Certains rendent malade, et on apprend à s'en protéger.", "Le 12 décembre 1901, à Terre-Neuve, au Canada, Guglielmo reçoit un signal radio. Il a traversé tout l'océan, sans fil ! Les messages commencent à voyager dans l'air.", "Le 13 décembre 1577, à Plymouth, en Angleterre, le marin Francis Drake part en bateau. Il va faire le tour du monde. Son voyage dure presque trois ans.", "Le 14 décembre 1911, au pôle Sud, en Antarctique, le Norvégien Roald Amundsen arrive le premier. C'est le point le plus au sud de la Terre. Il a marché longtemps sur la glace.", "Le 15 décembre 1970, un engin soviétique se pose sur Vénus. Il envoie un petit signal à la Terre pour dire : je suis arrivé ! C'est le premier à atterrir sur une autre planète.", "Le 16 décembre 1770, à Bonn, en Allemagne, naît Ludwig van Beethoven. Il écrit de magnifiques musiques. Même presque sourd, il entend la musique dans sa tête.", "Le 17 décembre 1903, à Kitty Hawk, aux États-Unis, les frères Wright volent en avion. Le vol dure 12 secondes seulement ! Aujourd'hui, les avions traversent les océans.", "Le 18 décembre 1892, à Saint-Pétersbourg, en Russie, on danse Casse-Noisette pour la première fois. C'est un ballet féerique de Noël. On le danse encore chaque hiver.", "Le 19 décembre 1972, les astronautes américains reviennent de la Lune. Ils ont marché sur son sol. Ce sont les derniers humains à y être allés, pour l'instant !", "Le 20 décembre 1951, dans l'Idaho, aux États-Unis, des savants font allumer quatre ampoules par une machine de l'atome. Quatre petites lumières seulement. Mais on apprend à fabriquer de l'électricité autrement.", "Le 21 décembre 1968, aux États-Unis, un très grand pays, la fusée Apollo 8 décolle de Floride. Frank, Jim et Bill tournent autour de la Lune, les premiers. Ils voient la Terre bleue comme une bille.", "Le 22 décembre 1882, à New York, aux États-Unis, Edward allume une guirlande électrique de Noël. Les ampoules sont de toutes les couleurs. Avant, les vraies bougies étaient dangereuses.", "Le 23 décembre 1947, dans le New Jersey, aux États-Unis, des savants montrent le premier transistor. C'est un minuscule interrupteur électrique. Il y en a des milliards dans un téléphone !", "Le 24 décembre 1968, autour de la Lune, Frank, Jim et Bill, trois astronautes américains, voient la Terre se lever. Elle apparaît au-dessus de la Lune. Leur photo montre notre planète bleue et petite.", "Le 25 décembre 1642, à Woolsthorpe, en Angleterre, naît Isaac Newton. Il comprend pourquoi les pommes tombent. C'est la gravité, la force qui nous tient au sol.", "Le 26 décembre 1898, à Paris, en France, Marie et Pierre Curie découvrent le radium. Il luit un peu dans le noir. Marie recevra deux prix Nobel !", "Le 27 décembre 1831, à Plymouth, en Angleterre, le jeune Charles Darwin part en bateau. Il observe les animaux des îles lointaines. Il comprend comment les espèces changent lentement.", "Le 28 décembre 1895, à Paris, en France, les frères Lumière montrent le premier cinéma. Les gens voient un train arriver sur un écran ! C'est devant un public, tout étonné.", "Le 29 décembre 1800, à New Haven, aux États-Unis, naît Charles Goodyear. Il rend le caoutchouc solide et souple. Sans lui, pas de pneus de vélo ni de bottes de pluie !", "Le 30 décembre 1924, en Californie, aux États-Unis, Edwin Hubble fait une grande découverte. Notre Voie lactée n'est qu'une galaxie parmi des milliards. L'univers est immense !", "Le 31 décembre 1879, à Menlo Park, aux États-Unis, Thomas Edison montre sa lampe électrique. Une foule vient la voir briller. Bientôt, les maisons s'éclairent sans bougies."], "0": ["Le 1er janvier 1801, à Palerme, en Italie, Giuseppe découvre Cérès. C'est une petite planète naine dans le ciel. Beau cadeau de Nouvel An pour les astronomes !", "Le 2 janvier 1959, en Union soviétique, la sonde Luna 1 part vers la Lune. Elle frôle la Lune de très près. C'est le premier engin à aller si loin.", "Le 3 janvier 1888, aux États-Unis, Marvin invente la paille en papier. Avant, les pailles ramollissaient dans le verre. Maintenant, on boit plus facilement.", "Le 4 janvier 1809, à Coupvray, en France, naît Louis Braille. Aveugle enfant, il invente une écriture en points. Les personnes aveugles lisent avec leurs doigts.", "Le 5 janvier 1896, en Allemagne, on annonce les rayons X de Wilhelm. Il peut photographier l'intérieur du corps. On voit les os sans ouvrir !", "Le 6 janvier 1838, aux États-Unis, Samuel Morse montre le télégraphe. Les messages voyagent par un fil. Ils vont presque aussi vite que l'éclair.", "Le 7 janvier 1610, à Padoue, en Italie, Galilée regarde Jupiter dans sa lunette. Il voit de petites lunes à côté. Elles tournent autour de Jupiter !", "Le 8 janvier 1942, à Oxford, en Angleterre, naît Stephen Hawking. Une maladie l'empêche de bouger. Avec sa tête, il explique l'univers et ses mystères aux enfants et aux grands.", "Le 9 janvier 2007, à San Francisco, aux États-Unis, Steve Jobs présente le premier iPhone. C'est un téléphone et un ordinateur de poche. On le touche du doigt.", "Le 10 janvier 1863, à Londres, en Angleterre, ouvre le premier métro. Les trains roulent sous la terre. Ils traversent la ville sans embouteillages.", "Le 11 janvier 1922, à Toronto, au Canada, Leonard, 14 ans, reçoit de l'insuline. Ce médicament soigne son diabète. Il sauvera des millions de vies.", "Le 12 janvier 1908, à Paris, en France, Lee envoie un message radio depuis la tour Eiffel. Le message va très loin. La tour devient une antenne géante !", "Le 13 janvier 1888, à Washington, aux États-Unis, on crée National Geographic. On explore la planète et on photographie les animaux. On partage les découvertes avec tout le monde.", "Le 14 janvier 2005, une sonde européenne, Huygens, se pose sur Titan. Titan est une lune de Saturne, très loin. Elle envoie des photos d'un monde orange.", "Le 15 janvier 2001, aux États-Unis, Jimmy et ses amis créent Wikipédia. Tout le monde peut la lire et l'écrire gratuitement. Le savoir partagé pour tous, comme la Pax Cultura !", "Le 16 janvier 1969, deux vaisseaux soviétiques se rejoignent dans l'espace. Ils s'accrochent l'un à l'autre pour passer d'un vaisseau à l'autre. C'est un premier rendez-vous là-haut.", "Le 17 janvier 1773, le capitaine Cook, un marin anglais, va très au sud pour découvrir les terres glacées. Il franchit le cercle polaire antarctique. En été, le soleil y brille jour et nuit.", "Le 18 janvier 1911, à San Francisco, aux États-Unis, Eugene pose son avion sur un bateau. C'est le premier atterrissage sur un navire. C'est l'ancêtre des porte-avions.", "Le 19 janvier 1915, à Paris, en France, Georges invente l'enseigne au néon. Ce sont des tubes de lumière colorée. Ils éclairent les rues la nuit.", "Le 20 janvier 1885, à New York, aux États-Unis, LaMarcus invente les montagnes russes. De petits trains montent et descendent très vite. On y crie de joie !", "Le 21 janvier 1954, aux États-Unis, le sous-marin Nautilus est lancé. Il navigue longtemps sous l'eau. Il n'a pas besoin de remonter respirer.", "Le 22 janvier 1970, de New York, aux États-Unis, l'avion géant Boeing 747 vole avec des passagers. On le surnomme Jumbo. Il est grand comme un immeuble volant.", "Le 23 janvier 1960, dans l'océan Pacifique, Jacques et Don descendent au fond de l'océan pour voir ce qui s'y cache. C'est l'endroit le plus profond, presque 11 kilomètres. Plus haut que l'Everest, à l'envers !", "Le 24 janvier 1984, en Californie, aux États-Unis, Apple présente le Macintosh. On le commande avec une souris. Des petites images aident à s'en servir.", "Le 25 janvier 1924, à Chamonix, en France, commencent les premiers Jeux d'hiver. C'est dans les Alpes, pleines de neige. Ski, patinage et bobsleigh pour les champions !", "Le 26 janvier 1926, à Londres, en Angleterre, John montre la première télévision. Une image animée passe d'une pièce à l'autre. Tes dessins animés viennent de là !", "Le 27 janvier 1880, aux États-Unis, Thomas Edison protège sa lampe électrique. Les ampoules vont éclairer les maisons. Partout dans le monde entier.", "Le 28 janvier 1887, à Paris, en France, des ouvriers commencent la tour Eiffel pour une grande Exposition. Elle devait être démontée après. Elle est toujours là !", "Le 29 janvier 1886, à Mannheim, en Allemagne, Carl Benz invente la première automobile. Elle a seulement trois roues. Elle avance lentement, mais c'est le début des voitures.", "Le 30 janvier 1964, en Floride, aux États-Unis, la sonde Ranger 6 part vers la Lune. Elle photographie son sol de très près. Elle prépare l'arrivée des astronautes.", "Le 31 janvier 1958, en Floride, aux États-Unis, Explorer 1 décolle dans l'espace. C'est le premier satellite américain. Il découvre des anneaux de particules autour de la Terre."]};
-
-var HISTOIRES=[
-["Le premier almanach","Théo ouvre un gros livre à couverture rouge. « Almanach, 1886 », lit Mete par-dessus son épaule. D'un coup, les pages tournent toutes seules, et les deux amis tombent doucement… dans l'année 1886 !"],
-["La lampe à pétrole","Mete regarde la lampe qui fume un peu. « Pas d'électricité ? » demande Théo. La dame de la maison rit : « On s'éclaire à la lampe, et on se couche avec les poules ! »"],
-["L'école d'autrefois","Théo s'assoit sur un banc en bois, un encrier devant lui. Mete trempe sa plume : une grosse tache ! La maîtresse sourit : « Ici, on écrit à la plume, doucement. »"],
-["Le marché du village","Mete porte le panier, Théo compte les pièces. Au marché de 1886, on achète le pain, les œufs et le lait, et tout le monde se dit bonjour."],
-["La lettre qui voyage","Théo écrit une lettre à la plume. Mete la porte à la poste : elle voyagera en train, puis à cheval, puis à pied. « Elle arrivera dans trois jours », dit le facteur."],
-["Le jardin de Vesper","Mete arrose les salades, Théo sème des graines. Vesper le hibou surveille : « Un jardin, ça se soigne chaque jour, un petit peu. »"],
-["La première neige","Théo met son bonnet, Mete son écharpe. En 1886, pas de voiture pour aller à l'école : on marche dans la neige, et on fait un bonhomme de neige en chemin."],
-["Le pain du fournil","Mete sent le bon pain chaud. Le boulanger explique : « La farine, l'eau, le levain, et beaucoup de patience. » Théo goûte une croûte croustillante."],
-["Les étoiles sans lampadaires","Théo lève la tête : mille étoiles ! En 1886, les rues sont sombres la nuit, alors le ciel brille comme jamais. Mete compte les étoiles filantes."],
-["Le train à vapeur","Mete écoute le sifflet du train. Théo regarde la fumée blanche : « Il roule au charbon et à la vapeur d'eau ! » Le train emporte les lettres et les voyageurs."],
-["La fête du village","Théo danse en rond avec les enfants du village. Mete joue du tambourin. En 1886, on fait la fête avec de la musique, pas avec des écrans."],
-["Le puits et le seau","Mete tourne la manivelle du puits, Théo tient le seau. L'eau est fraîche et claire. « Chaque goutte compte », dit Vesper."],
-["L'horloge du clocher","Théo écoute les cloches sonner l'heure. Mete demande : « Et si on n'a pas de montre ? » — « On écoute le clocher, il dit l'heure à tout le village. »"],
-["Les sabots de bois","Mete essaie des sabots : cloc, cloc, cloc ! Théo rit. En 1886, beaucoup d'enfants portent des sabots en bois, avec de la paille dedans pour avoir chaud."],
-["Le conte du soir","Théo écoute, blotti près du feu. La grand-mère raconte une histoire de renard et de lune. Mete s'endort presque, la tête pleine d'images."],
-["La rivière et le moulin","Mete regarde la grande roue du moulin tourner dans l'eau. Théo comprend : « La rivière fait tourner la roue, et la roue écrase le blé en farine ! »"],
-["Les hirondelles","Théo compte les hirondelles sous le toit. Mete note dans l'almanach : « Elles reviennent chaque printemps, toujours à la même maison. »"],
-["Le médecin du village","Mete n'est pas malade, c'est une visite de prévention. Le médecin écoute son cœur et dit : « Bien manger, bien dormir, courir dehors : voilà le secret. » Théo note tout."],
-["La bibliothèque","Théo ouvre un livre aux pages épaisses. Mete chuchote : « En 1886, un livre, c'est un trésor. On le lit, on le relit, on le prête. »"],
-["Le vent dans les blés","Mete court dans le champ, les bras écartés. Théo regarde les blés onduler comme une mer dorée. Violette aurait aimé ce vent-là."],
-["La lune des moissons","Théo dessine la lune ronde dans l'almanach. Mete demande pourquoi elle change de forme. Vesper explique : « C'est le soleil qui l'éclaire, un peu plus chaque soir. »"],
-["Le forgeron","Mete regarde les étincelles jaillir. Le forgeron tape le fer rouge sur l'enclume. Théo pense au Forgeron d'étain, là-bas, au pays des Éthers."],
-["Les confitures","Théo remue la grande bassine de confiture de prunes. Mete colle les étiquettes : « Été 1886 ». En hiver, on ouvrira un pot et on retrouvera le soleil."],
-["La barque du pêcheur","Mete tient la rame, Théo tient le filet. Le pêcheur leur montre comment lire le ciel : « Les nuages disent le temps qu'il fera demain. »"],
-["Noël en 1886","Théo accroche des oranges et des noix dorées dans le sapin. Mete allume les petites bougies, doucement. Vesper, en Père Noël, apporte des histoires plein son sac."],
-["Le lendemain de fête","Mete aide à ranger, Théo partage le pain d'épices avec les voisins. « Une fête, ça se partage », dit la grand-mère."],
-["Les patins sur l'étang","Théo glisse sur l'étang gelé, Mete le tient par la manche. En 1886, l'hiver est un grand terrain de jeu, bonnet et écharpe obligatoires."],
-["La carte du ciel","Mete dessine les constellations sur une grande feuille. Théo relie les étoiles : une casserole, un cygne, un chasseur. Le ciel est un livre d'images."],
-["Le dernier jour du mois","Théo referme doucement l'almanach. Mete dit : « On reviendra demain, pour une nouvelle page. » Vesper cligne de l'œil : « Un jour, une page, un trésor. »"],
-["Le jour en plus","Mete découvre une page cachée dans l'almanach. Théo lit : « Pour les enfants curieux. » Dedans, une seule phrase : « Pose des questions qui comptent. »"],
-["La page de demain","Théo et Mete regardent la page encore blanche. « C'est à nous de l'écrire », dit Mete. Et toi, qu'écriras-tu sur ta page de demain ?"]];
-function jourAnnee(d){var debut=new Date(d.getFullYear(),0,0);return Math.floor((d-debut)/86400000);}
-function phaseLune(d){
-  var synodique=29.53058867;
-  var nouvelleConnue=Date.UTC(2000,0,6,18,14)/86400000;
-  var age=((d.getTime()/86400000-nouvelleConnue)%synodique+synodique)%synodique;
-  var phases=[["🌑","Nouvelle lune : la lune se cache, les étoiles brillent fort."],["🌒","Premier croissant : la lune commence à grandir."],["🌓","Premier quartier : la lune est à moitié éclairée."],["🌔","Lune gibbeuse : elle grossit encore, presque ronde."],["🌕","Pleine lune : toute ronde, toute lumineuse !"],["🌖","Lune gibbeuse décroissante : elle commence à maigrir."],["🌗","Dernier quartier : la lune est à moitié éclairée, de l'autre côté."],["🌘","Dernier croissant : la lune devient toute fine."]];
-  return phases[Math.floor(((age/synodique)*8+0.5))%8];
-}
-
-var DICTONS=["Après la pluie, le beau temps.","Petit à petit, l'oiseau fait son nid.","Qui sème le vent récolte la tempête.","Il n'y a pas de sot métier, il n'y a que de sottes gens.","Mieux vaut tard que jamais.","L'habit ne fait pas le moine.","Pierre qui roule n'amasse pas mousse.","Chat échaudé craint l'eau froide.","La nuit porte conseil.","Qui vivra verra.","Les petits ruisseaux font les grandes rivières.","Il faut tourner sept fois sa langue dans sa bouche avant de parler.","À cœur vaillant, rien d'impossible.","Le temps, c'est de l'argent, mais un sourire vaut de l'or.","On n'attrape pas les mouches avec du vinaigre.","Qui va à la chasse perd sa place.","Loin des yeux, loin du cœur.","Mieux vaut prévenir que guérir.","Tout vient à point à qui sait attendre.","La patience est la mère des vertus.","Un tiens vaut mieux que deux tu l'auras.","Qui aime bien châtie bien, mais Vesper préfère expliquer doucement.","En avril, ne te découvre pas d'un fil.","En mai, fais ce qu'il te plaît.","Noël au balcon, Pâques aux tisons.","Quand il pleut à la Saint-Médard, il pleut quarante jours plus tard. C'est un dicton, pas une promesse !","À la Sainte-Luce, les jours croissent du saut d'une puce.","Les jours rallongent, les oiseaux chantent.","Soleil d'hiver, petit feu dans le ciel.","Lune rousse, attention aux petites plantes.","Vent du nord, ciel clair et froid.","Nuages en moutons, beau temps à l'horizon.","Arc-en-ciel du matin, pluie en chemin. Arc-en-ciel du soir, beau temps à voir.","Brouillard en novembre, hiver tendre, dit-on.","Neige de décembre vaut fumier pour la terre.","Quand la lune est pleine, la nuit est claire.","Étoile du soir, espoir du lendemain.","Le matin a de l'or dans la bouche.","Qui se lève tôt voit le soleil se lever.","Mange des pommes, croque la vie.","Une pomme par jour éloigne le médecin, dit le dicton.","Les carottes rendent aimable, paraît-il !","Qui mange des épinards devient fort comme un héros.","La soupe fait grandir, dit grand-mère.","Pain chaud, cœur content.","Confiture sur la tartine, sourire en cuisine.","Banane du matin, énergie dans les mains.","Kiwi tout vert, vitamine dans l'air.","Bois de l'eau, ton corps te dit merci.","Dors bien, rêve loin.","Lire un peu chaque jour fait grandir la tête.","Partager un livre, c'est partager un trésor.","Un ami, c'est un soleil dans la poche.","Dire bonjour ouvre les portes.","Dire merci fait briller les cœurs.","Écouter avant de répondre, c'est déjà comprendre.","Trier, c'est aider la Terre.","Une graine semée est une promesse.","Arroser doucement fait pousser sûrement.","Regarder le ciel, c'est lire un grand livre.","Compter les étoiles, c'est rêver les yeux ouverts.","Vesper veille, la nuit est douce.","Théo et Mete avancent, épaule contre épaule."];
-
-var DICTONS_TERRE=["Chaque goutte d'eau compte, comme les gouttes de Lueur.","Ferme le robinet, la rivière te dit merci.","Une douche courte, une Terre contente.","Éteins la lumière, laisse les étoiles briller.","Une ampoule éteinte, un petit soleil gardé pour demain.","Le gaz chauffe la maison : un pull, et on baisse un peu.","Chauffer juste assez, c'est aimer la Terre en douceur.","Avant d'acheter, demande : en ai-je vraiment besoin ?","Un jouet réparé vaut mieux qu'un jouet jeté.","Acheter moins, choisir mieux, garder longtemps.","La Terre n'est pas un magasin sans fin.","Chaque achat prend un peu de la Terre : choisissons avec le cœur.","Réparer, c'est donner une deuxième vie.","Prêter, partager, échanger : la Terre respire.","L'eau du robinet est un trésor qui coule.","Ne laisse pas l'eau couler pour rien : les poissons te remercient.","Un verre d'eau à moitié plein se finit, il ne se jette pas.","L'électricité voyage loin pour arriver chez toi : utilise-la doucement.","Éteins les écrans, allume les idées.","La nuit, les appareils dorment aussi : éteins-les pour de vrai.","Le gaz vient de très loin sous la terre : ne le gaspille pas.","Une casserole couverte chauffe plus vite et gaspille moins.","Ouvrir la fenêtre en chauffant, c'est chauffer la rue !","Un pull chaud vaut mieux qu'une pièce trop chaude.","Avant d'acheter un nouveau jouet, regarde ceux que tu as déjà.","Le plus beau cadeau n'est pas toujours le plus cher.","Acheter d'occasion, c'est sauver un trésor.","Emprunter un livre, c'est le faire voyager.","Trier, c'est rendre à la Terre ce qu'on lui a pris.","Le papier se recycle, les arbres se reposent.","Un sac en tissu remplace mille sacs jetés.","Choisir des fruits de saison, c'est moins de voyages pour la Terre.","Manger juste assez, c'est ne rien jeter.","Les restes d'aujourd'hui font le repas de demain.","La Terre donne tout : rendons-lui un peu de douceur.","Économiser, ce n'est pas se priver : c'est prendre soin.","Petit geste, grande Terre.","Vesper éteint la lumière et regarde la lune : elle éclaire gratis !","Théo ferme le robinet, Mete sourit : la rivière aussi.","Acheter moins de choses, garder plus de place pour jouer."];
-
-var DICTONS_IA=["Une question à l'IA allume des machines au loin : pose des questions qui comptent.","Réfléchis d'abord, demande ensuite : ton cerveau aussi est un trésor.","Une bonne question vaut mieux que dix questions pressées.","L'IA utilise de l'électricité : utilise-la comme une petite lumière précieuse.","Regroupe tes questions, comme on regroupe les courses.","Avant de demander à l'IA, regarde dans un livre ou demande à un grand.","Chaque question fait travailler des ordinateurs : sois curieux, mais pas gaspilleur.","Demander à l'IA, c'est comme ouvrir un robinet de savoir : referme-le quand tu as bu.","Ton imagination ne consomme rien : commence par elle !","Une question bien pensée économise la Terre et fait grandir la tête."];
-
-var CITATIONS_JOUR=["« On ne voit bien qu'avec le cœur. » — Antoine de Saint-Exupéry","« La culture, c'est ce qui reste quand on a tout oublié. » — Édouard Herriot","« Un livre est un jardin que l'on porte dans sa poche. » — proverbe","« La musique adoucit les mœurs. » — proverbe","« Partager, c'est déjà protéger. » — Vesper, étoile de sel","« Les étoiles sont les perles du ciel. » — Vesper, étoile de sel","« Apprendre, c'est voyager sans quitter sa chaise. » — Vesper, étoile de sel"];
-function dictonDuJour(d,n){
-  if(n%23===0)return "Pas de dicton aujourd'hui : Vesper écoute le vent. Demain, un nouveau dicton viendra.";
-  if(n%5===4)return "« "+DICTONS_IA[Math.floor(n/5)%DICTONS_IA.length]+" »";
-  if(n%2===0)return "« "+DICTONS_TERRE[Math.floor(n/2)%DICTONS_TERRE.length]+" »";
-  return "« "+DICTONS[n%DICTONS.length]+" »";
-}
-
-// --- Soleil et lune : calculs simples, pour Paris par défaut ---
-var PARIS={lat:48.8566,lon:2.3522};
-function rad(x){return x*Math.PI/180;} function deg(x){return x*180/Math.PI;}
-function norm360(x){return ((x%360)+360)%360;}
-function debutJourParis(d){
-  var y=d.getFullYear(),m=d.getMonth(),j=d.getDate();
-  var utc=Date.UTC(y,m,j,0,0,0);
-  for(var i=0;i<3;i++){
-    var parts=new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Paris",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false}).formatToParts(new Date(utc));
-    var o={}; parts.forEach(function(p){o[p.type]=parseInt(p.value,10);});
-    var vu=Date.UTC(o.year,o.month-1,o.day,o.hour%24,o.minute,o.second);
-    utc+=Date.UTC(y,m,j)-vu;
-  }
-  return utc;
-}
-function heureParis(ms){
-  if(ms===null||ms===undefined)return "pas aujourd'hui";
-  return new Intl.DateTimeFormat("fr-FR",{timeZone:"Europe/Paris",hour:"2-digit",minute:"2-digit",hour12:false}).format(new Date(ms)).replace(":"," h ");
-}
-function positionSoleil(ms){
-  var jd=ms/86400000+2440587.5, T=(jd-2451545)/36525;
-  var L0=norm360(280.46646+T*(36000.76983+0.0003032*T));
-  var M=357.52911+T*(35999.05029-0.0001537*T);
-  var C=(1.914602-T*(0.004817+0.000014*T))*Math.sin(rad(M))+(0.019993-0.000101*T)*Math.sin(rad(2*M))+0.000289*Math.sin(rad(3*M));
-  var lambda=L0+C-0.00569-0.00478*Math.sin(rad(125.04-1934.136*T));
-  var eps=23+(26+((21.448-T*(46.815+T*(0.00059-T*0.001813)))/60))/60;
-  var ra=norm360(deg(Math.atan2(Math.cos(rad(eps))*Math.sin(rad(lambda)),Math.cos(rad(lambda)))));
-  var dec=deg(Math.asin(Math.sin(rad(eps))*Math.sin(rad(lambda))));
-  return {ra:ra,dec:dec,distance:149597870};
-}
-function positionLune(ms){
-  var jd=ms/86400000+2440587.5, T=(jd-2451545)/36525;
-  var Lp=norm360(218.3164477+481267.88123421*T);
-  var D=norm360(297.8501921+445267.1114034*T);
-  var M=norm360(357.5291092+35900.0502909*T);
-  var Mp=norm360(134.9633964+477198.8675055*T);
-  var F=norm360(93.2720950+483202.0175233*T);
-  var lon=Lp+6.289*Math.sin(rad(Mp))+1.274*Math.sin(rad(2*D-Mp))+0.658*Math.sin(rad(2*D))+0.214*Math.sin(rad(2*Mp))-0.186*Math.sin(rad(M))-0.114*Math.sin(rad(2*F));
-  var lat=5.128*Math.sin(rad(F))+0.281*Math.sin(rad(Mp+F))+0.278*Math.sin(rad(Mp-F))+0.173*Math.sin(rad(2*D-F));
-  var dist=385000.56-20905*Math.cos(rad(Mp))-3699*Math.cos(rad(2*D-Mp))-2956*Math.cos(rad(2*D));
-  var eps=23.4392911-0.0000004*(jd-2451545);
-  var x=Math.cos(rad(lat))*Math.cos(rad(lon));
-  var y=Math.cos(rad(eps))*Math.cos(rad(lat))*Math.sin(rad(lon))-Math.sin(rad(eps))*Math.sin(rad(lat));
-  var z=Math.sin(rad(eps))*Math.cos(rad(lat))*Math.sin(rad(lon))+Math.cos(rad(eps))*Math.sin(rad(lat));
-  return {ra:norm360(deg(Math.atan2(y,x))),dec:deg(Math.asin(z)),distance:dist};
-}
-function hauteur(ms,pos,estLune){
-  var jd=ms/86400000+2440587.5;
-  var gmst=norm360(280.46061837+360.98564736629*(jd-2451545));
-  var angleHoraire=norm360(gmst+PARIS.lon-pos.ra);
-  var alt=deg(Math.asin(Math.sin(rad(PARIS.lat))*Math.sin(rad(pos.dec))+Math.cos(rad(PARIS.lat))*Math.cos(rad(pos.dec))*Math.cos(rad(angleHoraire))));
-  if(estLune){var parallaxe=deg(Math.asin(6378.14/pos.distance)); alt-=parallaxe*Math.cos(rad(alt));}
-  return alt;
-}
-function evenementsCiel(d){
-  var debut=debutJourParis(d), pas=10*60*1000;
-  var res={soleilLeve:null,soleilCouche:null,luneLeve:null,luneCouche:null};
-  function cherche(estLune,seuil){
-    var leve=null,couche=null,precMs=debut,precH=hauteur(debut,estLune?positionLune(debut):positionSoleil(debut),estLune)-seuil;
-    for(var t=debut+pas;t<=debut+86400000;t+=pas){
-      var h=hauteur(t,estLune?positionLune(t):positionSoleil(t),estLune)-seuil;
-      if((precH<0&&h>=0)||(precH>=0&&h<0)){
-        var a=precMs,b=t;
-        for(var i=0;i<28;i++){var mid=(a+b)/2,hm=hauteur(mid,estLune?positionLune(mid):positionSoleil(mid),estLune)-seuil; if((precH<0&&hm<0)||(precH>=0&&hm>=0))a=mid;else b=mid;}
-        if(precH<0&&leve===null)leve=(a+b)/2;
-        if(precH>=0&&couche===null)couche=(a+b)/2;
-      }
-      precMs=t;precH=h;
-    }
-    return [leve,couche];
-  }
-  var s=cherche(false,-0.833), l=cherche(true,0.125);
-  res.soleilLeve=s[0];res.soleilCouche=s[1];res.luneLeve=l[0];res.luneCouche=l[1];
-  return res;
-}
-
-function dateLongue(d){return JOURS[d.getDay()]+" "+d.getDate()+" "+MOIS[d.getMonth()]+" "+d.getFullYear();}
-var d=new Date(), n=jourAnnee(d);
-var saints=SAINTS[d.getMonth()];
-var saintTxt=saints?("Aujourd'hui, c'est la fête de "+saints[d.getDate()-1]+". Dans les almanachs d'autrefois, chaque jour avait son saint et son prénom : c'est une façon amusante de se repérer dans l'année."):("Aujourd'hui, Vesper fête "+FETES_NATURE[(d.getDate()-1)%FETES_NATURE.length]+".");
-var lune=phaseLune(d), ciel=evenementsCiel(d);
-var dec=(DECOUVERTES[String(d.getMonth())]||[])[d.getDate()-1]||"Aujourd'hui, Vesper regarde les étoiles et prépare une nouvelle découverte pour demain.";
-document.getElementById("ephemeride-texte").textContent=
- "Nous sommes le "+dateLongue(d)+". "+saintTxt+" La lune : "+lune[1]+" À Paris, le soleil se lève à "+heureParis(ciel.soleilLeve)+" et se couche à "+heureParis(ciel.soleilCouche)+". La lune se lève à "+heureParis(ciel.luneLeve)+" et se couche à "+heureParis(ciel.luneCouche)+". Ce sont des heures calculées pour Paris : chez toi, ça peut changer un peu. Le dicton du jour : "+dictonDuJour(d,n)+" La citation du jour : "+CITATIONS_JOUR[Math.abs(n)%CITATIONS_JOUR.length]+" La découverte du jour : "+dec;
-var hist=HISTOIRES[(d.getDate()-1)%HISTOIRES.length];
-document.getElementById("histoire-jour").textContent=hist[0]+". "+hist[1];
-
-function parler(texte){
-  if(!("speechSynthesis" in window)){document.getElementById("voix-statut").textContent="La voix n'est pas disponible sur cet appareil, mais tout est écrit en gros caractères.";return;}
+var CHAPITRES=[{"n": 1, "titre": "La goutte qui ne tombait pas", "texte": "Théo et Mete tiennent à deux le cristal de pluie. Au-dessus du bassin flotte une goutte qui ne tombe pas, ronde et lumineuse. Toutes les gouttes sont immobiles, sauf une.", "image": "images/episode-01.jpg", "audio": "audio/episode-01.mp3"}, {"n": 2, "titre": "Bonjour, je m'appelle Lueur", "texte": "La goutte parle : elle s'appelle Lueur, elle attend depuis cent ans deux amis dont les mains se touchent et qui écoutent avant de toucher. Elle a un souvenir à montrer.", "image": "images/episode-02.jpg", "audio": "audio/episode-02.mp3"}, {"n": 3, "titre": "Le souvenir de Lueur", "texte": "Théo touche Lueur et voit un souvenir : autrefois l'îlot était vert et fleuri, la pluie tombait doucement, le jeune albatros y volait déjà, et une silhouette encapuchonnée s'éloignait en emportant un éclat de cristal. Il manque un morceau au cristal.", "image": "images/episode-03.jpg", "audio": "audio/episode-03.mp3"}, {"n": 4, "titre": "Le deuxième souvenir", "texte": "Mete touche Lueur à son tour et voit la suite : la silhouette retire sa capuche, c'est une vieille tisseuse aux cheveux argentés tressés. Elle ne volait pas l'éclat, elle le cachait au creux d'un vieil arbre, sous les étoiles, le jeune albatros veillant à côté d'elle.", "image": "images/episode-04.jpg", "audio": "audio/episode-04.mp3"}, {"n": 5, "titre": "La carte de plume", "texte": "La plume blanche qui flottait près d'eux se déploie en une immense carte de lumière : îlots de nuages, rivière d'étoiles, chemin de gouttes bleues, et au bout, le vieil arbre creux avec l'éclat qui brille dans son tronc.", "image": "images/episode-05.jpg", "audio": "audio/episode-05.mp3"}, {"n": 6, "titre": "Aspirés par la carte !", "texte": "La carte aspire Théo, Mete et Lueur dans un tourbillon de lumière dorée au-dessus des îlots de nuages. L'albatros vole tranquillement à côté.", "image": "images/episode-06.jpg", "audio": "audio/episode-06.mp3"}, {"n": 7, "titre": "L'arbre creux", "texte": "Ils atterrissent dans l'herbe fleurie devant le vieil arbre du souvenir. Dans son tronc creux, l'éclat manquant brille comme un cœur de glace. L'albatros est déjà là, perché sur une branche.", "image": "images/episode-07.jpg", "audio": "audio/episode-07.mp3"}, {"n": 8, "titre": "Le cœur du cristal", "texte": "À quatre mains, Théo et Mete remettent l'éclat en forme de cœur à sa place. Le cristal se referme dans une lumière bleue et dorée, et la pluie revient après cent ans.", "image": "images/episode-08.jpg", "audio": "audio/episode-08.mp3"}, {"n": 9, "titre": "Le cristal violet", "texte": "À l'horizon, sur un îlot flottant, un deuxième cristal s'allume, violet et immense, projetant un faisceau jusqu'aux étoiles. Leur cristal brille en rythme. Lueur dit que celui-là ne devrait pas être réveillé.", "image": "images/episode-09.jpg", "audio": "audio/episode-09.mp3"}, {"n": 10, "titre": "La voix violette", "texte": "Une voix douce et immense résonne depuis le cristal violet, avec le visage d'une jeune femme aux cheveux violets dans la lumière : « Théo… Mete… Vous avez réveillé la pluie. Alors venez réveiller le vent, avant qu'il ne soit trop tard. » Lueur semble connaître cette voix.", "image": "images/episode-10.jpg", "audio": "audio/episode-10.mp3"}];
+var descriptions={
+1:"Image du chapitre 1 : Théo, cheveux bruns ondulés et casquette d'aviateur marron, et Mete, cheveux noirs en pics et lunettes bleues, tiennent ensemble le cristal de pluie. Devant eux flotte Lueur, une goutte bleue lumineuse, au-dessus d'un bassin sur un îlot de nuage, dans un ciel bleu nuit étoilé.",
+2:"Image du chapitre 2 : la goutte Lueur, ronde et lumineuse comme une perle, parle à Théo et Mete émerveillés. Le grand albatros incline la tête à côté d'eux, sur l'îlot de nuage.",
+3:"Image du chapitre 3 : Théo touche Lueur du bout du doigt. Dans le souvenir, l'îlot est vert et fleuri, la pluie tombe doucement, un jeune albatros vole, et une silhouette encapuchonnée emporte un éclat de cristal brillant.",
+4:"Image du chapitre 4 : la vieille tisseuse aux cheveux blancs tressés cache l'éclat de cristal au creux d'un vieil arbre, sous les étoiles, le jeune albatros veillant à côté d'elle.",
+5:"Image du chapitre 5 : une immense carte de lumière déployée comme une plume blanche, avec des îlots de nuages, une rivière d'étoiles et un chemin de gouttes bleues vers le vieil arbre creux.",
+6:"Image du chapitre 6 : Théo, Mete et Lueur aspirés dans un tourbillon de lumière dorée au-dessus des îlots de nuages, le grand albatros volant tout près.",
+7:"Image du chapitre 7 : le vieil arbre creux dans l'herbe fleurie, l'éclat manquant brillant comme un petit cœur bleu dans son tronc.",
+8:"Image du chapitre 8 : Théo et Mete remettent à quatre mains l'éclat en forme de cœur dans le cristal de pluie, lumière bleue douce tout autour.",
+9:"Image du chapitre 9 : un immense cristal violet allumé à l'horizon sur un îlot flottant, faisceau de lumière violette jusqu'aux étoiles.",
+10:"Image du chapitre 10 : le visage doux d'une jeune femme aux longs cheveux violets, Violette, gardienne du vent, dans la lumière du cristal violet."};
+var idx=0,parle=false;
+try{idx=Math.min(CHAPITRES.length-1,Math.max(0,parseInt(localStorage.getItem("miroir-chapitre")||"0",10)||0));}catch(e){}
+var annonce=document.getElementById("annonce");
+function vitesse(){return parseFloat(document.getElementById("vitesse").value)||0.92;}
+function dire(texte,surligner){
+  annonce.textContent=texte;
+  if(!("speechSynthesis" in window))return;
   speechSynthesis.cancel();
-  var u=new SpeechSynthesisUtterance(texte); u.lang="fr-FR"; u.rate=0.95;
-  speechSynthesis.speak(u);
+  var phrases=texte.match(/[^.!?…]+[.!?…]+|[^.!?…]+$/g)||[texte];
+  phrases.forEach(function(ph,i){
+    var u=new SpeechSynthesisUtterance(ph.trim());u.lang="fr-FR";u.rate=vitesse();u.pitch=1.02;
+    var fr=speechSynthesis.getVoices().filter(function(v){return v.lang&&v.lang.indexOf("fr")===0;});
+    if(fr.length)u.voice=fr[0];
+    if(surligner){u.onstart=function(){surligner(ph.trim());};}
+    speechSynthesis.speak(u);
+  });
+  parle=true;
 }
-document.querySelectorAll("[data-lire]").forEach(function(b){
-  b.addEventListener("click",function(){parler(document.getElementById(b.getAttribute("data-lire")).textContent);});
-});
-document.getElementById("tout-ecouter").addEventListener("click",function(){
-  parler(document.getElementById("intro").textContent+" "+document.getElementById("desc-univers").textContent+" "+document.getElementById("ephemeride-texte").textContent+" "+document.getElementById("histoire-jour").textContent);
-});
-document.getElementById("arreter").addEventListener("click",function(){if("speechSynthesis" in window)speechSynthesis.cancel();});
-var bGrand=document.getElementById("plus-grand");
-bGrand.addEventListener("click",function(){var on=document.body.classList.toggle("tres-grand");bGrand.setAttribute("aria-pressed",on);});
-var bContraste=document.getElementById("contraste");
-bContraste.addEventListener("click",function(){var on=document.body.classList.toggle("contraste");bContraste.setAttribute("aria-pressed",on);});
-
-function petitSon(){
-  try{var ctx=new (window.AudioContext||window.webkitAudioContext)();[523,659,784].forEach(function(f,i){var o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=f;o.connect(g);g.connect(ctx.destination);g.gain.setValueAtTime(0.15,ctx.currentTime+i*0.15);g.gain.exponentialRampToValueAtTime(0.001,ctx.currentTime+i*0.15+0.4);o.start(ctx.currentTime+i*0.15);o.stop(ctx.currentTime+i*0.15+0.45);});}catch(e){}
+var NAV="Bonjour, bienvenue. Je suis Vesper, ton guide pour la Villa Notilus. Voici comment naviguer. En bas de l'écran, le menu : Accueil, Épisodes, Éphéméride, Infos, Écrire. Au clavier, Tab pour avancer, Entrée pour choisir. Plus bas, les réglages : caractères plus grands, contraste, vitesse de la voix. Ensuite l'histoire, chapitre par chapitre, avec Précédent, Suivant, Écouter ce chapitre et Décrire l'image. La page se souvient où tu t'es arrêté. Touche une forme ou appuie sur Suivant pour continuer.";
+function parlerNavigation(){dire(NAV);}
+document.getElementById("ecouter-navigation").addEventListener("click",parlerNavigation);
+/* Parler dès le départ : le navigateur interdit la voix sans geste.
+   Dès la première touche ou le premier toucher n'importe où, Vesper annonce la navigation. */
+var premierGeste=true;
+function geste(){if(premierGeste){premierGeste=false;parlerNavigation();}}
+document.addEventListener("pointerdown",function(e){if(e.target.id!=="ecouter-navigation")geste();},{once:false});
+document.addEventListener("keydown",function(e){if(e.key!=="Tab")geste();});
+function afficher(focusTitre){
+  var c=CHAPITRES[idx];
+  document.getElementById("chapitre-titre").textContent="Chapitre "+c.n+" : "+c.titre;
+  var img=document.getElementById("chapitre-image");img.src=c.image;img.alt=descriptions[c.n]||("Image du chapitre "+c.n+" : "+c.titre);
+  document.getElementById("chapitre-texte").textContent=c.texte;
+  var lecteur=document.getElementById("lecteur");lecteur.src=c.audio;
+  lecteur.setAttribute("aria-label","Lecteur audio du chapitre "+c.n+" : "+c.titre);
+  document.querySelectorAll("#liste-chapitres button").forEach(function(b,i){b.setAttribute("aria-pressed",i===idx?"true":"false");});
+  try{localStorage.setItem("miroir-chapitre",String(idx));}catch(e){}
+  if(focusTitre)document.getElementById("chapitre-titre").focus({preventScroll:false});
 }
-document.querySelectorAll(".quiz-rep").forEach(function(b){
-  b.addEventListener("click",function(){
-    var zone=document.getElementById("jeu-reponse");
-    if(b.getAttribute("data-bonne")==="1"){zone.textContent="⭐ Bravo, tu as trouvé ! Vesper te fait un petit coucou et un pouce levé.";petitSon();parler("Bravo, tu as trouvé !");}
-    else{zone.textContent="Pas encore, écoute bien et réessaie, tu vas trouver.";parler("Pas encore, réessaie doucement.");}
+var liste=document.getElementById("liste-chapitres");
+CHAPITRES.forEach(function(c,i){
+  var b=document.createElement("button");b.type="button";b.className="secondaire";
+  b.textContent=c.n+". "+c.titre;b.setAttribute("aria-label","Aller directement au chapitre "+c.n+" : "+c.titre);
+  b.addEventListener("click",function(){idx=i;afficher(true);dire("Chapitre "+c.n+" : "+c.titre+". "+c.texte);});
+  liste.appendChild(b);
+});
+document.getElementById("btn-prec").addEventListener("click",function(){
+  if(idx>0){idx--;afficher(true);dire("Chapitre "+CHAPITRES[idx].n+" : "+CHAPITRES[idx].titre);}
+  else dire("C'est le premier chapitre. Touche une forme ou appuie sur Suivant pour continuer.");
+});
+document.getElementById("btn-suiv").addEventListener("click",function(){
+  if(idx<CHAPITRES.length-1){idx++;afficher(true);dire("Chapitre "+CHAPITRES[idx].n+" : "+CHAPITRES[idx].titre);}
+  else dire("C'est le dernier chapitre de la bêta, le chapitre 10. Les suivants arrivent bientôt.");
+});
+document.getElementById("btn-lire").addEventListener("click",function(){
+  var c=CHAPITRES[idx],p=document.getElementById("chapitre-texte");
+  dire("Chapitre "+c.n+" : "+c.titre+". "+c.texte,function(phrase){
+    p.innerHTML=c.texte.replace(phrase,'<span class="phrase-lue">'+phrase+'</span>');
   });
 });
-
-document.getElementById("parler").addEventListener("click",function(){
-  var statut=document.getElementById("voix-statut");
-  var Reco=window.SpeechRecognition||window.webkitSpeechRecognition;
-  if(!Reco){statut.textContent="La reconnaissance vocale n'est pas disponible dans ce navigateur. Tu peux naviguer au clavier ou au lecteur d'écran, et écouter chaque rubrique avec les boutons Écouter.";parler(statut.textContent);return;}
-  var r=new Reco(); r.lang="fr-FR"; r.interimResults=false;
-  statut.textContent="Je t'écoute… dis : éphéméride, histoire, quiz, odyssée ou retour.";
-  parler(statut.textContent);
-  r.onresult=function(ev){
-    var dit=ev.results[0][0].transcript.toLowerCase();
-    statut.textContent="Tu as dit : "+dit;
-    if(dit.indexOf("éphéméride")>=0||dit.indexOf("ephemeride")>=0||dit.indexOf("soleil")>=0||dit.indexOf("lune")>=0){document.getElementById("t-ephemeride").scrollIntoView();parler(document.getElementById("ephemeride-texte").textContent);}
-    else if(dit.indexOf("histoire")>=0){document.getElementById("t-histoire").scrollIntoView();parler(document.getElementById("histoire-jour").textContent);}
-    else if(dit.indexOf("quiz")>=0||dit.indexOf("jeu")>=0){document.getElementById("t-jeux").scrollIntoView();parler(document.getElementById("quiz-question").textContent);}
-    else if(dit.indexOf("odyssée")>=0||dit.indexOf("odyssee")>=0){document.getElementById("t-odyssee").scrollIntoView();parler(document.getElementById("desc-odyssee").textContent);}
-    else if(dit.indexOf("retour")>=0||dit.indexOf("portail")>=0){window.location.href="index.html";}
-    else{parler("Je n'ai pas compris. Dis : éphéméride, histoire, quiz, odyssée ou retour.");}
-  };
-  r.onerror=function(){statut.textContent="Je n'ai pas pu écouter (micro refusé ou indisponible). Les boutons Écouter fonctionnent toujours.";};
-  try{r.start();}catch(e){statut.textContent="Je n'ai pas pu démarrer l'écoute vocale.";}
+document.getElementById("btn-description").addEventListener("click",function(){dire(descriptions[CHAPITRES[idx].n]);});
+document.getElementById("btn-marque").addEventListener("click",function(){
+  try{localStorage.setItem("miroir-marque",String(idx));}catch(e){}
+  document.getElementById("marque-info").textContent="Marque-page posé au chapitre "+CHAPITRES[idx].n+" : "+CHAPITRES[idx].titre;
+  dire("Marque-page posé au chapitre "+CHAPITRES[idx].n+". Tu reprendras ici.");
 });
+document.getElementById("btn-arreter").addEventListener("click",function(){if("speechSynthesis" in window)speechSynthesis.cancel();annonce.textContent="Voix arrêtée.";});
+document.getElementById("btn-grand").addEventListener("click",function(){
+  var on=document.body.classList.toggle("tres-grand");this.setAttribute("aria-pressed",on?"true":"false");
+  dire(on?"Caractères encore plus grands.":"Caractères normaux.");
+});
+document.getElementById("btn-contraste").addEventListener("click",function(){
+  var on=document.body.classList.toggle("contraste");this.setAttribute("aria-pressed",on?"true":"false");
+  dire(on?"Contraste renforcé : noir et jaune.":"Contraste normal.");
+});
+document.querySelector('[data-dire="villa"]').addEventListener("click",function(){
+  dire("Parce que la connaissance et l'émerveillement appartiennent à tous, la Villa Notilus est pensée pour être accessible à chacun : même sans savoir lire, on peut écouter les images d'un simple clic, et même lorsque l'on est malvoyant, on peut écouter les histoires facilement.");
+});
+/* Exercices doux : formes nettes et contrastées, phrase de secours si hors zone */
+var EX={goutte:{nom:"la goutte d'eau",icone:"💧",autres:["⭐","🌳","🐚"]},
+etoile:{nom:"l'étoile",icone:"⭐",autres:["💧","🌳","🐚"]},
+arbre:{nom:"l'arbre creux",icone:"🌳",autres:["💧","⭐","🐚"]}};
+document.querySelectorAll("[data-exercice]").forEach(function(b){
+  b.addEventListener("click",function(){
+    var ex=EX[b.getAttribute("data-exercice")],zone=document.getElementById("formes");
+    zone.innerHTML="";
+    var formes=ex.autres.concat([ex.icone]).sort(function(){return Math.random()-0.5;});
+    formes.forEach(function(f){
+      var fb=document.createElement("button");fb.type="button";fb.className="forme secondaire";fb.textContent=f;
+      fb.setAttribute("aria-label","Forme "+f);
+      fb.addEventListener("click",function(){
+        if(f===ex.icone){document.getElementById("exercice-consigne").textContent="Bravo ! Tu as trouvé "+ex.nom+".";dire("Bravo ! Tu as trouvé "+ex.nom+".");}
+        else{document.getElementById("exercice-consigne").textContent="Pas encore. Touche une forme ou appuie sur Suivant pour continuer.";dire("Pas encore. Touche une forme ou appuie sur Suivant pour continuer.");}
+      });
+      zone.appendChild(fb);
+    });
+    document.getElementById("exercice-consigne").textContent="Trouve "+ex.nom+". Quatre grandes formes devant toi.";
+    dire("Trouve "+ex.nom+".");
+  });
+});
+document.getElementById("formes").addEventListener("click",function(e){
+  if(e.target.id==="formes")dire("Touche une forme ou appuie sur Suivant pour continuer.");
+});
+afficher(false);
+try{
+  var marque=localStorage.getItem("miroir-marque");
+  if(marque!==null&&CHAPITRES[parseInt(marque,10)])
+    document.getElementById("marque-info").textContent="Ton marque-page est au chapitre "+CHAPITRES[parseInt(marque,10)].n+" : "+CHAPITRES[parseInt(marque,10)].titre;
+}catch(e){}
+})();
 </script>
 <script src="vesper.js"></script>
 <script src="pwa.js"></script>
