@@ -50,6 +50,10 @@
   .retours{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:10px 0}
   .retours a{font-weight:bold;background:var(--bleute);color:var(--encre);border:3px solid var(--encre);border-radius:16px;padding:14px 18px;min-height:64px;display:inline-flex;align-items:center;text-decoration:none}
   body.contraste .retours a{background:#000;color:#ffe600;border-color:#ffe600}
+  #btn-micro{min-height:110px;font-size:1.3em;background:var(--rose)}
+  body.contraste #btn-micro{background:#000;color:#ffe600;border-color:#ffe600}
+  #btn-micro.ecoute{border-width:8px;border-color:var(--or)}
+  .explication-choix{font-size:1.15em;font-weight:bold;text-align:center}
 </style>
 </head>
 <body>
@@ -63,6 +67,13 @@
 <main>
   <section class="carte" aria-labelledby="titre-modes">
     <h2 id="titre-modes">Choisis comment tu joues</h2>
+    <p class="explication-choix">Un : je vois, je ne lis pas encore.<br>
+    Deux : je vois un peu.<br>
+    Trois : j'écoute.<br>
+    C'est à toi maintenant, choisis ce que tu veux.<br>
+    Dis un, deux ou trois, ou touche un grand bouton.</p>
+    <button id="btn-micro" class="gros" aria-label="Dire mon choix à voix haute dans le micro : un, deux ou trois, ou une commande comme indice, suivant, décrire, coloriage. Le téléphone demandera l'autorisation du micro.">🎤 Dire mon choix</button>
+    <p id="statut-micro" aria-live="polite">Tu peux choisir à la voix : touche le bouton micro, puis dis un, deux ou trois. Le téléphone demandera l'autorisation du micro, un parent ou un accompagnateur peut aider. Le toucher marche toujours aussi.</p>
     <div class="modes" role="group" aria-label="Trois modes de jeu">
       <button class="mode-btn" id="mode1" aria-pressed="false" aria-label="Mode un : je vois, je ne sais pas encore lire. Tout en sons et en grandes formes.">
         <span class="picto" aria-hidden="true">👀👂</span>Je vois,<br>je ne lis pas encore
@@ -190,7 +201,7 @@
 <nav class="retours" aria-label="Retours dans le site Villa Notilus, en bas de page"><a href="index.html">← Portail Villa Notilus</a><a href="malvoyants.html">Version non-voyantes et malvoyantes</a></nav>
 
 <footer>
-  <p>© 2026 Villa Notilus · ™ Vesper · Prototype local, pas encore en ligne</p>
+  <p>© 2026 Villa Notilus · ™ Vesper · Maquette rattachée au site Villa Notilus</p>
 </footer>
 <script>
 "use strict";
@@ -210,10 +221,12 @@ function parler(texte){
 function arreterVoix(){ try{ window.speechSynthesis.cancel(); }catch(e){} }
 var NAVIGATION = "Bonjour, bienvenue. Je suis Vesper, ton guide pour la Villa Notilus. " +
   "Ici, on joue à chercher dans l'image de l'épisode un, La goutte qui ne tombait pas. " +
-  "Choisis comment tu joues. Mode un : je vois, je ne lis pas encore, tout en sons et en grandes formes. " +
-  "Mode deux : je vois un peu, image agrandie, trait épais, grandes lettres. " +
-  "Mode trois : j'écoute, sons d'abord, description détaillée, et jeu à deux possible avec une personne qui voit. " +
-  "Ensuite, écoute l'histoire, écoute la description, puis appuie sur Commencer.";
+  "Voici les trois possibilités. Un : je vois, je ne lis pas encore. " +
+  "Deux : je vois un peu. Trois : j'écoute. " +
+  "C'est à toi maintenant, choisis ce que tu veux. " +
+  "Dis un, deux ou trois, ou touche un grand bouton. " +
+  "Pour dire ton choix, touche le grand bouton micro, puis parle. " +
+  "Ensuite, écoute l'histoire, écoute la description, puis dis commencer, ou appuie sur Commencer.";
 var HISTOIRE = "La goutte qui ne tombait pas. Tout là-haut, dans le pays des Éthers de la création, " +
   "il y avait un petit îlot de nuage, doux comme de la nacre, bordé de coquillages clairs. " +
   "Au milieu brillait un bassin d'eau tranquille. Ce matin-là, les mains de Théo et de Mete se touchaient. " +
@@ -368,7 +381,7 @@ function repondre(valeur){
   }
 }
 btnCommencer.addEventListener("click", function(){
-  if(!mode){ dire("Choisis d'abord comment tu joues, en haut : mode un, mode deux, ou mode trois."); return; }
+  if(!mode){ dire("Choisis d'abord comment tu joues. C'est à toi maintenant, choisis ce que tu veux. Dis un, deux ou trois, ou touche un grand bouton."); return; }
   etape = 0; montrerEtape();
 });
 btnSuivant.addEventListener("click", function(){ etape++; montrerEtape(); });
@@ -408,6 +421,114 @@ document.addEventListener("keydown", function premierTouche(){
   if(voixPrete) return; voixPrete = true;
   parler(NAVIGATION);
   document.removeEventListener("keydown", premierTouche);
+});
+/* Choix oral : dire un, deux ou trois, et commandes simples du jeu.
+   Le toucher reste toujours en secours, rien n'est retiré. */
+var btnMicro = document.getElementById("btn-micro");
+var elMicro = document.getElementById("statut-micro");
+function sansAccents(t){
+  return t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+    .replace(/['’]/g, " ").replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim();
+}
+function confirmerMode(n){
+  var noms = {1:"le un : je vois, je ne lis pas encore", 2:"le deux : je vois un peu", 3:"le trois : j'écoute"};
+  elMicro.textContent = "Tu as choisi " + noms[n] + ".";
+  dire("Tu as choisi " + noms[n] + ".");
+  setTimeout(function(){ choisirMode(n); }, 1800);
+}
+function commandeVocale(brut){
+  var t = " " + sansAccents(brut) + " ";
+  if(/ je vois un peu | vois un peu /.test(t)) return confirmerMode(2);
+  if(/ je ne lis pas | ne lis pas encore | je vois je ne lis /.test(t)) return confirmerMode(1);
+  if(/ j ecoute | mode ecoute /.test(t)) return confirmerMode(3);
+  if(/ (un|1|premier|premiere) /.test(t)) return confirmerMode(1);
+  if(/ (deux|2|deuxieme) /.test(t)) return confirmerMode(2);
+  if(/ (trois|3|troisieme) /.test(t)) return confirmerMode(3);
+  if(/ (decrire|decris|description) /.test(t)){
+    elMicro.textContent = "Tu as dit : décrire l'image."; parler(DESCRIPTION); return;
+  }
+  if(/ (histoire|ecouter|ecoute) /.test(t)){
+    elMicro.textContent = "Tu as dit : écouter l'histoire."; parler(HISTOIRE); return;
+  }
+  if(/ commencer|commence|rejouer /.test(t)){
+    elMicro.textContent = "Tu as dit : commencer."; btnCommencer.click(); return;
+  }
+  if(/ indice|aide /.test(t)){
+    elMicro.textContent = "Tu as dit : indice.";
+    if(etape >= 0) btnIndice.click();
+    else dire("Commence d'abord le jeu, puis dis indice.");
+    return;
+  }
+  if(/ suivant|suivante|continue|continuer /.test(t)){
+    elMicro.textContent = "Tu as dit : suivant.";
+    if(!btnSuivant.classList.contains("cache")) btnSuivant.click();
+    else dire("Touche une forme ou appuie sur Suivant pour continuer.");
+    return;
+  }
+  if(/ coloriage|colorier|colorie /.test(t)){
+    elMicro.textContent = "Tu as dit : coloriage.";
+    document.getElementById("btn-coloriage").click(); return;
+  }
+  if(/ plus grand|agrandir|agrandis /.test(t)){
+    elMicro.textContent = "Tu as dit : plus grand.";
+    document.getElementById("btn-plus-grand").click(); return;
+  }
+  if(/ contraste /.test(t)){
+    elMicro.textContent = "Tu as dit : contraste.";
+    document.getElementById("btn-contraste").click(); return;
+  }
+  if(/ navigation|modes|choisir|choix /.test(t)){ parler(NAVIGATION); return; }
+  elMicro.textContent = "Je n'ai pas bien compris. Dis un, deux ou trois, ou touche un grand bouton.";
+  dire("Je n'ai pas bien compris. Dis un, deux ou trois, ou touche un grand bouton.");
+}
+btnMicro.addEventListener("click", function(){
+  var Reconnaissance = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if(!Reconnaissance){
+    elMicro.textContent = "Ce navigateur ne sait pas écouter le micro. Tu peux toucher les grands boutons, ou utiliser ton lecteur d'écran.";
+    dire("Ce navigateur ne sait pas écouter le micro. Touche un grand bouton, ou utilise ton lecteur d'écran. C'est à toi, choisis ce que tu veux : un, deux ou trois, au toucher.");
+    return;
+  }
+  arreterVoix();
+  var reco = new Reconnaissance();
+  reco.lang = "fr-FR";
+  reco.interimResults = false;
+  reco.maxAlternatives = 3;
+  var entendu = false;
+  reco.onstart = function(){
+    btnMicro.classList.add("ecoute");
+    btnMicro.textContent = "🎤 Je t'écoute… dis un, deux ou trois";
+    elMicro.textContent = "Je t'écoute… dis un, deux ou trois. Tu peux aussi dire : histoire, commencer, indice, suivant, décrire, coloriage.";
+  };
+  reco.onresult = function(ev){
+    entendu = true;
+    var dit = ev.results[0][0].transcript;
+    elMicro.textContent = "J'ai entendu : « " + dit + " »";
+    commandeVocale(dit);
+  };
+  reco.onerror = function(ev){
+    if(ev.error === "not-allowed" || ev.error === "service-not-allowed"){
+      elMicro.textContent = "Le micro n'est pas autorisé. Un parent ou un accompagnateur peut l'autoriser dans le téléphone. En attendant, touche un grand bouton.";
+      dire("Le micro n'est pas autorisé. Un parent ou un accompagnateur peut l'autoriser. En attendant, touche un grand bouton : un, deux ou trois.");
+    }else if(ev.error === "no-speech"){
+      elMicro.textContent = "Je n'ai rien entendu. Touche le bouton micro et dis un, deux ou trois, ou touche un grand bouton.";
+      dire("Je n'ai rien entendu. Dis un, deux ou trois, ou touche un grand bouton.");
+    }else{
+      elMicro.textContent = "Je n'ai pas bien compris. Dis un, deux ou trois, ou touche un grand bouton.";
+      dire("Je n'ai pas bien compris. Dis un, deux ou trois, ou touche un grand bouton.");
+    }
+  };
+  reco.onend = function(){
+    btnMicro.classList.remove("ecoute");
+    btnMicro.textContent = "🎤 Dire mon choix";
+    if(!entendu && elMicro.textContent.indexOf("Je t'écoute") === 0){
+      elMicro.textContent = "Je n'ai rien entendu. Touche le bouton micro et dis un, deux ou trois, ou touche un grand bouton.";
+    }
+  };
+  try{ reco.start(); }
+  catch(e){
+    elMicro.textContent = "Le micro ne démarre pas. Touche un grand bouton : un, deux ou trois.";
+    dire("Le micro ne démarre pas. Touche un grand bouton : un, deux ou trois.");
+  }
 });
 </script>
 </body>
