@@ -79,6 +79,23 @@ body:not(.contraste) .ciel span,body:not(.contraste) .code-couleurs span{color:#
 body.contraste .menu-bas,body.contraste .menu-bas-fixe,body.contraste .bandeau{background:#000!important}
 body.contraste .menu-bas a,body.contraste .menu-bas-fixe a,body.contraste .bandeau a{background:#000!important;color:#ffe600!important;border-color:#ffe600!important}
 </style>
+
+<style id="boutons-enlumines-27dec">
+/* Nathalie 27 dec 21h26 : boutons portant une illustration, comme les livres enlumines.
+   Miniature du stock dans un medaillon dore en ogive, lettrine, typo noire, deux par ligne. */
+.cases-couleurs .case,.jours button,.retours a,.retours button,.retours-lisible a,.retours-lisible button,.actions a,.actions button,.liens-fiches a{
+  border:2px solid #b08440!important;border-bottom:5px solid #8a5a2b!important;border-radius:20px 20px 20px 6px!important;
+  box-shadow:inset 0 0 0 2px #fff8ec,inset 0 0 0 4px rgba(176,132,64,.55),0 3px 9px rgba(101,74,32,.16)!important;
+  color:#111!important;text-align:left!important;justify-content:flex-start!important;gap:10px!important}
+.cases-couleurs .case{min-height:74px!important;padding:8px 10px!important}
+.jours button,.retours a,.retours button,.retours-lisible a,.retours-lisible button,.actions a,.actions button{min-height:64px!important;padding:7px 10px!important}
+img.enluminure{width:48px;height:48px;flex:0 0 48px;object-fit:cover;border:2px solid #b08440;border-radius:24px 24px 8px 8px;box-shadow:0 0 0 2px #fff8ec,0 0 0 3px rgba(176,132,64,.7);background:#fff8ec}
+.liens-fiches a img.enluminure{width:34px;height:34px;flex-basis:34px}
+.lettrine{font-family:Georgia,'Times New Roman',serif;font-size:1.45em;line-height:1;color:#8a5a2b;text-shadow:1px 1px 0 #ffe3a3}
+body.contraste img.enluminure{border-color:#ffe600;box-shadow:none}
+body.contraste .lettrine{color:#ffe600;text-shadow:none}
+@media(max-width:480px){img.enluminure{width:42px;height:42px;flex-basis:42px}.cases-couleurs .case{font-size:14.5px!important}}
+</style>
 </head>
 <body><nav class="retours-lisible" aria-label="Retours"><button type="button" onclick="if(history.length>1){history.back()}else{location.href='index.html'}">⬅️ Page d’avant</button><a class="maison" href="index.html">🏠 Homepage Villa Notilus</a></nav>
 <header>
@@ -164,5 +181,62 @@ document.querySelectorAll('[data-retour-avant]').forEach(function(b){b.addEventL
 afficher(0);
 </script>
 <nav class="retours-lisible" aria-label="Retours"><button type="button" onclick="if(history.length>1){history.back()}else{location.href='index.html'}">⬅️ Page d’avant</button><a class="maison" href="index.html">🏠 Homepage Villa Notilus</a></nav>
+
+<script id="boutons-enlumines-js">
+(function(){
+var stock=[
+[/avant|retour/i,'images/vesper-voyage.jpg'],
+[/homepage|maison|accueil|portail/i,'images/accueil.jpg'],
+[/alphabet|lettre/i,'images/vesper-ecole.jpg'],
+[/prénom|prenom|écrire|ecrire/i,'images/vesper-cartable.jpg'],
+[/compter|nombre/i,'images/vesper-bulles.jpg'],
+[/dessine|dessin|crayon/i,'images/vesper-arbre.jpg'],
+[/musique|chanter|écouter la musique/i,'images/vesper-musique.jpg'],
+[/horoscope|signe/i,'images/vesper-etoiles.jpg'],
+[/renseignement/i,'images/vesper-barque.jpg'],
+[/épisode|episode|odyssée|histoire|livre|fiches/i,'images/vesper-livre.jpg'],
+[/jeu|retrouve|noël|noel/i,'images/vesper-noel.jpg'],
+[/recette|cuisine|plat/i,'images/vesper-cuisine.jpg'],
+[/planter|jardin/i,'images/vesper-jardinier.jpg'],
+[/1er janvier|nouvel/i,'images/vesper-nouvelan.jpg'],
+[/31 décembre/i,'images/vesper-noel.jpg'],
+[/dimanche|soleil|jour/i,'images/vesper-soleil.jpg'],
+[/lundi|lune|pas encore|non/i,'images/vesper-lune.jpg'],
+[/oui/i,'images/vesper-soleil.jpg'],
+[/voir en grand|loupe/i,'images/vesper-etoiles.jpg'],
+[/fermer/i,'images/vesper-lit.jpg'],
+[/éphéméride|ephemeride|almanach|calendrier/i,'images/vesper-soleil.jpg'],
+[/écouter|ecouter|malvoyant|voix/i,'images/vesper-vole.jpg']
+];
+function imagePour(el){
+ var t=(el.textContent||'')+' '+(el.getAttribute('href')||'');
+ for(var i=0;i<stock.length;i++){if(stock[i][0].test(t))return stock[i][1];}
+ return 'images/vesper-etoiles.jpg';
+}
+function enluminer(){
+ var cibles=document.querySelectorAll('.cases-couleurs .case,.jours button,.retours a,.retours button,.retours-lisible a,.retours-lisible button,.actions a,.actions button,.liens-fiches a');
+ cibles.forEach(function(el){
+  if(el.querySelector('img.enluminure'))return;
+  var img=document.createElement('img');
+  img.className='enluminure';img.src=imagePour(el);img.alt='';img.setAttribute('aria-hidden','true');img.loading='lazy';
+  el.insertBefore(img,el.firstChild);
+  if(el.classList.contains('case')){
+   for(var n=0;n<el.childNodes.length;n++){
+    var noeud=el.childNodes[n];
+    if(noeud.nodeType===3&&noeud.textContent.trim()){
+     var texte=noeud.textContent.replace(/^\s*[\p{Extended_Pictographic}\uFE0F\u200D]+\s*/u,'');
+     var m=texte.match(/^(\s*)(\S)([\s\S]*)$/);
+     if(m){var s=document.createElement('span');s.className='lettrine';s.textContent=m[2];
+      var w=document.createElement('span');w.appendChild(s);w.appendChild(document.createTextNode(m[3]));
+      el.replaceChild(w,noeud);}
+     break;
+    }
+   }
+  }
+ });
+}
+if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',enluminer);}else{enluminer();}
+})();
+</script>
 </body>
 </html>
