@@ -88,15 +88,10 @@ Touche-le, ou dis son numéro.</p>
 <button class="petit" id="btn-contraste" type="button">🌗 Contraste renforcé</button>
 <label for="taille"><strong>Taille des lettres</strong></label>
 <input id="taille" type="range" min="100" max="150" value="100" aria-label="Taille des lettres">
+<p id="reglage-etat" aria-live="polite" style="font-weight:bold;margin:6px 0 0"></p>
 </div>
-<p class="legende">
-<span style="color:#1d6fb8">👂 bleu, écouter, eau fraîche</span>
-<span style="color:#b97e10">⭐ doré, jouer, chaleur du soleil</span>
-<span style="color:#6b4fa1">📖 violet, histoire, rêve du soir</span>
-<span style="color:#c94f7c">🐚 nacre, retour, coquillage doux</span>
-</p>
-<p>Vesper change de tenue selon les jours : petit bonnet, écharpe, casquette,
-couronne de fleurs… Aujourd'hui, c'est le Père Noël qu'il faut retrouver.</p>
+
+
 </section>
 
 <nav class="retours" aria-label="Retours">
@@ -261,13 +256,9 @@ document.getElementById("btn-micro").onclick=()=>{
   r.onend=()=>{btn.textContent="🎤 Dire le numéro";};
   try{r.start();}catch(e){btn.textContent="🎤 Dire le numéro";}
 };
-document.getElementById("btn-grand").onclick=()=>{
-  const r=document.getElementById("taille");r.value=Math.min(150,Number(r.value)+15);appliquerTaille();
-};
-document.getElementById("btn-contraste").onclick=()=>document.body.classList.toggle("contraste");
-function appliquerTaille(){
-  document.documentElement.style.setProperty("--scale",document.getElementById("taille").value/100);
-}
+document.getElementById("btn-grand").onclick=()=>{const r=document.getElementById("taille");const avant=Number(r.value);r.value=Math.min(150,avant+15);appliquerTaille();document.getElementById("reglage-etat").textContent=avant>=150?"C'est déjà le plus grand : lettres à 150 %.":"Lettres plus grandes : "+r.value+" %.";};
+document.getElementById("btn-contraste").onclick=e=>{const actif=document.body.classList.toggle("contraste");e.currentTarget.setAttribute("aria-pressed",actif?"true":"false");document.getElementById("reglage-etat").textContent=actif?"Contraste renforcé : noir et jaune.":"Contraste doux : nacre.";};
+function appliquerTaille(){const v=document.getElementById("taille").value;document.documentElement.style.setProperty("--scale",v/100);const e=document.getElementById("reglage-etat");if(e)e.textContent="Taille des lettres : "+v+" %.";}
 document.getElementById("taille").oninput=appliquerTaille;
 nouvellePlanche();
 </script>
