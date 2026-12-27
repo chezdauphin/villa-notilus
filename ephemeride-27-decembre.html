@@ -29,6 +29,14 @@ button:focus-visible,a:focus-visible{outline:3px solid #d9a441;outline-offset:4p
 .personnage .qui{display:block;font-size:15px;font-weight:normal;font-style:italic;color:#24304d;font-weight:700}
 .personnage.parle{color:#9a6a12;background:#ffe9b8}.personnage:hover,.personnage:focus-visible{background:#ffd76a;color:#7a4a00}.consigne{text-align:center;line-height:1.35;font-weight:800;margin:6px auto}
 footer{position:fixed;left:0;right:0;bottom:0;text-align:center;font-size:14px;color:#24304d;font-weight:700;padding:10px;background:linear-gradient(180deg,transparent,#fdf8ec 40%)}
+</style><style id="audit-27dec-desktop">
+/* Navigation : gras couleur, sans soulignement. Vocabulaire .mot-gras gardé à part, en gras cliquable. */
+nav a,.rubriques a,.liens-jour a,.retours a{text-decoration:none!important;font-weight:800}
+.mot-gras{font-weight:bold!important;cursor:pointer}
+@media (min-width:1024px){
+ nav a,.rubriques a,.liens-jour a,.retours a,.menu-bas a,.menu-bas-fixe a{font-size:14px!important;min-height:38px!important;padding:6px 12px!important}
+ button:not(.mot-gras){font-size:15px!important}
+}
 </style></head><body><main>
 <p class="retours"><a href="index.html">🐚 Portail Villa Notilus</a></p>
 <div class="personnages" role="group" aria-label="Spiréon, Luméria et Pèlerine, touche un personnage pour l'entendre parler">
