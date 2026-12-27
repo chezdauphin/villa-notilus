@@ -55,7 +55,15 @@
   #btn-micro.ecoute{border-width:8px;border-color:var(--or)}
   .explication-choix{font-size:1.15em;font-weight:bold;text-align:center}
 </style>
-</head>
+<style id="audit-27dec-desktop">
+/* Navigation : gras couleur, sans soulignement. Vocabulaire .mot-gras gardé à part, en gras cliquable. */
+nav a,.rubriques a,.liens-jour a,.retours a{text-decoration:none!important;font-weight:800}
+.mot-gras{font-weight:bold!important;cursor:pointer}
+@media (min-width:1024px){
+ nav a,.rubriques a,.liens-jour a,.retours a,.menu-bas a,.menu-bas-fixe a{font-size:14px!important;min-height:38px!important;padding:6px 12px!important}
+ button:not(.mot-gras){font-size:15px!important}
+}
+</style></head>
 <body>
 <header>
 <nav class="retours" aria-label="Retours : accueil et page d'avant"><a href="index.html" aria-label="Retour à la page d'accueil, le portail Villa Notilus">🏠 Accueil, portail Villa Notilus</a><button type="button" class="retour-grand" data-retour-avant aria-label="Retour à la page d'avant">⬅️ Page d'avant</button><a href="malvoyants.html">Version non-voyantes et malvoyantes</a></nav>
