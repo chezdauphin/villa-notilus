@@ -602,5 +602,47 @@ body{padding-bottom:calc(150px + env(safe-area-inset-bottom,0px))!important}
 .fleche-suite .fleche{font-size:26px;line-height:1;animation:fleche-descend 1.8s ease-in-out infinite}
 @keyframes fleche-descend{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
 </style>
+
+<style id="enluminures-completes-css">
+img.enluminure-complete{width:30px;height:30px;border-radius:50%;object-fit:cover;vertical-align:middle;margin-right:7px;border:2px solid #b08440;flex:none}
+.horoscope-depart h2::before{content:"🦉⭐ "}
+.nav-bas-vesper a img.enluminure-complete{width:24px;height:24px;margin-right:4px}
+#etat-jingle{font-weight:700;color:#111;min-height:24px}
+</style>
+<script id="enluminures-completes-js">
+(function(){
+if(window.__enluminuresCompletes)return;window.__enluminuresCompletes=true;
+var STOCK=[[/horoscope|signe/i,'images/vesper-etoiles.jpg'],[/musique|jingle|chanter/i,'images/vesper-musique.jpg'],[/noël|noel/i,'images/vesper-noel.jpg'],[/alphabet|lettre|école/i,'images/vesper-ecole.jpg'],[/prénom|prenom|écrire|cartable/i,'images/vesper-cartable.jpg'],[/compter|nombre|bulle/i,'images/vesper-bulles.jpg'],[/dessine|dessin|arbre/i,'images/vesper-arbre.jpg'],[/recette|cuisine|plat|gâteau/i,'images/vesper-cuisine.jpg'],[/planter|jardin|graine/i,'images/vesper-jardinier.jpg'],[/épisode|episode|histoire|livre|fiche|almanach|éphéméride/i,'images/vesper-livre.jpg'],[/homepage|maison|accueil|portail/i,'images/vesper-vole.jpg'],[/avant|retour/i,'images/vesper-voyage.jpg'],[/écouter|oreille|voix/i,'images/vesper-lune.jpg'],[/jeu|retrouve|chercher/i,'images/vesper-camarades.jpg'],[/renseignement|barque|bateau/i,'images/vesper-barque.jpg'],[/soleil|jour/i,'images/vesper-soleil.jpg'],[/lune|nuit/i,'images/vesper-lune.jpg'],[/plage|mer|coquillage/i,'images/vesper-plage.jpg'],[/danse/i,'images/vesper-danse.jpg'],[/neige|hiver/i,'images/vesper-neige.jpg'],[/pluie/i,'images/vesper-pluie.jpg']];
+function imagePour(el){var t=(el.textContent||'')+' '+(el.getAttribute('aria-label')||'');
+ for(var i=0;i<STOCK.length;i++)if(STOCK[i][0].test(t))return STOCK[i][1];
+ return 'images/vesper-soleil.jpg';}
+function enluminer(racine){
+ (racine||document).querySelectorAll('.nav-bas-vesper a,.case,.ouvrir,.btn-loupe,.btn-ecouter,.fiche-liste button,.fiche-filtres button,.chips button,.grille button,.signes button,.jours button,button[data-jour],.musique-noel button,.horoscope-depart a,.fleche-suite a').forEach(function(el){
+  if(el.querySelector('img.enluminure,img.enluminure-complete'))return;
+  var img=document.createElement('img');img.className='enluminure-complete';img.src=imagePour(el);img.alt='';img.setAttribute('aria-hidden','true');img.loading='lazy';
+  el.insertBefore(img,el.firstChild);
+ });
+}
+enluminer(document);
+try{new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType===1)enluminer(n.parentElement||document);});});}).observe(document.body,{childList:true,subtree:true});}catch(e){}
+/* Jingle Bells : audio reel integre, jamais automatique, pause et arreter, etat ecrit */
+var j=document.getElementById('jingle');
+if(j){
+ var sec=j.closest('.musique-noel')||j.parentElement;
+ var etat=document.getElementById('etat-jingle');
+ if(!etat){etat=document.createElement('p');etat.id='etat-jingle';etat.setAttribute('aria-live','polite');sec.appendChild(etat);}
+ j.addEventListener('playing',function(){etat.textContent='🎄 Jingle Bells joue, en boîte à musique. Pause et Arrêter sont là.';});
+ j.addEventListener('pause',function(){if(j.currentTime>0&&!j.ended)etat.textContent='⏸️ Jingle Bells en pause. Touche Écouter pour continuer.';});
+ j.addEventListener('ended',function(){etat.textContent='🎄 Jingle Bells est fini. Touche Écouter pour le réentendre.';});
+ j.addEventListener('error',function(){etat.textContent='La musique ne démarre pas. Monte le son du téléphone et touche encore Écouter Jingle Bells.';},true);
+ sec.querySelectorAll('button').forEach(function(b){
+  b.addEventListener('click',function(){
+   var t=b.textContent||'';
+   if(/Écouter Jingle/.test(t)){var p=j.play();if(p&&p.catch)p.catch(function(){etat.textContent='La musique ne démarre pas. Monte le son du téléphone et touche encore Écouter Jingle Bells.';});}
+  });
+ });
+}
+})();
+</script>
 </body>
 </html>
