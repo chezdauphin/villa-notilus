@@ -124,8 +124,40 @@ main p{max-width:62ch;margin-left:auto;margin-right:auto}
 body.contraste main h2{background:#000!important;color:#ffe600!important;border-color:#ffe600!important}
 body.contraste main>section,body.contraste main>article{background:#000!important}
 </style>
+<style id="lisible-noir-27dec-21h18">
+/* Nathalie 27 dec 21h18 : typo noire sur fonds clairs, aucun blanc sur clair,
+   navigation simple esprit ancienne version, boutons alignes deux par ligne. */
+body:not(.contraste){background:linear-gradient(180deg,#fffaf0,#fdf3e3 45%,#eef6ff)!important;color:#111!important}
+body:not(.contraste) .etoiles{display:none!important}
+body:not(.contraste) main,body:not(.contraste) header,body:not(.contraste) section,body:not(.contraste) article,body:not(.contraste) .carte,body:not(.contraste) .carte-jour,body:not(.contraste) dialog{color:#111!important}
+body:not(.contraste) h1,body:not(.contraste) h2,body:not(.contraste) h3,body:not(.contraste) h4,body:not(.contraste) p,body:not(.contraste) li,body:not(.contraste) figcaption,body:not(.contraste) summary,body:not(.contraste) label,body:not(.contraste) td,body:not(.contraste) th,body:not(.contraste) .phrase,body:not(.contraste) .sous,body:not(.contraste) .date-jour,body:not(.contraste) .sur-titre{color:#111!important;text-shadow:none!important}
+body:not(.contraste) main a,body:not(.contraste) header a,body:not(.contraste) nav a,body:not(.contraste) footer a,body:not(.contraste) .pied-notilus a{color:#111!important;font-weight:800;text-shadow:none!important}
+body:not(.contraste) button,body:not(.contraste) .bouton,body:not(.contraste) .btn-loupe,body:not(.contraste) .ecouter,body:not(.contraste) .micro,body:not(.contraste) .entrer{color:#111!important;text-shadow:none!important}
+body:not(.contraste) .btn-loupe,body:not(.contraste) .ecouter{background:#cfe8ff!important;border-color:#111!important}
+body:not(.contraste) .micro{background:#ffd6e7!important;border-color:#111!important}
+body:not(.contraste) .bandeau,body:not(.contraste) header.bandeau,body:not(.contraste) .bandeau-notilus{background:#fff8ec!important;border-bottom:2px solid #b08440!important;backdrop-filter:none!important}
+body:not(.contraste) .bandeau a,body:not(.contraste) .bandeau-notilus a,body:not(.contraste) .bandeau .nom{color:#111!important;text-shadow:none!important}
+body:not(.contraste) .menu-bas,body:not(.contraste) .menu-bas-fixe{background:#fff8ec!important;border-top:2px solid #b08440!important;backdrop-filter:none!important;box-shadow:0 -4px 14px rgba(0,0,0,.18)!important}
+body:not(.contraste) .menu-bas a,body:not(.contraste) .menu-bas-fixe a{background:#fff!important;color:#111!important;border:1.5px solid #b08440!important;text-shadow:none!important;box-shadow:none!important}
+body:not(.contraste) .menu-bas a.actif,body:not(.contraste) .menu-bas-fixe a.actif,body:not(.contraste) .menu-bas a[aria-current="page"],body:not(.contraste) .menu-bas-fixe a[aria-current="page"]{background:#ffd76a!important;color:#111!important;border-color:#111!important}
+body:not(.contraste) footer,body:not(.contraste) .pied,body:not(.contraste) .pied-notilus,body:not(.contraste) .adresse-etoiles{background:#fff!important;color:#111!important;opacity:1!important}
+body:not(.contraste) dialog,body:not(.contraste) #popup-definition>div{background:#fffaf0!important;color:#111!important}
+body:not(.contraste) #popup-mot,body:not(.contraste) #popup-texte{color:#111!important}
+body:not(.contraste) .fiche-filtres button[aria-pressed="true"],body:not(.contraste) .signes button[aria-pressed="true"]{background:#ffd76a!important;color:#111!important;border-color:#111!important}
+body:not(.contraste) .histoire,body:not(.contraste) .ecoute{background:#e2d4ff!important;color:#111!important;border-color:#111!important}
+body:not(.contraste) .ciel span,body:not(.contraste) .code-couleurs span{color:#111!important}
+/* Boutons alignes les uns a cote des autres, deux par ligne (tres tres bien, a garder) */
+.retours,.actions,.liens-jour,.rubriques-boutons{display:grid!important;grid-template-columns:1fr 1fr!important;gap:10px!important;max-width:760px;margin:14px auto!important;padding:0 10px;list-style:none}
+.retours a,.retours button,.actions a,.actions button{display:flex!important;align-items:center;justify-content:center;text-align:center;min-height:50px;padding:10px 8px;border-radius:999px;border:1.5px solid #b08440;border-bottom:4px solid #8a5a2b;background:#fffaf0;color:#111!important;font:inherit;font-weight:900;font-size:15px;text-decoration:none;cursor:pointer}
+.retours-lisible{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:760px;margin:14px auto;padding:0 10px}
+.retours-lisible a,.retours-lisible button{display:flex;align-items:center;justify-content:center;text-align:center;min-height:50px;padding:10px 8px;border-radius:999px;border:1.5px solid #111;border-bottom:4px solid #8a5a2b;background:#ffd76a;color:#111!important;font:inherit;font-weight:900;font-size:15px;text-decoration:none;cursor:pointer}
+.retours-lisible .maison{background:#cfe8ff}
+@media(max-width:760px){.cases-couleurs{grid-template-columns:1fr 1fr!important}}
+body.contraste .menu-bas,body.contraste .menu-bas-fixe,body.contraste .bandeau{background:#000!important}
+body.contraste .menu-bas a,body.contraste .menu-bas-fixe a,body.contraste .bandeau a{background:#000!important;color:#ffe600!important;border-color:#ffe600!important}
+</style>
 </head>
-<body>
+<body><nav class="retours-lisible" aria-label="Retours"><button type="button" onclick="if(history.length>1){history.back()}else{location.href='index.html'}">⬅️ Page d’avant</button><a class="maison" href="index.html">🏠 Homepage Villa Notilus</a></nav>
 <header>
 <nav class="retours" aria-label="Retours : accueil et page d'avant"><a href="index.html" aria-label="Retour à la page d'accueil, le portail Villa Notilus">🏠 Accueil, portail Villa Notilus</a><button type="button" class="retour-grand" data-retour-avant aria-label="Retour à la page d'avant">⬅️ Page d'avant</button><a href="malvoyants.html">Version non-voyantes et malvoyantes</a><a href="dessine-avec-ta-voix.html">🎤 Dessine avec ta voix</a></nav>
   <h1>Villa Notilus<br>La goutte qui ne tombait pas</h1>
@@ -611,5 +643,6 @@ btnMicro.addEventListener("click", function(){
   }
 });
 </script>
+<nav class="retours-lisible" aria-label="Retours"><button type="button" onclick="if(history.length>1){history.back()}else{location.href='index.html'}">⬅️ Page d’avant</button><a class="maison" href="index.html">🏠 Homepage Villa Notilus</a></nav>
 </body>
 </html>
