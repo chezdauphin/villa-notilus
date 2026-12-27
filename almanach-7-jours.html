@@ -96,6 +96,18 @@ body.contraste img.enluminure{border-color:#ffe600;box-shadow:none}
 body.contraste .lettrine{color:#ffe600;text-shadow:none}
 @media(max-width:480px){img.enluminure{width:42px;height:42px;flex-basis:42px}.cases-couleurs .case{font-size:14.5px!important}}
 </style>
+<style id="aere-27dec-21h49">
+/* Plus aere, aucun chevauchement, icones enluminees gardees, typo noire */
+.cases-couleurs,.jours,.retours,.retours-lisible,.actions,.liens-fiches{gap:18px!important}
+.carte,.case,section,article{margin-bottom:22px!important}
+.carte{padding:24px 22px!important;line-height:1.7!important}
+.cases-couleurs .case,.jours button,.retours a,.retours button,.retours-lisible a,.retours-lisible button,.actions a,.actions button{min-height:64px!important;padding:14px 16px!important;line-height:1.35!important;position:relative!important;overflow:visible!important}
+img.enluminure{display:block!important;flex:0 0 48px!important}
+p,li{line-height:1.7!important}
+h2,h3{line-height:1.3!important;margin-top:26px!important;margin-bottom:14px!important}
+img.stock,img.illustration-noel{display:block;width:100%;height:auto;border-radius:18px;margin:18px 0 24px}
+@media(max-width:620px){.cases-couleurs,.jours,.retours,.retours-lisible,.actions{gap:14px!important}.carte{padding:20px 18px!important}}
+</style>
 </head>
 <body><nav class="retours-lisible" aria-label="Retours"><button type="button" onclick="if(history.length>1){history.back()}else{location.href='index.html'}">⬅️ Page d’avant</button><a class="maison" href="index.html">🏠 Homepage Villa Notilus</a></nav>
 <header>
@@ -109,7 +121,7 @@ body.contraste .lettrine{color:#ffe600;text-shadow:none}
 <a href="index.html">🏠 Homepage Villa Notilus</a>
 </nav>
 <div class="scene">
-<img src="images/episode-01.jpg" alt="Mete, cheveux noirs en pics et t-shirt noir, et Théo, cheveux bruns ondulés, casquette d’aviateur marron et gilet marron, devant la Villa Notilus au pays des Éthers, avec la renarde blanche, Lueur, le grand albatros et leurs amis">
+<img class="illustration-noel" src="images/ephemeride-noel-montagnes.jpg" alt="Montagnes enneigées dans le ciel de Noël, Vesper le petit hibou à plumes, Mete et Théo regardent la Villa Notilus illuminée">
 <p class="legende">Théo et Mete tiennent le cristal de pluie, leurs mains se touchent, Lueur la goutte veille.</p>
 </div>
 <nav class="jours" aria-label="Choisir un jour, du 27 décembre au 2 janvier">
@@ -186,7 +198,7 @@ afficher(0);
 (function(){
 var stock=[
 [/avant|retour/i,'images/vesper-voyage.jpg'],
-[/homepage|maison|accueil|portail/i,'images/accueil.jpg'],
+[/homepage|maison|accueil|portail/i,'images/vesper-vole.jpg'],
 [/alphabet|lettre/i,'images/vesper-ecole.jpg'],
 [/prénom|prenom|écrire|ecrire/i,'images/vesper-cartable.jpg'],
 [/compter|nombre/i,'images/vesper-bulles.jpg'],
@@ -205,7 +217,7 @@ var stock=[
 [/oui/i,'images/vesper-soleil.jpg'],
 [/voir en grand|loupe/i,'images/vesper-etoiles.jpg'],
 [/fermer/i,'images/vesper-lit.jpg'],
-[/éphéméride|ephemeride|almanach|calendrier/i,'images/vesper-soleil.jpg'],
+[/éphéméride|ephemeride|almanach|calendrier/i,'images/ephemeride-noel-montagnes.jpg'],
 [/écouter|ecouter|malvoyant|voix/i,'images/vesper-vole.jpg']
 ];
 function imagePour(el){
