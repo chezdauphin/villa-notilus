@@ -99,14 +99,9 @@ body.tres-grand .horoscope button{font-size:17px!important}
 <main id="contenu" role="main" aria-label="Version miroir à écouter">
 <h1>⭐ Villa Notilus à écouter</h1>
 <img class="heros" src="images/accueil.jpg" alt="Théo, cheveux bruns ondulés et casquette d'aviateur marron, et Mete, cheveux noirs en pics et lunettes bleues, devant la Villa Notilus, maison de coquillages et de perles, avec Vesper et la renarde blanche aux trois queues de feu.">
-<p class="legende">Théo et Mete te guident, Vesper te parle. 🎄</p>
+
 <p>Bonjour, bienvenue. Je suis <strong>Vesper</strong>, ton guide pour la Villa Notilus. Touche le grand bouton bleu : je te dis comment naviguer.</p>
-<div class="code-couleurs" aria-label="Code des couleurs">
-<span style="background:#0b5fa5;color:#fff">👂 Bleu : écouter, eau fraîche</span>
-<span style="background:#ffd76a">⭐ Doré : jouer, chaleur du soleil</span>
-<span style="background:#7a4a9e;color:#fff">📖 Violet : histoire, rêve du soir</span>
-<span style="background:#fffaf0">🐚 Nacre : retour, coquillage doux</span>
-</div>
+
 <p>Chaque couleur a toujours un symbole, un mot et un son. Jamais la couleur toute seule.</p>
 <button id="ecouter-navigation" class="ecoute" type="button" aria-label="Écouter la navigation : Vesper explique tous les boutons de cette page"><span class="sym">👂</span> Écouter la navigation</button>
 <p><a class="gros jeu" href="proto-jeu-image-episode1.html" aria-label="Ouvrir le jeu : le jeu dans l'image, trois possibilités, chercher Lueur, le cristal de pluie et le grand albatros"><span class="sym">⭐</span> Jouer : le jeu dans l'image, en équipe</a></p>
@@ -122,12 +117,7 @@ body.tres-grand .horoscope button{font-size:17px!important}
 <span style="background:#ffd76a">🌞 Soleil : <span id="ciel-soleil">il éclaire le jour</span></span>
 <span style="background:#7a4a9e;color:#fff">🌙 Lune : <span id="ciel-lune">elle veille la nuit</span></span>
 </div>
-<div class="code-couleurs" aria-label="Couleurs et sensations de l'horoscope">
-<span style="background:#0b5fa5;color:#fff">👂 Bleu : écouter, eau fraîche</span>
-<span style="background:#ffd76a">⭐ Doré : jouer, chaleur du soleil</span>
-<span style="background:#7a4a9e;color:#fff">📖 Violet : histoire, rêve du soir</span>
-<span style="background:#fffaf0">🐚 Nacre : retour, coquillage doux</span>
-</div>
+
 <p>Choisis ton signe, ami des Éthers. Chaque couleur a toujours un symbole, un mot et un son.</p>
 <div class="signes" id="signes-horoscope" role="group" aria-label="Choisis ton signe, ami des Éthers"></div>
 <p id="horoscope-texte" role="status" aria-live="polite"></p>
@@ -242,7 +232,7 @@ function dire(texte,surligner){
   if(texte.indexOf("Trouve ")===0){ jouerAudio("question",texte); return; }
   try{lecteurNav.pause();}catch(e){}
   annonce.textContent=texte;
-  if(!("speechSynthesis" in window))return;
+  if(!("speechSynthesis" in window)||typeof SpeechSynthesisUtterance==="undefined"){annonce.textContent="La voix ne peut pas lire ici, le texte est sous tes yeux. Touche une forme ou appuie sur Suivant pour continuer.";return;}
   speechSynthesis.cancel();
   var phrases=texte.match(/[^.!?…]+[.!?…]+|[^.!?…]+$/g)||[texte];
   phrases.forEach(function(ph,i){
@@ -383,7 +373,7 @@ document.getElementById("btn-horoscope-arreter").addEventListener("click",functi
  document.getElementById("btn-horoscope-pause").innerHTML='<span class="sym">⏸</span> Pause';annonce.textContent="Horoscope arrêté. Touche un signe ou Écouter tout l'horoscope.";});
 document.getElementById("btn-horoscope-grand").addEventListener("click",function(){document.getElementById("btn-grand").click();this.setAttribute("aria-pressed",document.body.classList.contains("tres-grand")?"true":"false");});
 document.getElementById("btn-horoscope-contraste").addEventListener("click",function(){document.getElementById("btn-contraste").click();this.setAttribute("aria-pressed",document.body.classList.contains("contraste")?"true":"false");});
-document.getElementById("horoscope-taille").addEventListener("input",function(){document.getElementById("carte-horoscope-malvoyants").style.fontSize=this.value+"%";});
+document.getElementById("vitesse").addEventListener("change",function(){annonce.textContent="Vitesse de la voix : "+this.options[this.selectedIndex].text+".";}); document.getElementById("horoscope-taille").addEventListener("input",function(){document.getElementById("carte-horoscope-malvoyants").style.fontSize=this.value+"%";annonce.textContent="Taille des lettres de l'horoscope : "+this.value+" %.";});
 afficherHoro();
 
 afficher(false);
