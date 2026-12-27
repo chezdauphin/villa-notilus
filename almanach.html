@@ -358,7 +358,54 @@ nav a,.rubriques a,.liens-jour a,.retours a{text-decoration:none!important;font-
  nav a,.rubriques a,.liens-jour a,.retours a,.menu-bas a,.menu-bas-fixe a{font-size:14px!important;min-height:38px!important;padding:6px 12px!important}
  button:not(.mot-gras){font-size:15px!important}
 }
-</style></head>
+</style><style id="cartes-separees">
+/* Blocs séparés comme des cartes à jouer : petit espace régulier,
+   encadrement fin, plus soutenu en dessous. Fond nacre gardé. */
+main>section,main>article,main>.carte-jour,.centre>.carte,.milieu .carte,section.carte,div.carte,.activite-droite{
+  box-sizing:border-box;
+  margin-top:22px;margin-bottom:22px;
+  padding:20px 18px 22px;
+  background:linear-gradient(180deg,rgba(255,253,247,.90),rgba(253,243,227,.80));
+  border:1px solid rgba(176,132,64,.40);
+  border-bottom:4px solid rgba(176,132,64,.65);
+  border-radius:20px;
+  box-shadow:0 4px 14px rgba(101,74,32,.12),inset 0 1px 0 rgba(255,255,255,.9);
+}
+main>section:first-of-type,main>article:first-of-type{margin-top:18px}
+/* Pas de double carte quand un bloc est déjà dans un bloc */
+main>section section,main>section .carte,main>article section,.carte .carte{
+  margin-top:16px;margin-bottom:16px;
+  box-shadow:0 2px 8px rgba(101,74,32,.08);
+}
+/* Espaces réguliers entre actions différentes dans une carte */
+main>section>*+*,main>article>*+*,.carte>*+*,main>.carte-jour>*+*{margin-top:14px}
+main>section>h2:first-child,main>article>h2:first-child,.carte>h2:first-child,main>.carte-jour>h2:first-child{margin-top:0}
+/* La plage de dessin et la planche restent le centre, encadrées pareil */
+.plage,.planche{
+  box-sizing:border-box;
+  border:1px solid rgba(176,132,64,.40);
+  border-bottom:4px solid rgba(176,132,64,.65);
+  border-radius:20px;
+  box-shadow:0 4px 14px rgba(101,74,32,.12);
+}
+/* Téléphone : cartes pleine largeur utile, jamais de chevauchement */
+@media (max-width:760px){
+  main>section,main>article,main>.carte-jour,.centre>.carte,section.carte,div.carte{
+    margin-left:10px;margin-right:10px;padding:16px 14px 18px;border-radius:18px;
+  }
+}
+/* Écran rectangulaire : respiration, liens pas trop gros hors malvoyants */
+@media (min-width:1024px){
+  main>section,main>article,main>.carte-jour,.centre>.carte,section.carte,div.carte{
+    margin-top:26px;margin-bottom:26px;padding:24px 26px 26px;
+  }
+}
+/* Contraste renforcé : la carte suit, noir et jaune */
+body.contraste main>section,body.contraste main>article,body.contraste .carte,body.contraste .plage,body.contraste .planche{
+  background:#000!important;border-color:#ffe600!important;border-bottom-color:#ffe600!important;box-shadow:none!important;
+}
+</style>
+</head>
 <body><div class="bandeau-notilus"><span class="petite-etoile" aria-hidden="true">✦</span><a href="index.html" aria-label="Portail Villa Notilus">Villa Notilus</a><span class="petite-etoile" aria-hidden="true">✦</span><a class="btn-malvoyants" href="malvoyants.html" aria-label="Version malvoyants et non-voyants : écouter la Villa Notilus"><span aria-hidden="true">🎧</span> Écouter ✦</a></div><div class="coquillages-promenade" aria-hidden="true"><span>🐚</span><span>🫧</span><span>🐚</span></div>
 <header>
   <h1>L'Éphéméride de Vesper</h1>
