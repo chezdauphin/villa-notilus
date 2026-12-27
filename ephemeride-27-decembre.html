@@ -106,7 +106,7 @@ body.contraste main>section,body.contraste main>article{background:#000!importan
 .charte-almanach h2{margin:2px 0 0;font-family:Georgia,'Times New Roman',serif;font-size:clamp(34px,7vw,64px);line-height:1.02;letter-spacing:.02em;color:#2b3566;text-transform:uppercase}
 .charte-almanach .sous-charte{margin:6px 0 12px;font-family:Georgia,serif;font-style:italic;font-size:clamp(16px,2.6vw,22px);color:#5b3a1e}
 .charte-scene{position:relative;overflow:hidden;border:3px double #8a5a2b;border-radius:18px;background:radial-gradient(circle at 18% 22%,#ffe9a8 0 5%,transparent 16%),radial-gradient(circle at 82% 18%,#ffd6e8 0 4%,transparent 14%),linear-gradient(180deg,#27356f 0%,#5368b8 42%,#b9d7ef 72%,#fff1d6 100%);min-height:230px}
-.charte-scene svg{display:block;width:100%;height:auto;min-height:230px}
+.charte-scene img.stock{display:block;width:100%;height:min(105vw,580px);object-fit:cover;object-position:center 58%}.charte-legende{margin:8px 4px 0;font-family:Georgia,serif;font-size:16px;color:#5b3a1e}.charte-date{top:auto!important;bottom:12px;transform:translateX(-50%)!important;padding:8px 16px!important}
 .charte-date{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:linear-gradient(180deg,#fffaf0,#ffeec9);border:3px double #8a5a2b;border-radius:14px;padding:12px 18px;min-width:min(62vw,300px);box-shadow:0 8px 22px rgba(0,0,0,.28);color:#2b3566;font-family:Georgia,serif}
 .charte-date strong{display:block;font-size:clamp(24px,5vw,42px);line-height:1.05;text-transform:uppercase}
 .charte-date span{display:block;margin-top:4px;font-variant:small-caps;letter-spacing:.16em;font-weight:700;color:#7a3b2e}
@@ -131,24 +131,99 @@ body.contraste main>section,body.contraste main>article{background:#000!importan
 @media(max-width:640px){.charte-almanach{margin:12px 10px;padding:14px 10px}.rubriques-almanach{grid-template-columns:1fr 1fr;gap:9px}.rubriques-almanach a{font-size:16px;min-height:60px;padding:10px}.charte-scene,.charte-scene svg{min-height:210px}}
 @media(prefers-contrast:more){.charte-almanach,.carte,.carte-jour{background:#fff!important;color:#000!important;border-color:#000!important}.rubriques-almanach a{background:#fff!important;color:#000!important;border-color:#000;box-shadow:none}}
 </style>
-</head><body><main>
+
+<style id="brief-almanach-vesper">
+.charte-almanach h2::after{content:"*";font-size:.45em;vertical-align:super}
+.piliers-villa,.vignettes-amis,.jeux-vesper{max-width:1180px;margin:18px auto;padding:18px 16px;background:linear-gradient(180deg,#fffaf0,#ffeef6);border:3px double #8a5a2b;border-radius:20px;box-shadow:0 6px 0 rgba(138,90,43,.5);color:#2e3352;text-align:center}
+.piliers-villa h2,.vignettes-amis h2,.jeux-vesper h2{font-family:Georgia,serif;font-variant:small-caps;color:#2b3566;margin:0 0 12px}
+.piliers-grille,.vignettes-grille,.jeux-grille{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+.piliers-grille div,.vignettes-grille div{padding:14px 10px;border-radius:16px;border:2px solid #8a5a2b;font-weight:900;background:#fff}
+.piliers-grille div:nth-child(1){background:#dbeafe}.piliers-grille div:nth-child(2){background:#cffafe}.piliers-grille div:nth-child(3){background:#ffedd5}.piliers-grille div:nth-child(4){background:#ede9fe}.piliers-grille div:nth-child(5){background:#fef3c7}.piliers-grille div:nth-child(6){background:#dcfce7}.piliers-grille div:nth-child(7){background:#ffe4e6}
+.vignettes-grille div{text-align:left;font-weight:700}.vignettes-grille strong{display:block;font-size:19px;color:#2b3566}
+.jeux-grille a{display:flex;align-items:center;justify-content:center;min-height:78px;padding:14px;border-radius:16px;border:2px solid #8a5a2b;box-shadow:0 4px 0 #8a5a2b;background:#fff3c4;color:#24304d!important;font-weight:900;font-size:20px;text-decoration:none!important}
+.jeux-grille a:focus-visible,.jeux-grille a:hover{outline:4px solid #2b3566;outline-offset:2px;filter:brightness(1.05)}
+.note-vermot{max-width:1180px;margin:14px auto;padding:0 16px;text-align:center;font-size:15px;color:#4b3b2a}
+.btn-loupe{margin:12px 6px 0;min-height:52px;padding:11px 18px;border-radius:999px;border:2px solid #8a5a2b;background:#2b3566;color:#fff;font:inherit;font-weight:900;cursor:pointer}
+dialog.loupe-encart{max-width:min(94vw,760px);max-height:88vh;overflow:auto;border:4px double #8a5a2b;border-radius:22px;background:#fffaf0;color:#24304d;padding:24px;font-size:24px;line-height:1.55}
+dialog.loupe-encart::backdrop{background:rgba(43,53,102,.55)}
+dialog.loupe-encart h2,dialog.loupe-encart h3{font-family:Georgia,serif;color:#2b3566;font-size:34px}
+dialog.loupe-encart button{min-height:56px;padding:12px 20px;margin:8px;border-radius:999px;border:2px solid #8a5a2b;background:#fff3c4;font:inherit;font-weight:900;cursor:pointer}
+@media(max-width:640px){.piliers-villa,.vignettes-amis,.jeux-vesper{margin:14px 10px}}
+</style>
+
+<style id="boutons-alignes-27dec">
+/* Boutons alignés côte à côte, vue d'ensemble navigation — Nathalie 27 déc. */
+header nav{display:flex;flex-wrap:wrap;gap:6px}
+header nav .lien{min-height:40px;padding:7px 12px;font-size:14px}
+.rubriques-almanach{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.rubriques-almanach a{min-height:50px;padding:8px 10px;font-size:15px;border-radius:14px;box-shadow:0 3px 0 #8a5a2b}
+.rubriques-almanach small{font-size:12.5px}
+.rubriques-almanach a:nth-child(7){grid-column:auto}
+.piliers-villa,.vignettes-amis,.jeux-vesper{padding:14px 12px;margin:14px auto}
+.piliers-grille{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.piliers-grille div{padding:9px 4px;font-size:15px;border-radius:14px;line-height:1.25}
+.vignettes-grille{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.vignettes-grille div{padding:10px;font-size:14.5px;line-height:1.4;border-radius:14px}
+.vignettes-grille strong{font-size:16px}
+.jeux-grille{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.jeux-grille a{min-height:52px;padding:9px 8px;font-size:16.5px;border-radius:14px;box-shadow:0 3px 0 #8a5a2b;text-align:center;line-height:1.2}
+.retours-charte{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.retours-charte a,.retours-charte button{display:flex;align-items:center;justify-content:center;min-height:46px;padding:8px 10px;font-size:15px;text-align:center;line-height:1.2}
+.retours-charte a:last-child{grid-column:1/-1}
+.btn-loupe{min-height:44px;padding:8px 14px;margin:10px 4px 0;font-size:15px}
+.carte .ouvrir,.btn-grand,.btn-retour,footer button{min-height:46px;padding:9px 16px;font-size:15.5px}
+.liens-jour,.rubriques{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+@media(max-width:640px){
+ .rubriques-almanach a{font-size:14.5px;min-height:50px;padding:8px}
+ .piliers-grille{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .piliers-grille div{font-size:13.5px;padding:8px 2px}
+ .jeux-grille a{font-size:15.5px;min-height:50px}
+ .charte-almanach{padding:14px 10px 16px}
+}
+</style>
+<style id="lisible-noir-27dec-21h18">
+/* Nathalie 27 dec 21h18 : typo noire sur fonds clairs, aucun blanc sur clair,
+   navigation simple esprit ancienne version, boutons alignes deux par ligne. */
+body:not(.contraste){background:linear-gradient(180deg,#fffaf0,#fdf3e3 45%,#eef6ff)!important;color:#111!important}
+body:not(.contraste) .etoiles{display:none!important}
+body:not(.contraste) main,body:not(.contraste) header,body:not(.contraste) section,body:not(.contraste) article,body:not(.contraste) .carte,body:not(.contraste) .carte-jour,body:not(.contraste) dialog{color:#111!important}
+body:not(.contraste) h1,body:not(.contraste) h2,body:not(.contraste) h3,body:not(.contraste) h4,body:not(.contraste) p,body:not(.contraste) li,body:not(.contraste) figcaption,body:not(.contraste) summary,body:not(.contraste) label,body:not(.contraste) td,body:not(.contraste) th,body:not(.contraste) .phrase,body:not(.contraste) .sous,body:not(.contraste) .date-jour,body:not(.contraste) .sur-titre{color:#111!important;text-shadow:none!important}
+body:not(.contraste) main a,body:not(.contraste) header a,body:not(.contraste) nav a,body:not(.contraste) footer a,body:not(.contraste) .pied-notilus a{color:#111!important;font-weight:800;text-shadow:none!important}
+body:not(.contraste) button,body:not(.contraste) .bouton,body:not(.contraste) .btn-loupe,body:not(.contraste) .ecouter,body:not(.contraste) .micro,body:not(.contraste) .entrer{color:#111!important;text-shadow:none!important}
+body:not(.contraste) .btn-loupe,body:not(.contraste) .ecouter{background:#cfe8ff!important;border-color:#111!important}
+body:not(.contraste) .micro{background:#ffd6e7!important;border-color:#111!important}
+body:not(.contraste) .bandeau,body:not(.contraste) header.bandeau,body:not(.contraste) .bandeau-notilus{background:#fff8ec!important;border-bottom:2px solid #b08440!important;backdrop-filter:none!important}
+body:not(.contraste) .bandeau a,body:not(.contraste) .bandeau-notilus a,body:not(.contraste) .bandeau .nom{color:#111!important;text-shadow:none!important}
+body:not(.contraste) .menu-bas,body:not(.contraste) .menu-bas-fixe{background:#fff8ec!important;border-top:2px solid #b08440!important;backdrop-filter:none!important;box-shadow:0 -4px 14px rgba(0,0,0,.18)!important}
+body:not(.contraste) .menu-bas a,body:not(.contraste) .menu-bas-fixe a{background:#fff!important;color:#111!important;border:1.5px solid #b08440!important;text-shadow:none!important;box-shadow:none!important}
+body:not(.contraste) .menu-bas a.actif,body:not(.contraste) .menu-bas-fixe a.actif,body:not(.contraste) .menu-bas a[aria-current="page"],body:not(.contraste) .menu-bas-fixe a[aria-current="page"]{background:#ffd76a!important;color:#111!important;border-color:#111!important}
+body:not(.contraste) footer,body:not(.contraste) .pied,body:not(.contraste) .pied-notilus,body:not(.contraste) .adresse-etoiles{background:#fff!important;color:#111!important;opacity:1!important}
+body:not(.contraste) dialog,body:not(.contraste) #popup-definition>div{background:#fffaf0!important;color:#111!important}
+body:not(.contraste) #popup-mot,body:not(.contraste) #popup-texte{color:#111!important}
+body:not(.contraste) .fiche-filtres button[aria-pressed="true"],body:not(.contraste) .signes button[aria-pressed="true"]{background:#ffd76a!important;color:#111!important;border-color:#111!important}
+body:not(.contraste) .histoire,body:not(.contraste) .ecoute{background:#e2d4ff!important;color:#111!important;border-color:#111!important}
+body:not(.contraste) .ciel span,body:not(.contraste) .code-couleurs span{color:#111!important}
+/* Boutons alignes les uns a cote des autres, deux par ligne (tres tres bien, a garder) */
+.retours,.actions,.liens-jour,.rubriques-boutons{display:grid!important;grid-template-columns:1fr 1fr!important;gap:10px!important;max-width:760px;margin:14px auto!important;padding:0 10px;list-style:none}
+.retours a,.retours button,.actions a,.actions button{display:flex!important;align-items:center;justify-content:center;text-align:center;min-height:50px;padding:10px 8px;border-radius:999px;border:1.5px solid #b08440;border-bottom:4px solid #8a5a2b;background:#fffaf0;color:#111!important;font:inherit;font-weight:900;font-size:15px;text-decoration:none;cursor:pointer}
+.retours-lisible{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:760px;margin:14px auto;padding:0 10px}
+.retours-lisible a,.retours-lisible button{display:flex;align-items:center;justify-content:center;text-align:center;min-height:50px;padding:10px 8px;border-radius:999px;border:1.5px solid #111;border-bottom:4px solid #8a5a2b;background:#ffd76a;color:#111!important;font:inherit;font-weight:900;font-size:15px;text-decoration:none;cursor:pointer}
+.retours-lisible .maison{background:#cfe8ff}
+@media(max-width:760px){.cases-couleurs{grid-template-columns:1fr 1fr!important}}
+body.contraste .menu-bas,body.contraste .menu-bas-fixe,body.contraste .bandeau{background:#000!important}
+body.contraste .menu-bas a,body.contraste .menu-bas-fixe a,body.contraste .bandeau a{background:#000!important;color:#ffe600!important;border-color:#ffe600!important}
+</style>
+</head><body><nav class="retours-lisible" aria-label="Retours"><button type="button" onclick="if(history.length>1){history.back()}else{location.href='index.html'}">⬅️ Page d’avant</button><a class="maison" href="index.html">🏠 Homepage Villa Notilus</a></nav><main>
 <p class="retours"><a href="index.html">🐚 Portail Villa Notilus</a></p>
 <section class="charte-almanach" aria-label="Almanach de Vesper">
 <p class="sur-titre">✦ Villa Notilus ✦</p>
 <h2>Almanach de Vesper</h2>
 <p class="sous-charte">Dans l’esprit des très anciens almanachs, au pays des Éthers</p>
 <div class="charte-scene" role="img" aria-label="La Villa Notilus dans les nuages, un navire-coquillage, les trois anneaux rouges de la Pax Cultura et la date du jour au centre">
-<svg viewBox="0 0 1000 360" aria-hidden="true" focusable="false">
-<defs><linearGradient id="cielCharte" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#27356f"/><stop offset=".55" stop-color="#6f86d6"/><stop offset="1" stop-color="#ffe9c9"/></linearGradient></defs>
-<rect width="1000" height="360" fill="url(#cielCharte)"/>
-<g fill="#fff7d6"><circle cx="90" cy="55" r="4"/><circle cx="210" cy="35" r="3"/><circle cx="760" cy="45" r="4"/><circle cx="905" cy="80" r="3"/><circle cx="650" cy="30" r="3"/><path d="M140 105l5 14 14 5-14 5-5 14-5-14-14-5 14-5z"/><path d="M850 150l5 14 14 5-14 5-5 14-5-14-14-5 14-5z"/></g>
-<g fill="none" stroke="#e33b3b" stroke-width="7" opacity=".9"><circle cx="500" cy="92" r="58"/><circle cx="470" cy="112" r="25"/><circle cx="530" cy="112" r="25"/><circle cx="500" cy="72" r="25"/></g>
-<g><path d="M105 285c35-70 75-105 125-105s90 35 125 105c-75 28-175 28-250 0z" fill="#fff3d6" stroke="#8a5a2b" stroke-width="5"/><path d="M175 190l55-92 55 92z" fill="#ffe1ec" stroke="#8a5a2b" stroke-width="5"/><path d="M230 98V55m0 0l34 14-34 12" fill="#f5c86b" stroke="#8a5a2b" stroke-width="4"/><rect x="205" y="215" width="50" height="72" rx="24" fill="#7dd3fc" stroke="#8a5a2b" stroke-width="4"/><circle cx="160" cy="225" r="17" fill="#fef3c7" stroke="#8a5a2b" stroke-width="4"/><circle cx="300" cy="225" r="17" fill="#fef3c7" stroke="#8a5a2b" stroke-width="4"/></g>
-<g><path d="M675 292c55-38 150-45 230-12l-42 48H720z" fill="#8a5a2b"/><path d="M760 280V105m95 175V135" stroke="#5b3a1e" stroke-width="8"/><path d="M760 110c58 18 62 78 0 112zM855 140c45 16 48 62 0 92z" fill="#fffaf0" stroke="#8a5a2b" stroke-width="5"/><path d="M700 292c28-42 82-48 118-18-38 8-78 14-118 18z" fill="#f7dcc4" stroke="#8a5a2b" stroke-width="5"/></g>
-<g fill="#ffffff" opacity=".92"><ellipse cx="160" cy="315" rx="170" ry="42"/><ellipse cx="500" cy="332" rx="230" ry="45"/><ellipse cx="850" cy="315" rx="180" ry="42"/></g>
-</svg>
+<img class="stock" src="images/accueil.jpg" alt="Mete, cheveux noirs en pics et t-shirt noir, et Théo, cheveux bruns ondulés, casquette d’aviateur marron et gilet marron, devant la Villa Notilus au pays des Éthers, avec la renarde blanche, Lueur, le grand albatros et leurs amis">
 <div class="charte-date"><strong id="charte-date-jour">27 décembre</strong><span id="charte-jour-semaine">Dimanche</span></div>
 </div>
+<p class="charte-legende"><strong>Mete</strong> à gauche, cheveux noirs en pics · <strong>Théo</strong> à côté, casquette d’aviateur marron · la Villa Notilus au pays des Éthers</p>
 <div class="filet-ornement" aria-hidden="true">❦ ✦ ❦</div>
 <nav class="rubriques-almanach" aria-label="Rubriques de l’almanach">
 <a href="#carte-ciel"><span aria-hidden="true">🌞</span><span>Phénomènes célestes<small>soleil, lune et ciel</small></span></a>
@@ -160,6 +235,36 @@ body.contraste main>section,body.contraste main>article{background:#000!importan
 <a href="almanach.html#carte-recette"><span aria-hidden="true">🍪</span><span>Plat du jour<small>recette à faire avec un grand</small></span></a>
 </nav>
 </section>
+<section class="piliers-villa" aria-label="Les sept piliers de la Villa Notilus">
+<h2>✦ Les sept piliers de la Villa Notilus ✦</h2>
+<div class="piliers-grille">
+<div>🏠<br>Accueil</div><div>🌬️<br>Souffle</div><div>🍲<br>Table</div><div>📚<br>Mémoire</div><div>🦉<br>Veille</div><div>🎨<br>Nuance</div><div>🕊️<br>Paix</div>
+</div>
+<p>Théo, Mete et leurs amis veillent sur la Villa, pour que chaque enfant puisse écouter, apprendre et rêver.</p>
+</section>
+<section class="vignettes-amis" aria-label="Théo, Mete et leurs amis">
+<h2>🌟 Théo, Mete et leurs amis</h2>
+<div class="vignettes-grille">
+<div><strong>🧭 Théo</strong>Il découvre les Éthers et pose de bonnes questions.</div>
+<div><strong>🛠️ Mete</strong>Architecte, artiste, artisan, tisseur de liens, maître des vents.</div>
+<div><strong>👩‍🍳 La Cheffe Cuisinière</strong>Elle prépare le plat du jour, avec le sourire.</div>
+<div><strong>🚒 Les amis pompiers</strong>Charrette, patin à glace et bobsleigh, toujours pour aider.</div>
+<div><strong>🏕️ Restaurant et camping</strong>On partage, on se repose, on regarde le lever du soleil.</div>
+<div><strong>🎭 Guignol</strong>Il raconte, il rit, et tout le monde écoute.</div>
+</div>
+</section>
+<section class="jeux-vesper" aria-label="Jeux de Vesper">
+<h2>🎲 Jouer avec Vesper</h2>
+<div class="jeux-grille">
+<a href="dessine-avec-ta-voix.html">🎨 Créer un dessin</a>
+<a href="jeux-alphabet-prenom.html#alphabet">🔤 Apprendre l’alphabet</a>
+<a href="jeux-alphabet-prenom.html#prenom">✏️ Écrire mon prénom</a>
+<a href="jeux-alphabet-prenom.html#compter">⭐ Compter</a>
+</div>
+<p>Veux-tu apprendre à écrire ? Vesper te guide, lettre par lettre, en douceur.</p>
+</section>
+<p class="note-vermot">Almanach de Vesper* — *Inspiré de la grille et de l’esprit de l’Almanach Vermot, édition originale de 1886, exemplaire de référence de l’auteur, librement réinventés.</p>
+
 
 <nav class="retours-charte" aria-label="Retours">
 <button type="button" data-retour-avant>⬅️ Page d’avant</button>
@@ -302,4 +407,34 @@ bMus.addEventListener('click',function(){
 });
 bMusStop.addEventListener('click',stopMusique);
 ['ecouter','btn-spireon','btn-lumeria','btn-pelerine'].forEach(function(id){document.getElementById(id).addEventListener('click',function(){if(!mus.paused||mus.currentTime>0)stopMusique();},true);});
-</script></body></html>
+</script>
+<dialog class="loupe-encart" id="loupe-encart" aria-label="Encart en grand">
+<div id="loupe-contenu"></div>
+<p style="text-align:center"><button type="button" id="loupe-lire">👂 Écouter cet encart</button>
+<button type="button" id="loupe-fermer">✖ Fermer</button></p>
+</dialog>
+<script>
+(function(){
+var dlg=document.getElementById('loupe-encart'),zone=document.getElementById('loupe-contenu');
+if(!dlg||!zone)return;
+document.querySelectorAll('.carte,.carte-jour').forEach(function(c){
+ if(c.querySelector('.btn-loupe'))return;
+ var b=document.createElement('button');b.type='button';b.className='btn-loupe';b.textContent='🔎 Voir en grand';
+ b.setAttribute('aria-label','Voir cet encart en grand et l’écouter');
+ b.addEventListener('click',function(){
+   var copie=c.cloneNode(true);
+   copie.querySelectorAll('button,audio,script').forEach(function(x){x.remove();});
+   zone.innerHTML='';zone.appendChild(copie);
+   if(typeof dlg.showModal==='function'){dlg.showModal();}else{dlg.setAttribute('open','');}
+ });
+ c.appendChild(b);
+});
+document.getElementById('loupe-fermer').addEventListener('click',function(){try{speechSynthesis.cancel();}catch(e){} dlg.close();});
+document.getElementById('loupe-lire').addEventListener('click',function(){
+ var t=zone.innerText.replace(/\s+/g,' ').trim();
+ try{var u=new SpeechSynthesisUtterance(t);u.lang='fr-FR';u.rate=.9;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}
+});
+})();
+</script>
+<nav class="retours-lisible" aria-label="Retours"><button type="button" onclick="if(history.length>1){history.back()}else{location.href='index.html'}">⬅️ Page d’avant</button><a class="maison" href="index.html">🏠 Homepage Villa Notilus</a></nav>
+</body></html>
