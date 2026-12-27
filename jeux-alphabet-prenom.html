@@ -77,14 +77,17 @@ body.contraste .menu-bas a,body.contraste .menu-bas-fixe a,body.contraste .bande
 <section class="carte" id="alphabet" aria-label="Apprendre l’alphabet"><h2>🔤 Apprendre l’alphabet</h2>
 <p class="mot">Veux-tu apprendre à écrire ?</p>
 <p style="text-align:center"><button type="button" id="oui-alpha">😊 Oui</button><button type="button" id="non-alpha">🌙 Non, plus tard</button></p>
-<div id="zone-alpha" hidden><div class="lettre" id="lettre" aria-live="polite">A a</div><p class="mot" id="mot-alpha">A comme âne, A comme amour</p>
-<p style="text-align:center"><button type="button" id="dire-lettre">👂 Écouter la lettre</button><button type="button" id="lettre-suivante">➡️ Lettre suivante</button></p></div>
+<div id="zone-alpha"><div class="lettre" id="lettre" aria-live="polite">A a</div><p class="mot" id="mot-alpha">A comme âne, A comme amour</p>
+<p style="text-align:center"><button type="button" id="dire-lettre">👂 Écouter la lettre</button><button type="button" id="lettre-suivante">➡️ Lettre suivante</button></p>
+<p><strong>Dis un mot, je te montre sa première lettre.</strong><br>Par exemple : « Montre-moi la lettre pour écrire girafe ».</p>
+<p style="text-align:center"><button type="button" id="voix-mot">🎤 Dis un mot</button></p>
+<p style="text-align:center"><label for="champ-mot"><strong>Ou écris le mot</strong></label><br><input id="champ-mot" autocomplete="off" maxlength="24" placeholder="girafe"> <button type="button" id="montrer-mot">🔎 Montrer la lettre</button></p></div>
 <p class="etat" id="etat-alpha" aria-live="polite"></p></section>
 <section class="carte" id="prenom" aria-label="Écrire mon prénom"><h2>✏️ Écrire mon prénom</h2>
 <p>Écris ton prénom, ou demande à un grand de t’aider. Vesper l’épelle lettre par lettre.</p>
 <p style="text-align:center"><label for="champ-prenom"><strong>Ton prénom</strong></label><br><input id="champ-prenom" autocomplete="off" maxlength="24" placeholder="Ton prénom"></p>
 <div id="prenom-affiche" aria-live="polite"></div>
-<p style="text-align:center"><button type="button" id="epeler">👂 Épeler mon prénom</button><button type="button" id="effacer">🧽 Effacer</button></p>
+<p style="text-align:center"><button type="button" id="voix-prenom">🎤 Dis ton prénom</button><button type="button" id="epeler">👂 Épeler mon prénom</button><button type="button" id="effacer">🧽 Effacer</button></p>
 <p><strong>Essaie d’écrire ton prénom dessous, avec ton doigt :</strong></p>
 <canvas id="ardoise" width="700" height="220" aria-label="Ardoise pour essayer d’écrire ton prénom avec ton doigt"></canvas>
 <p style="text-align:center"><button type="button" id="effacer-ardoise">🧽 Effacer l’ardoise</button></p>
@@ -98,7 +101,7 @@ body.contraste .menu-bas a,body.contraste .menu-bas-fixe a,body.contraste .bande
 </main><script>
 function parler(t){try{var u=new SpeechSynthesisUtterance(t);u.lang='fr-FR';u.rate=.88;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(x){}}
 document.querySelectorAll('[data-retour]').forEach(function(b){b.addEventListener('click',function(){if(history.length>1)history.back();else location.href='index.html';});});
-var lettres=[["A","âne, A comme amour"],["B","bateau"],["C","coquillage"],["D","douceur"],["E","étoile"],["F","fleur"],["G","grenouille"],["H","hibou, comme Vesper"],["I","île"],["J","jardin"],["K","koala"],["L","lune"],["M","Mete, M comme mer"],["N","Notilus, N comme nacre"],["O","oiseau"],["P","Pèlerine, P comme perle"],["Q","question"],["R","rivière"],["S","Spiréon, S comme soleil"],["T","Théo, T comme tisseuse"],["U","univers"],["V","Vesper, V comme vent"],["W","wagon"],["X","xylophone"],["Y","yaourt"],["Z","zèbre"]];var i=0;
+var lettres=[["A","âne, A comme amour"],["B","bébé, B comme bambou"],["C","cheval, C comme cacahuète"],["D","dindon, D comme dé"],["E","éléphant"],["F","faon, F comme flamme"],["G","girafe"],["H","hibou, comme Vesper"],["I","île"],["J","jardin"],["K","koala"],["L","lune"],["M","Mete, M comme mer"],["N","Notilus, N comme nacre"],["O","oiseau"],["P","poule, P comme Pèlerine"],["Q","question"],["R","rivière"],["S","Spiréon, S comme soleil"],["T","trottinette, T comme Théo"],["U","univers"],["V","Vesper, V comme vent"],["W","wagon"],["X","xylophone"],["Y","yaourt"],["Z","zèbre"]];var i=0;
 function montrer(){var L=lettres[i];document.getElementById('lettre').textContent=L[0]+" "+L[0].toLowerCase();document.getElementById('mot-alpha').textContent=L[0]+" comme "+L[1];}
 document.getElementById('oui-alpha').onclick=function(){document.getElementById('zone-alpha').hidden=false;montrer();parler("Oui ! On apprend à écrire. A, a. A comme âne, A comme amour.");document.getElementById('etat-alpha').textContent="Bravo, on commence doucement, une lettre à la fois.";};
 document.getElementById('non-alpha').onclick=function(){document.getElementById('zone-alpha').hidden=true;parler("D'accord, plus tard. Tu peux jouer à autre chose.");document.getElementById('etat-alpha').textContent="D’accord, plus tard. Choisis un autre jeu.";};
@@ -116,4 +119,35 @@ document.getElementById('effacer-ardoise').onclick=function(){ctx.clearRect(0,0,
 var bonne=3;function nouveauCompte(){bonne=1+Math.floor(Math.random()*5);document.getElementById('etoiles').textContent='⭐'.repeat(bonne);var z=document.getElementById('reponses');z.innerHTML='';var opts=[bonne,bonne+1,Math.max(1,bonne-1)];opts.sort(function(){return Math.random()-.5;});opts.forEach(function(n){var b=document.createElement('button');b.type='button';b.textContent=n;b.onclick=function(){var e=document.getElementById('etat-compte');if(n===bonne){e.textContent='Bravo ! Il y a '+bonne+' étoiles de mer.';}else{e.textContent='Presque ! Compte encore doucement, une par une.';}parler(e.textContent);};z.appendChild(b);});document.getElementById('etat-compte').textContent='';}
 document.getElementById('nouveau-compte').onclick=nouveauCompte;nouveauCompte();
 </script><nav class="retours-lisible" aria-label="Retours"><button type="button" onclick="if(history.length>1){history.back()}else{location.href='index.html'}">⬅️ Page d’avant</button><a class="maison" href="index.html">🏠 Homepage Villa Notilus</a></nav>
-</body></html>
+<script>
+(function(){
+function norm(t){return t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z ]/g,' ').trim();}
+function montrerMot(brut){
+ var mots=norm(brut).split(/\s+/).filter(function(m){return m && ['montre','moi','la','lettre','pour','ecrire','dis','un','mot','le','de','je','veux'].indexOf(m)<0;});
+ var mot=mots[mots.length-1]||''; if(!mot){document.getElementById('etat-alpha').textContent='Dis un mot, par exemple girafe.';return;}
+ var L=mot[0].toUpperCase(); var idx=lettres.findIndex(function(x){return x[0]===L;}); if(idx>=0)i=idx;
+ document.getElementById('zone-alpha').hidden=false; montrer();
+ document.getElementById('mot-alpha').textContent=L+' '+L.toLowerCase()+' — '+L+' comme '+mot;
+ document.getElementById('etat-alpha').textContent='Voici la lettre '+L+' '+L.toLowerCase()+' pour écrire '+mot+'.';
+ parler('Voici la lettre '+L+', '+L.toLowerCase()+', pour écrire '+mot+'. '+L+' comme '+mot+'.');
+ document.getElementById('alphabet').scrollIntoView({behavior:'smooth',block:'start'});
+}
+document.getElementById('montrer-mot').onclick=function(){montrerMot(document.getElementById('champ-mot').value);};
+function ecouter(cb,etat){
+ var R=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!R){etat.textContent='La voix ne marche pas ici, écris le mot dans la case.';return;}
+ var r=new R(); r.lang='fr-FR'; r.interimResults=false;
+ etat.textContent='Je t’écoute… dis le mot.';
+ r.onresult=function(e){cb(e.results[0][0].transcript);};
+ r.onerror=function(){etat.textContent='Je n’ai pas bien entendu, essaie encore ou écris le mot.';};
+ r.start();
+}
+document.getElementById('voix-mot').onclick=function(){ecouter(montrerMot,document.getElementById('etat-alpha'));};
+document.getElementById('voix-prenom').onclick=function(){ecouter(function(t){
+ var prenom=t.trim().split(/\s+/)[0]; prenom=prenom.charAt(0).toUpperCase()+prenom.slice(1);
+ champ.value=prenom; champ.dispatchEvent(new Event('input'));
+ document.getElementById('etat-prenom').textContent='Ton prénom : '+prenom+'. Touche Épeler mon prénom.';
+ parler('Ton prénom, '+prenom+'.');
+},document.getElementById('etat-prenom'));};
+})();
+</script></body></html>
