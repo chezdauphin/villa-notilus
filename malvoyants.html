@@ -64,8 +64,8 @@ select{font:inherit;min-height:48px;border-radius:12px;padding:6px}
 .ciel{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
 .ciel span{padding:8px 12px;border-radius:999px;font-weight:900;border:2px solid #1c2a44}
 .signes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
-.signes button{min-height:76px;margin:0;padding:8px 4px;border-radius:18px;font-size:17px;line-height:1.25;flex-direction:column}
-.signes .grand-sym{font-size:30px;line-height:1.1}
+.signes button{min-height:62px;margin:0;padding:6px 4px;border-radius:16px;font-size:15px;line-height:1.25;flex-direction:column}
+.signes .grand-sym{font-size:23px;line-height:1.1}
 .signes button[aria-pressed="true"]{background:#7a4a9e;color:#fff;border-color:#4c2a68}
 #horoscope-texte{font-weight:800}
 .horoscope input[type="range"]{width:min(320px,80vw);min-height:44px;accent-color:#0b5fa5}
@@ -75,7 +75,20 @@ body.contraste .signes button[aria-pressed="true"]{background:#ffff00;color:#000
 @media(max-width:520px){.signes{grid-template-columns:repeat(2,1fr)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
-</head>
+<style id="audit-27dec-desktop">
+/* Navigation : gras couleur, sans soulignement. Vocabulaire .mot-gras gardé à part, en gras cliquable. */
+nav a,.rubriques a,.liens-jour a,.retours a{text-decoration:none!important;font-weight:800}
+.mot-gras{font-weight:bold!important;cursor:pointer}
+@media (min-width:1024px){
+ nav a,.rubriques a,.liens-jour a,.retours a,.menu-bas a,.menu-bas-fixe a{font-size:14px!important;min-height:38px!important;padding:6px 12px!important}
+ button:not(.mot-gras){font-size:15px!important}
+}
+</style><style id="horoscope-malvoyants-petit-27dec">
+.horoscope button{min-height:44px!important;font-size:15px!important;padding:7px 12px!important}
+.horoscope a{font-size:14px!important;min-height:42px!important;padding:7px 10px!important}
+.horoscope .ciel span,.horoscope .code-couleurs span{font-size:14px;padding:6px 10px}
+body.tres-grand .horoscope button{font-size:17px!important}
+</style></head>
 <body>
 <a class="saut" href="#contenu">Aller directement au contenu</a>
 <header class="bandeau" role="banner">
