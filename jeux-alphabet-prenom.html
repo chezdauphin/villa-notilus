@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jeux de Vesper — alphabet, prénom, compter · Villa Notilus</title>
+<meta name="description" content="Jeux doux pour enfants à la Villa Notilus : créer un dessin, apprendre l'alphabet, écrire son prénom, compter, avec Vesper qui parle.">
+<meta name="author" content="Nathalie Dauphin">
+<style>
+body{margin:0;font-family:Georgia,serif;color:#24304d;background:linear-gradient(180deg,#fdf3f0,#eef4fb 55%,#fdf8ec);min-height:100vh}
+main{max-width:760px;margin:0 auto;padding:16px 16px 90px;text-align:center}
+h1{font-size:clamp(30px,7vw,46px);color:#2b3566;margin:8px 0 4px;text-transform:uppercase}.sous{font-style:italic;font-weight:700}
+.carte{background:linear-gradient(180deg,#fffaf0,#fff0d2);border:3px double #8a5a2b;border-radius:18px;box-shadow:0 6px 0 rgba(138,90,43,.55);padding:20px 16px;margin:20px 0;text-align:left}
+.carte h2{font-variant:small-caps;color:#2b3566;border-bottom:2px solid #d9a441;padding-bottom:8px;margin-top:0}
+button,a.bouton{display:inline-block;min-height:56px;padding:13px 20px;margin:6px;border-radius:999px;border:2px solid #8a5a2b;background:#fff3c4;color:#24304d;font:inherit;font-weight:900;text-decoration:none;cursor:pointer;box-shadow:0 3px 0 #8a5a2b}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:4px solid #2b3566;outline-offset:2px}
+.grille{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}.grille a{min-height:84px;font-size:20px;text-align:center}
+.lettre{font-size:clamp(64px,16vw,110px);line-height:1;color:#7a3b2e;text-align:center}.mot{text-align:center;font-size:28px;font-weight:900}
+input{font:inherit;font-size:26px;padding:14px;border-radius:14px;border:3px solid #8a5a2b;width:min(92%,420px);text-align:center;background:#fff}
+#prenom-affiche{font-size:clamp(34px,9vw,58px);letter-spacing:.12em;font-weight:900;color:#2b3566;min-height:70px;text-align:center;word-break:break-all}
+canvas{display:block;width:100%;height:220px;background:#fff;border:3px dashed #8a5a2b;border-radius:16px;touch-action:none}
+.retours{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:16px 0}.compte{font-size:44px;text-align:center;letter-spacing:.15em}.etat{font-weight:800;min-height:28px;text-align:center}
+@media(prefers-contrast:more){body,.carte{background:#fff;color:#000}button,a.bouton{background:#fff;color:#000;border-color:#000;box-shadow:none}}
+</style>
+<style id="boutons-alignes-27dec">
+/* Boutons alignés côte à côte, deux lignes, vue d'ensemble — Nathalie 27 déc. */
+main{padding:12px 12px 70px}
+.carte{padding:16px 12px;margin:14px 0}
+button,a.bouton{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:46px;padding:9px 14px;margin:4px;border-radius:16px;font-size:16px;line-height:1.2;text-align:center;box-shadow:0 3px 0 #8a5a2b}
+.retours{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}
+.retours button,.retours a.bouton{margin:0;width:100%;box-sizing:border-box}
+.grille{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.grille a{min-height:56px;font-size:17px;margin:0;padding:10px 8px}
+.grille a:nth-child(1){background:#ffe4e6}.grille a:nth-child(2){background:#dbeafe}
+.grille a:nth-child(3){background:#fef3c7}.grille a:nth-child(4){background:#dcfce7}
+.retours button:nth-child(1),.retours a:nth-child(1){background:#e0e7ff}
+.retours a:nth-child(2){background:#ffe4e6}.retours a:nth-child(3){background:#fef3c7}.retours a:nth-child(4){background:#dcfce7}
+p>button,p>a.bouton{vertical-align:middle}
+#reponses button{min-width:64px;min-height:52px;font-size:22px}
+@media(max-width:640px){button,a.bouton{font-size:15px;padding:8px 10px}.grille a{font-size:16px}}
+</style>
+</head><body><main>
+<p><a class="bouton" href="index.html">🐚 Villa Notilus</a></p>
+<h1>Jeux de Vesper</h1><p class="sous">Théo, Mete et leurs amis t’invitent à jouer, écouter et créer.</p><figure style="margin:14px auto;max-width:520px"><img src="images/episode-01.jpg" alt="Mete, cheveux noirs en pics et t-shirt noir, à gauche, et Théo, cheveux bruns, casquette d’aviateur marron et gilet marron, à droite, tiennent le cristal de pluie, leurs mains se touchent, le grand albatros veille" style="width:100%;height:auto;border:3px double #8a5a2b;border-radius:18px"><figcaption style="font-family:Georgia,serif;color:#5b3a1e;margin-top:6px"><strong>Mete</strong> à gauche · <strong>Théo</strong> à droite · le cristal de pluie et le grand albatros</figcaption></figure>
+<nav class="retours" aria-label="Retours"><button type="button" data-retour>⬅️ Page d’avant</button><a class="bouton" href="index.html">🏠 Homepage Villa Notilus</a><a class="bouton" href="almanach.html">📅 Almanach du jour</a><a class="bouton" href="malvoyants.html">👂 Écouter la Villa</a></nav>
+<section class="carte" aria-label="Choisir un jeu"><h2>🎲 Que veux-tu faire ?</h2><div class="grille">
+<a class="bouton" href="dessine-avec-ta-voix.html">🎨 Créer un dessin</a><a class="bouton" href="#alphabet">🔤 Apprendre l’alphabet</a><a class="bouton" href="#prenom">✏️ Écrire mon prénom</a><a class="bouton" href="#compter">⭐ Compter</a></div></section>
+<section class="carte" id="alphabet" aria-label="Apprendre l’alphabet"><h2>🔤 Apprendre l’alphabet</h2>
+<p class="mot">Veux-tu apprendre à écrire ?</p>
+<p style="text-align:center"><button type="button" id="oui-alpha">😊 Oui</button><button type="button" id="non-alpha">🌙 Non, plus tard</button></p>
+<div id="zone-alpha" hidden><div class="lettre" id="lettre" aria-live="polite">A a</div><p class="mot" id="mot-alpha">A comme âne, A comme amour</p>
+<p style="text-align:center"><button type="button" id="dire-lettre">👂 Écouter la lettre</button><button type="button" id="lettre-suivante">➡️ Lettre suivante</button></p></div>
+<p class="etat" id="etat-alpha" aria-live="polite"></p></section>
+<section class="carte" id="prenom" aria-label="Écrire mon prénom"><h2>✏️ Écrire mon prénom</h2>
+<p>Écris ton prénom, ou demande à un grand de t’aider. Vesper l’épelle lettre par lettre.</p>
+<p style="text-align:center"><label for="champ-prenom"><strong>Ton prénom</strong></label><br><input id="champ-prenom" autocomplete="off" maxlength="24" placeholder="Ton prénom"></p>
+<div id="prenom-affiche" aria-live="polite"></div>
+<p style="text-align:center"><button type="button" id="epeler">👂 Épeler mon prénom</button><button type="button" id="effacer">🧽 Effacer</button></p>
+<p><strong>Essaie d’écrire ton prénom dessous, avec ton doigt :</strong></p>
+<canvas id="ardoise" width="700" height="220" aria-label="Ardoise pour essayer d’écrire ton prénom avec ton doigt"></canvas>
+<p style="text-align:center"><button type="button" id="effacer-ardoise">🧽 Effacer l’ardoise</button></p>
+<p class="etat" id="etat-prenom" aria-live="polite"></p></section>
+<section class="carte" id="compter" aria-label="Compter"><h2>⭐ Compter avec Luméria</h2>
+<p class="mot">Combien d’étoiles de mer vois-tu ?</p><div class="compte" id="etoiles" aria-label="Étoiles à compter">⭐⭐⭐</div>
+<p style="text-align:center" id="reponses"></p><p class="etat" id="etat-compte" aria-live="polite"></p>
+<p style="text-align:center"><button type="button" id="nouveau-compte">🔄 Encore compter</button></p></section>
+<nav class="retours" aria-label="Retours en bas"><button type="button" data-retour>⬅️ Page d’avant</button><a class="bouton" href="index.html">🏠 Homepage Villa Notilus</a><a class="bouton" href="almanach.html">📅 Almanach du jour</a></nav>
+<p><small>Almanach de Vesper* — *Inspiré de la grille et de l’esprit de l’Almanach Vermot, édition originale de 1886, exemplaire de référence de l’auteur, librement réinventés.</small></p>
+</main><script>
+function parler(t){try{var u=new SpeechSynthesisUtterance(t);u.lang='fr-FR';u.rate=.88;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(x){}}
+document.querySelectorAll('[data-retour]').forEach(function(b){b.addEventListener('click',function(){if(history.length>1)history.back();else location.href='index.html';});});
+var lettres=[["A","âne, A comme amour"],["B","bateau"],["C","coquillage"],["D","douceur"],["E","étoile"],["F","fleur"],["G","grenouille"],["H","hibou, comme Vesper"],["I","île"],["J","jardin"],["K","koala"],["L","lune"],["M","Mete, M comme mer"],["N","Notilus, N comme nacre"],["O","oiseau"],["P","Pèlerine, P comme perle"],["Q","question"],["R","rivière"],["S","Spiréon, S comme soleil"],["T","Théo, T comme tisseuse"],["U","univers"],["V","Vesper, V comme vent"],["W","wagon"],["X","xylophone"],["Y","yaourt"],["Z","zèbre"]];var i=0;
+function montrer(){var L=lettres[i];document.getElementById('lettre').textContent=L[0]+" "+L[0].toLowerCase();document.getElementById('mot-alpha').textContent=L[0]+" comme "+L[1];}
+document.getElementById('oui-alpha').onclick=function(){document.getElementById('zone-alpha').hidden=false;montrer();parler("Oui ! On apprend à écrire. A, a. A comme âne, A comme amour.");document.getElementById('etat-alpha').textContent="Bravo, on commence doucement, une lettre à la fois.";};
+document.getElementById('non-alpha').onclick=function(){document.getElementById('zone-alpha').hidden=true;parler("D'accord, plus tard. Tu peux jouer à autre chose.");document.getElementById('etat-alpha').textContent="D’accord, plus tard. Choisis un autre jeu.";};
+document.getElementById('dire-lettre').onclick=function(){var L=lettres[i];parler(L[0]+", "+L[0].toLowerCase()+". "+L[0]+" comme "+L[1]+".");};
+document.getElementById('lettre-suivante').onclick=function(){i=(i+1)%lettres.length;montrer();var L=lettres[i];parler(L[0]+", "+L[0].toLowerCase()+". "+L[0]+" comme "+L[1]+".");};
+var champ=document.getElementById('champ-prenom');champ.addEventListener('input',function(){document.getElementById('prenom-affiche').textContent=champ.value.toUpperCase();});
+document.getElementById('epeler').onclick=function(){var v=champ.value.trim(),e=document.getElementById('etat-prenom');if(!v){e.textContent="Écris d’abord ton prénom, ou demande à un grand.";parler(e.textContent);return;}var s=v.toUpperCase().split('').join(', ');e.textContent=v+" : "+s+". Bravo !";parler(v+". "+s+". Bravo !");};
+document.getElementById('effacer').onclick=function(){champ.value='';document.getElementById('prenom-affiche').textContent='';document.getElementById('etat-prenom').textContent='C’est effacé, tu peux recommencer.';champ.focus();};
+var cv=document.getElementById('ardoise'),ctx=cv.getContext('2d');ctx.lineWidth=7;ctx.lineCap='round';ctx.strokeStyle='#2b3566';var dessine=false;
+function pos(ev){var r=cv.getBoundingClientRect();return[(ev.clientX-r.left)*cv.width/r.width,(ev.clientY-r.top)*cv.height/r.height];}
+cv.addEventListener('pointerdown',function(ev){dessine=true;var p=pos(ev);ctx.beginPath();ctx.moveTo(p[0],p[1]);cv.setPointerCapture(ev.pointerId);});
+cv.addEventListener('pointermove',function(ev){if(!dessine)return;var p=pos(ev);ctx.lineTo(p[0],p[1]);ctx.stroke();});
+cv.addEventListener('pointerup',function(){dessine=false;});
+document.getElementById('effacer-ardoise').onclick=function(){ctx.clearRect(0,0,cv.width,cv.height);};
+var bonne=3;function nouveauCompte(){bonne=1+Math.floor(Math.random()*5);document.getElementById('etoiles').textContent='⭐'.repeat(bonne);var z=document.getElementById('reponses');z.innerHTML='';var opts=[bonne,bonne+1,Math.max(1,bonne-1)];opts.sort(function(){return Math.random()-.5;});opts.forEach(function(n){var b=document.createElement('button');b.type='button';b.textContent=n;b.onclick=function(){var e=document.getElementById('etat-compte');if(n===bonne){e.textContent='Bravo ! Il y a '+bonne+' étoiles de mer.';}else{e.textContent='Presque ! Compte encore doucement, une par une.';}parler(e.textContent);};z.appendChild(b);});document.getElementById('etat-compte').textContent='';}
+document.getElementById('nouveau-compte').onclick=nouveauCompte;nouveauCompte();
+</script></body></html>

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Almanach de Vesper — sept jours, du 1er au 7 janvier · Villa Notilus</title>
+<meta name="description" content="L'Almanach de Vesper sur sept jours, du 1er au 7 janvier, à la Villa Notilus : phénomènes célestes, vue astrale, calendriers, concordances, étrennes, science de la vie, chronique, dicton, dîner en famille, jeu et musique, avec Théo, Mete et leurs amis au pays des Éthers.">
+<meta name="author" content="Nathalie Dauphin">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Verdana,Geneva,sans-serif;background:linear-gradient(180deg,#fdf6e9,#ffeef6 55%,#e8f2ff);color:#24304d;font-size:17px;line-height:1.5}
+a{color:#7a3b00;font-weight:900;text-decoration:none}
+a:hover,a:focus-visible,button:hover,button:focus-visible{filter:brightness(1.07);outline:3px solid #b08440;outline-offset:2px}
+header{text-align:center;padding:16px 12px 4px}
+.sur-titre{letter-spacing:.25em;font-weight:900;color:#8a5a2b;margin:0}
+h1{font-family:Georgia,serif;font-variant:small-caps;font-size:clamp(30px,7vw,46px);margin:4px 0;color:#2b3566}
+.sous{margin:0 0 10px;font-weight:700}
+main{max-width:980px;margin:0 auto;padding:8px 12px 30px}
+.scene{border:3px double #8a5a2b;border-radius:22px;overflow:hidden;background:#fff;box-shadow:0 6px 0 rgba(138,90,43,.45)}
+.scene img{width:100%;display:block;max-height:420px;object-fit:cover}
+.legende{text-align:center;font-weight:700;padding:8px 12px;background:#fffaf0}
+.jours{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}
+.jours button,.jours a{min-height:56px;border-radius:18px;border:1px solid rgba(90,70,40,.35);border-bottom:4px solid rgba(90,70,40,.55);font:inherit;font-weight:900;font-size:16px;color:#24304d;cursor:pointer;padding:10px 8px;display:flex;align-items:center;justify-content:center;text-align:center}
+.jours button[aria-pressed="true"]{outline:3px solid #b08440;filter:brightness(1.05)}
+.j1{background:#fff0a8}.j2{background:#c2f0ea}.j3{background:#ffd6e7}.j4{background:#cfe8ff}.j5{background:#ffe3a3}.j6{background:#cdeed3}.j7{background:#e2d4ff}.j8{background:#f7e8f2}
+.retours{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.retours a,.retours button{display:flex;align-items:center;justify-content:center;text-align:center;min-height:52px;border-radius:999px;border:1px solid rgba(90,70,40,.35);border-bottom:4px solid rgba(90,70,40,.55);background:#fffaf0;font:inherit;font-weight:900;font-size:15px;color:#24304d;cursor:pointer;padding:10px 8px}
+.date-jour{text-align:center;font-family:Georgia,serif;font-variant:small-caps;font-size:clamp(24px,6vw,36px);color:#2b3566;margin:10px 0 2px}
+.pilier{text-align:center;font-weight:900;color:#8a5a2b;margin:0 0 12px}
+.grille{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.carte{border:2px solid rgba(138,90,43,.55);border-bottom:5px solid rgba(138,90,43,.65);border-radius:20px;padding:14px 14px 12px;background:#fff}
+.carte h2{font-family:Georgia,serif;font-variant:small-caps;font-size:21px;margin:0 0 6px;color:#2b3566}
+.carte p{margin:0 0 10px}
+.c-bleu{background:#eaf4ff}.c-dore{background:#fff3d6}.c-rose{background:#ffeef6}.c-violet{background:#f1eaff}.c-vert{background:#eafaf0}.c-jaune{background:#fffbe0}.c-turquoise{background:#e6faf7}.c-nacre{background:#fdf0f7}.c-menthe{background:#eafff3}.c-ciel{background:#e8f6ff}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.actions button,.actions a{display:flex;align-items:center;justify-content:center;text-align:center;min-height:46px;border-radius:999px;border:1px solid rgba(90,70,40,.35);border-bottom:3px solid rgba(90,70,40,.55);background:#fff;font:inherit;font-weight:900;font-size:14px;color:#24304d;cursor:pointer;padding:8px 6px}
+.question{margin-top:16px;text-align:center}
+.oui-non{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:520px;margin:10px auto 0}
+.oui-non button{min-height:54px;border-radius:999px;border:1px solid rgba(90,70,40,.35);border-bottom:4px solid rgba(90,70,40,.55);font:inherit;font-weight:900;font-size:17px;cursor:pointer;color:#24304d}
+.b-oui{background:#cdeed3}.b-non{background:#ffe3a3}
+.reponse{min-height:28px;font-weight:900;color:#2b3566}
+.note{text-align:center;font-size:14px;margin:18px 8px 0}
+.pied{text-align:center;font-size:13px;padding:10px 12px 26px}
+dialog{border:3px double #8a5a2b;border-radius:22px;background:#fffaf0;color:#24304d;max-width:min(92vw,620px);padding:22px;font-size:21px;line-height:1.6}
+dialog h2{font-family:Georgia,serif;font-variant:small-caps;color:#2b3566;margin-top:0}
+dialog .actions{margin-top:14px}
+@media(max-width:560px){.grille{gap:9px}.carte{padding:11px 10px}.carte h2{font-size:18px}.carte p{font-size:15px}}
+@media(min-width:900px){.jours{grid-template-columns:repeat(4,1fr)}.grille{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<header>
+<p class="sur-titre">✦ Villa Notilus ✦</p>
+<h1>Almanach de Vesper*</h1>
+<p class="sous">Sept jours, du 1er au 7 janvier, au pays des Éthers, avec Théo, Mete et leurs amis</p>
+</header>
+<main>
+<nav class="retours" aria-label="Retours">
+<button type="button" data-retour-avant>⬅️ Page d’avant</button>
+<a href="index.html">🏠 Homepage Villa Notilus</a>
+</nav>
+<div class="scene">
+<img src="images/accueil.jpg" alt="Mete, cheveux noirs en pics et t-shirt noir, et Théo, cheveux bruns ondulés, casquette d’aviateur marron et gilet marron, devant la Villa Notilus au pays des Éthers, avec la renarde blanche, Lueur, le grand albatros et leurs amis">
+<p class="legende"><strong>Mete</strong> cheveux noirs en pics · <strong>Théo</strong> casquette d’aviateur marron · la Villa Notilus, en premier</p>
+</div>
+<nav class="jours" aria-label="Choisir un jour, du 1er au 7 janvier">
+<button type="button" class="j1" data-jour="0" aria-pressed="true">🎆 Vendredi<br>1er janvier</button>
+<button type="button" class="j2" data-jour="1" aria-pressed="false">🐚 Samedi<br>2 janvier</button>
+<button type="button" class="j3" data-jour="2" aria-pressed="false">🌟 Dimanche<br>3 janvier</button>
+<button type="button" class="j4" data-jour="3" aria-pressed="false">🌙 Lundi<br>4 janvier</button>
+<button type="button" class="j5" data-jour="4" aria-pressed="false">⭐ Mardi<br>5 janvier</button>
+<button type="button" class="j6" data-jour="5" aria-pressed="false">👑 Mercredi<br>6 janvier</button>
+<button type="button" class="j7" data-jour="6" aria-pressed="false">🌞 Jeudi<br>7 janvier</button>
+<a class="j8" href="almanach.html">📅 Éphéméride<br>du jour</a>
+</nav>
+<h2 class="date-jour" id="date-jour"></h2>
+<p class="pilier" id="pilier-jour"></p>
+<section class="grille" id="grille" aria-live="polite"></section>
+<section class="carte c-nacre question" aria-label="La question de Vesper">
+<h2>🦉 Vesper te demande</h2>
+<p id="question-texte"></p>
+<div class="oui-non">
+<button type="button" class="b-oui" id="btn-oui">😊 Oui</button>
+<button type="button" class="b-non" id="btn-non">🌙 Pas encore</button>
+</div>
+<p class="reponse" id="reponse" aria-live="polite"></p>
+</section>
+<nav class="retours" aria-label="Retours">
+<button type="button" data-retour-avant>⬅️ Page d’avant</button>
+<a href="index.html">🏠 Homepage Villa Notilus</a>
+<a href="malvoyants.html">👂 Écouter la Villa</a>
+<a href="episodes.html">📖 Les épisodes</a>
+</nav>
+<p class="note">Almanach de Vesper* — *Inspiré de la grille et de l’esprit de l’Almanach Vermot, édition originale de 1886, exemplaire de référence de l’auteur, librement réinventés.</p>
+</main>
+<footer class="pied">© 2026 Villa Notilus™ · « Savoir, c’est voir » · Autrice : Nathalie Dauphin<br>
+<a href="mailto:vesper.villanotilus@gmail.com">✦ Villa Notilus, Impasse des 7 piliers — cap sur les Éthers, cap sur Vesper, l’étoile de sel qui dirige la Villa ✦</a></footer>
+<dialog id="loupe" aria-labelledby="loupe-titre">
+<h2 id="loupe-titre"></h2>
+<p id="loupe-texte"></p>
+<div class="actions">
+<button type="button" id="loupe-ecouter">👂 Écouter</button>
+<button type="button" id="loupe-fermer">🐚 Fermer</button>
+</div>
+</dialog>
+<script>
+var JOURS=[{"date": "Vendredi 1er janvier 2027", "court": "Vendredi 1er janvier", "pilier": "Pilier du jour : l’Accueil 🏠", "cal": "Grégorien : 1er janvier 2027 · Républicain, dans l’esprit : 12 nivôse, mois de la neige · Hébraïque : 22 Tévet 5787. Trois calendriers, trois façons de compter les jours, on les regarde avec respect.", "phen": "À Paris, le soleil se lève vers 8 h 45 et se couche vers 17 h 04. Premier matin de l’année, ciel nacre, ivoire et rosé sur la Villa Notilus.", "astr": "Horoscope marrant : ton étoile commence l’année en dansant. Belle action : choisir ta couleur préférée et la chercher partout dans la maison.", "conc": "Les sept piliers brillent : Accueil, Souffle, Table, Mémoire, Veille, Nuance, Paix. Théo et Mete se souhaitent bonne année, mains qui se touchent.", "etr": "Petite action : commencer un cahier à idées tout neuf, première page, ton prénom en grandes lettres colorées.", "vie": "Science de la vie : en hiver, beaucoup d’arbres dorment, mais sous l’écorce la vie attend. La vieille tisseuse écoute les fils qui sommeillent.", "chron": "Chronique : le 1er janvier, on se souhaite le meilleur. À la Villa, on souhaite aussi du savoir pour tous et des histoires à écouter.", "dict": "« Nouvel an, nouveau chemin. » Vesper guide, pas à pas, sans se presser. Réfléchir avant de cliquer, pour économiser la lumière des questions.", "plat": "Dîner en famille : galette dorée à partager avec un grand, attention à la fève, c’est le roi ou la reine qui choisit la chanson.", "jeu": ["Écrire mon prénom : épelle ton prénom, Vesper l’écrit lettre par lettre, puis tu essaies dessous.", "jeux-alphabet-prenom.html#prenom", "✏️ Mon prénom"], "mus": "Musique du jour : la boule à neige musicale pour commencer l’année en douceur, jamais automatique.", "q": "Veux-tu écrire ton prénom avec Vesper ?", "oui": "Bravo ! Épelle-le doucement, lettre par lettre, Vesper écoute.", "non": "D’accord, ton prénom t’attend, il ne bougera pas."}, {"date": "Samedi 2 janvier 2027", "court": "Samedi 2 janvier", "pilier": "Pilier du jour : le Souffle 🌬️", "cal": "Grégorien : 2 janvier 2027 · Républicain, dans l’esprit : 13 nivôse · Hébraïque : 23 Tévet 5787. Le samedi, jour de repos pour beaucoup de familles, on ralentit.", "phen": "À Paris, le soleil se lève vers 8 h 45 et se couche vers 17 h 05. La lumière grandit, la mer des Éthers scintille entre les coquillages.", "astr": "Horoscope marrant : ton étoile fait la paix avec les nuages. Belle action : caresser le chat si tu en as un, ou écouter les oiseaux.", "conc": "Pax Cultura : philosophie et spiritualité, art, sciences, réunis dans l’unité de la culture et l’amour de l’humanité, le savoir pour tous.", "etr": "Petite action : construire une cabane de coussins et y écouter une histoire, au chaud, comme dans un navire-coquillage.", "vie": "Science de la vie : les coquillages racontent la mer à qui colle son oreille. Spiréon le bigorneau fait entendre les vagues des Éthers.", "chron": "Chronique : Pèlerine la coquille Saint-Jacques marche doucement sur le chemin et raconte ce qu’elle voit à Théo et Mete.", "dict": "« Paix du matin, joie du chemin. » Et toujours, réfléchir avant de poser sa question à la lumière.", "plat": "Dîner en famille : chocolat chaud et tartines dorées avec un grand, pour un samedi tout doux.", "jeu": ["Compter les étoiles de mer avec Vesper : une, deux, trois, Bravo à chaque étoile trouvée.", "jeux-alphabet-prenom.html#compter", "⭐ Compter"], "mus": "Musique du jour : les canards et les hirondelles, vrais sons de la nature, jamais automatiques.", "q": "Veux-tu compter les étoiles de mer avec Vesper ?", "oui": "Bravo ! Une, deux, trois, on compte ensemble, tout doucement.", "non": "Pas de souci, Luméria brillera encore demain pour toi."}, {"date": "Dimanche 3 janvier 2027", "court": "Dimanche 3 janvier", "pilier": "Pilier du jour : la Table 🍲", "cal": "Grégorien : 3 janvier 2027 · Républicain, dans l’esprit : 14 nivôse · Hébraïque : 24 Tévet 5787.", "phen": "À Paris, le soleil se lève vers 8 h 45 et se couche vers 17 h 06. Dimanche clair, les anneaux rouges de Pax Cultura flottent, aériens, autour des astres.", "astr": "Horoscope marrant : ton signe a faim de bonnes histoires. Belle action : câliner ta peluche et lui raconter ta journée.", "conc": "La Cheffe Cuisinière met la table des Éthers : assiettes en coquillage, verres en perle, une place pour chaque ami, même le plus petit.", "etr": "Petite action : plier un petit bateau en papier, coins, pointe, on ouvre doucement. Cap sur les Éthers !", "vie": "Science de la vie : les lentilles germent dans du coton mouillé. De l’eau, de la lumière, et de toutes petites pousses vertes arrivent.", "chron": "Chronique : autrefois, on gardait les recettes dans de grands livres. Mete les dessine, Théo les goûte, c’est la bibliothèque gourmande.", "dict": "« Qui partage son pain partage sa joie. » On réfléchit avant de demander, pour économiser la lumière des questions.", "plat": "Dîner en famille : crêpes fines avec un grand. Lait, farine, œufs, une louche, on retourne, on rit, on goûte.", "jeu": ["Le jeu dans l’image, en équipe : celui qui écoute décide, celui qui voit guide, chaud, froid, gauche, droite.", "proto-jeu-image-episode1.html", "🎲 Jouer en équipe"], "mus": "Musique du jour : la boîte à musique des fêtes, à écouter en regardant la neige des Éthers.", "q": "Veux-tu jouer en équipe, un qui écoute et un qui guide ?", "oui": "Bravo ! Cherchez Lueur, le cristal de pluie et le grand albatros.", "non": "Pas de souci, le jeu reste là, comme une étoile qui attend."}, {"date": "Lundi 4 janvier 2027", "court": "Lundi 4 janvier", "pilier": "Pilier du jour : la Mémoire 📚", "cal": "Grégorien : 4 janvier 2027 · Républicain, dans l’esprit : 15 nivôse · Hébraïque : 25 Tévet 5787.", "phen": "À Paris, le soleil se lève vers 8 h 45 et se couche vers 17 h 08. Le ciel du soir devient violet, couleur du rêve à la Villa.", "astr": "Horoscope marrant : ton signe se souvient d’une belle chanson. Belle action : arroser une plante et lui dire merci tout bas.", "conc": "La vieille tisseuse garde les fils de mémoire, dorés, violets, turquoise. Chaque fil raconte un souvenir de Lueur, la goutte qui parle.", "etr": "Petite action : créer avec ce qui t’entoure, papier, crayons, cahier à idées. Dessiner, découper avec un grand, inventer un oiseau.", "vie": "Science de la vie : notre cerveau aime les histoires. Écouter un conte, c’est comme tisser des fils entre les souvenirs.", "chron": "Chronique : les almanachs d’autrefois racontaient l’année jour après jour, recettes, dictons et merveilles du ciel, comme le nôtre.", "dict": "« Mémoire du cœur, trésor du matin. » Vesper se souvient de tout, surtout de réfléchir avant de cliquer.", "plat": "Dîner en famille : soupe de légumes d’hiver. Carottes, poireaux, pommes de terre, un grand coupe, toi tu remues.", "jeu": ["Apprendre l’alphabet : A comme âne, B comme bébé, capitale et minuscule côte à côte, Vesper prononce avec toi.", "jeux-alphabet-prenom.html#alphabet", "🔤 Alphabet"], "mus": "Musique du jour : les grenouilles du soir près de l’eau, un concert tout doux pour se souvenir.", "q": "Veux-tu apprendre une lettre avec Vesper ?", "oui": "Bravo ! Dis la lettre à voix haute, Vesper te montre ce que c’est.", "non": "D’accord, les lettres dorment dans le livre, elles se réveilleront avec toi."}, {"date": "Mardi 5 janvier 2027", "court": "Mardi 5 janvier", "pilier": "Pilier du jour : la Veille 🦉", "cal": "Grégorien : 5 janvier 2027 · Républicain, dans l’esprit : 16 nivôse · Hébraïque : 26 Tévet 5787.", "phen": "À Paris, le soleil se lève vers 8 h 44 et se couche vers 17 h 09. Vesper, petit hibou à plumes, veille sur la Villa qui s’endort.", "astr": "Horoscope marrant : ton étoile met son petit bonnet. Belle action : préparer un mot doux pour quelqu’un que tu aimes.", "conc": "Théo et Mete comptent les étoiles, le grand albatros raconte le voyage. Elif la clé de sol chante une note pour la nuit.", "etr": "Petite action : fabriquer un pompon de laine autour de deux doigts, un grand noue le milieu, tu coupes les boucles avec lui.", "vie": "Science de la vie : la nuit, les hiboux voient très bien et entendent le moindre bruit. Vesper écoute la Villa respirer.", "chron": "Chronique : dans les Éthers, la nuit n’est jamais noire, elle est bleu nuit et nacre, avec des étoiles de sel qui brillent.", "dict": "« Veille douce, rêve léger. » On garde les belles questions pour demain matin.", "plat": "Dîner en famille : petits feuilletés dorés avec un grand, et une salade de fruits de saison qui brille comme des perles.", "jeu": ["Retrouve le bon Vesper déguisé parmi ses amis. Écoute la question, touche, ou dis son numéro.", "retrouve-le-bon-vesper.html", "🎄 Jouer"], "mus": "Musique du jour : boîte à musique pour veiller en douceur, pause et arrêter quand tu veux.", "q": "Veux-tu retrouver le bon Vesper déguisé ?", "oui": "Bravo ! Ça chauffe, ça refroidit, ouvre bien les yeux et les oreilles.", "non": "Pas de souci, Vesper garde son bonnet pour demain."}, {"date": "Mercredi 6 janvier 2027", "court": "Mercredi 6 janvier", "pilier": "Pilier du jour : la Nuance 🎨", "cal": "Grégorien : 6 janvier 2027 · Républicain, dans l’esprit : 17 nivôse · Hébraïque : 27 Tévet 5787. Jour des rois et des reines à la galette, pour ceux qui la fêtent.", "phen": "À Paris, le soleil se lève vers 8 h 44 et se couche vers 17 h 11. Lumière dorée sur les toits de coquillage de la Villa Notilus.", "astr": "Horoscope marrant : ton signe choisit une couronne en papier. Belle action : dessiner une couronne pour ta peluche préférée.", "conc": "Mete, architecte et artiste, mélange les nuances : nacre blanche, ivoire bleuté, rosé posé. Théo choisit la couleur du jour.", "etr": "Petite action : couronne en papier doré avec un grand, étoiles de mer dessinées, à porter le temps du goûter.", "vie": "Science de la vie : le violet de l’arc-en-ciel, notre œil capte le rouge et le bleu, et notre cerveau invente la nuance. Violette garde ce secret du vent.", "chron": "Chronique : on partage la galette, on cherche la fève, et à la Villa, c’est Luméria l’étoile de mer qui couronne le gagnant.", "dict": "« Nuance du jour, sourire toujours. » Une question à l’IA allume une petite lumière, alors on réfléchit avant de cliquer.", "plat": "Dîner en famille : galette des rois à la frangipane avec un grand, ou galette aux pommes pour changer, toujours à partager.", "jeu": ["Dessine avec ta voix : dis « une couronne dorée », elle apparaît dans la plage de dessin. Agrandis-la, déplace-la.", "dessine-avec-ta-voix.html", "🎤 Dessiner"], "mus": "Musique du jour : la boule à neige musicale, pour couronner le goûter en douceur.", "q": "Veux-tu dessiner une couronne avec ta voix ?", "oui": "Bravo ! Dis sa couleur, dorée, rose ou turquoise, Vesper la pose dans ton dessin.", "non": "D’accord, la couronne attendra, bien rangée dans le coffre des Éthers."}, {"date": "Jeudi 7 janvier 2027", "court": "Jeudi 7 janvier", "pilier": "Pilier du jour : la Paix 🕊️", "cal": "Grégorien : 7 janvier 2027 · Républicain, dans l’esprit : 18 nivôse · Hébraïque : 28 Tévet 5787.", "phen": "À Paris, le soleil se lève vers 8 h 44 et se couche vers 17 h 12. Sept jours déjà, la lumière a bien grandi depuis le 1er janvier.", "astr": "Horoscope marrant : ton étoile fait un petit tour de manège. Belle action : dessiner un oiseau sur du papier et le faire voler dans ta chambre.", "conc": "Spiréon écoute la mer, Luméria brille, Pèlerine raconte le chemin. Sept jours, sept piliers, et la Villa Notilus toujours en premier.", "etr": "Petite action : trier tes trésors, garder ce qui sert, donner ce qui peut faire plaisir. Le tri, c’est un cadeau pour la planète.", "vie": "Science de la vie : les oiseaux migrateurs voyagent très loin, guidés par les étoiles. Le grand albatros connaît toutes les routes du ciel.", "chron": "Chronique : Théo et Mete ferment le premier cahier de l’année et ouvrent le suivant. L’almanach continue, jour après jour, sans fin.", "dict": "« Sept jours de lumière, et la suite à inventer. » Vesper te guide, émetteur et récepteur, tour à tour.", "plat": "Dîner en famille : petits gâteaux avec un grand. Farine, sucre, œuf, beurre mou, petites boules, le grand s’occupe du four.", "jeu": ["Écoute ton dessin et dessine avec ta voix : Vesper décrit tes couleurs et tes formes, puis tu continues.", "dessine-avec-ta-voix.html", "🎤 Dessiner"], "mus": "Musique du jour : les hirondelles et le coq du matin, de vrais sons de la nature, tout doux.", "q": "Veux-tu continuer l’almanach demain avec Vesper ?", "oui": "Bravo ! Demain, une nouvelle page, de nouvelles merveilles à découvrir.", "non": "Pas de souci, Vesper garde la page au chaud, on reprendra quand tu voudras."}];
+var RUBRIQUES=[["🗓️","Les calendriers","cal","c-ciel"],["🌞","Phénomènes célestes","phen","c-bleu"],["⭐","Vue astrale","astr","c-dore"],["🧭","Concordances","conc","c-rose"],["🎁","Étrennes","etr","c-violet"],["🌱","Science de la vie","vie","c-vert"],["📜","La Chronique","chron","c-jaune"],["💬","Dicton","dict","c-turquoise"],["🍲","Dîner en famille","plat","c-nacre"]];
+var jourActuel=0,texteLoupe="";
+function parler(t){var r=document.getElementById('reponse');try{if(!('speechSynthesis' in window)){r.textContent=t;return;}window.speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang='fr-FR';u.rate=.95;var v=window.speechSynthesis.getVoices().filter(function(x){return x.lang&&x.lang.toLowerCase().indexOf('fr')===0;});if(v.length)u.voice=v[0];window.speechSynthesis.speak(u);}catch(e){r.textContent=t;}}
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');}
+function afficher(i){jourActuel=i;var j=JOURS[i];
+document.querySelectorAll('[data-jour]').forEach(function(b){b.setAttribute('aria-pressed',+b.dataset.jour===i?'true':'false');});
+document.getElementById('date-jour').textContent=j.date;
+document.getElementById('pilier-jour').textContent=j.pilier;
+var h='';
+RUBRIQUES.forEach(function(r){h+='<article class="carte '+r[3]+'"><h2>'+r[0]+' '+r[1]+'</h2><p>'+esc(j[r[2]])+'</p><div class="actions"><button type="button" data-loupe="'+esc(r[1])+'" data-texte="'+esc(j[r[2]])+'">🔎 Voir en grand</button><button type="button" data-ecouter="'+esc(j[r[2]])+'">👂 Écouter</button></div></article>';});
+h+='<article class="carte c-menthe"><h2>🎲 Jeu du jour</h2><p>'+esc(j.jeu[0])+'</p><div class="actions"><a href="'+j.jeu[1]+'">'+esc(j.jeu[2])+'</a><button type="button" data-ecouter="'+esc(j.jeu[0])+'">👂 Écouter</button></div></article>';
+h+='<article class="carte c-dore"><h2>🎄 Musique du jour</h2><p>'+esc(j.mus)+'</p><div class="actions"><a href="ephemeride-27-decembre.html#musique-fetes">🎵 Écouter la musique</a><button type="button" data-ecouter="'+esc(j.mus)+'">👂 Écouter</button></div></article>';
+document.getElementById('grille').innerHTML=h;
+document.getElementById('question-texte').textContent=j.q;
+document.getElementById('reponse').textContent='';
+document.querySelectorAll('[data-loupe]').forEach(function(b){b.addEventListener('click',function(){document.getElementById('loupe-titre').textContent=b.dataset.loupe;document.getElementById('loupe-texte').textContent=b.dataset.texte;texteLoupe=b.dataset.texte;var d=document.getElementById('loupe');if(d.showModal)d.showModal();});});
+document.querySelectorAll('[data-ecouter]').forEach(function(b){b.addEventListener('click',function(){parler(b.dataset.ecouter);});});
+}
+document.querySelectorAll('[data-jour]').forEach(function(b){b.addEventListener('click',function(){afficher(+b.dataset.jour);parler(JOURS[+b.dataset.jour].date+'. '+JOURS[+b.dataset.jour].q);});});
+document.getElementById('btn-oui').addEventListener('click',function(){var t=JOURS[jourActuel].oui;document.getElementById('reponse').textContent=t;parler(t);});
+document.getElementById('btn-non').addEventListener('click',function(){var t=JOURS[jourActuel].non;document.getElementById('reponse').textContent=t;parler(t);});
+document.getElementById('loupe-fermer').addEventListener('click',function(){document.getElementById('loupe').close();});
+document.getElementById('loupe-ecouter').addEventListener('click',function(){parler(texteLoupe);});
+document.querySelectorAll('[data-retour-avant]').forEach(function(b){b.addEventListener('click',function(){if(window.history.length>1){window.history.back();}else{window.location.href='index.html';}});});
+afficher(0);
+</script>
+</body>
+</html>
