@@ -108,8 +108,20 @@ h2,h3{line-height:1.3!important;margin-top:26px!important;margin-bottom:14px!imp
 img.stock,img.illustration-noel{display:block;width:100%;height:auto;border-radius:18px;margin:18px 0 24px}
 @media(max-width:620px){.cases-couleurs,.jours,.retours,.retours-lisible,.actions{gap:14px!important}.carte{padding:20px 18px!important}}
 </style>
+<style id="charte-marine-etoiles-27dec">
+body{background:#0a1633!important;background-image:radial-gradient(2px 2px at 12% 18%,#fff9 50%,transparent 51%),radial-gradient(1.5px 1.5px at 78% 12%,#ffe9a8cc 50%,transparent 51%),radial-gradient(2px 2px at 42% 72%,#fff8 50%,transparent 51%),radial-gradient(1.5px 1.5px at 88% 58%,#bfe3ffcc 50%,transparent 51%),radial-gradient(1.5px 1.5px at 24% 88%,#ffd9ecbb 50%,transparent 51%)!important;background-size:340px 340px,280px 280px,420px 420px,300px 300px,380px 380px!important;color:#111!important;overflow-y:auto!important;height:auto!important;min-height:100dvh}
+.milieu,.centre,.ephemeride,.histoire,aside{overflow:visible!important;min-height:0!important}
+.carte,.case,section,article{background-color:#fff8ec;color:#111}
+.decor-ethers{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.decor-ethers span{position:absolute;opacity:.55;animation:scintille 7s ease-in-out infinite alternate}
+@keyframes scintille{from{transform:translateY(0) rotate(-3deg);opacity:.35}to{transform:translateY(-14px) rotate(3deg);opacity:.7}}
+@media(prefers-reduced-motion:reduce){.decor-ethers span{animation:none}}
+.nav-bas-vesper{position:fixed;left:0;right:0;bottom:0;z-index:90;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));background:#fff8ecf2;border-top:3px solid #b08440}
+.nav-bas-vesper a{display:flex;align-items:center;justify-content:center;gap:6px;min-height:52px;padding:8px;border-radius:16px;background:#fff;color:#111!important;font-weight:700;text-decoration:none;border:2px solid #b08440;text-align:center;line-height:1.2}
+body{padding-bottom:150px!important}
+</style>
 </head>
-<body><nav class="retours-lisible" aria-label="Retours"><button type="button" onclick="if(history.length>1){history.back()}else{location.href='index.html'}">⬅️ Page d’avant</button><a class="maison" href="index.html">🏠 Homepage Villa Notilus</a></nav>
+<body><div class="decor-ethers" aria-hidden="true"><span style="left:4%;top:10%">✦</span><span style="left:88%;top:16%">🐚</span><span style="left:10%;top:64%">⭐</span><span style="left:92%;top:70%">🏮</span><span style="left:48%;top:6%">#</span><span style="left:70%;top:44%">🧬</span><span style="left:22%;top:38%">✧</span><span style="left:82%;top:88%">✦</span></div><nav class="retours-lisible" aria-label="Retours"><button type="button" onclick="if(history.length>1){history.back()}else{location.href='index.html'}">⬅️ Page d’avant</button><a class="maison" href="index.html">🏠 Homepage Villa Notilus</a></nav>
 <header>
 <p class="sur-titre">✦ Villa Notilus ✦</p>
 <h1>Almanach de Vesper*</h1>
@@ -250,5 +262,5 @@ function enluminer(){
 if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',enluminer);}else{enluminer();}
 })();
 </script>
-</body>
+<nav class="nav-bas-vesper" aria-label="Navigation"><a href="index.html">🏠 Homepage Villa Notilus</a><a href="#" onclick="history.back();return false;">⬅️ Page d’avant</a><a href="almanach.html">📖 Almanach</a><a href="episodes.html">📚 Épisodes</a><a href="dessine-avec-ta-voix.html">🎤 Dessine avec ta voix</a><a href="malvoyants.html">👂 Écouter tout</a></nav></body>
 </html>
