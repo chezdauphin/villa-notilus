@@ -350,7 +350,15 @@ footer .mention{color:#000!important;font-size:13px!important}
 .carte.cible-jour{outline:4px solid #f5c86b;outline-offset:3px}
 button,a{touch-action:manipulation}
 </style>
-</head>
+<style id="audit-27dec-desktop">
+/* Navigation : gras couleur, sans soulignement. Vocabulaire .mot-gras gardé à part, en gras cliquable. */
+nav a,.rubriques a,.liens-jour a,.retours a{text-decoration:none!important;font-weight:800}
+.mot-gras{font-weight:bold!important;cursor:pointer}
+@media (min-width:1024px){
+ nav a,.rubriques a,.liens-jour a,.retours a,.menu-bas a,.menu-bas-fixe a{font-size:14px!important;min-height:38px!important;padding:6px 12px!important}
+ button:not(.mot-gras){font-size:15px!important}
+}
+</style></head>
 <body><div class="bandeau-notilus"><span class="petite-etoile" aria-hidden="true">✦</span><a href="index.html" aria-label="Portail Villa Notilus">Villa Notilus</a><span class="petite-etoile" aria-hidden="true">✦</span><a class="btn-malvoyants" href="malvoyants.html" aria-label="Version malvoyants et non-voyants : écouter la Villa Notilus"><span aria-hidden="true">🎧</span> Écouter ✦</a></div><div class="coquillages-promenade" aria-hidden="true"><span>🐚</span><span>🫧</span><span>🐚</span></div>
 <header>
   <h1>L'Éphéméride de Vesper</h1>

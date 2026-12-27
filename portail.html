@@ -297,7 +297,21 @@ footer .mention{color:#000!important;font-size:13px!important}
   main:has(> .ephemeride)>*:first-child{grid-column:1/-1}
 }
 </style>
-</head>
+<style id="audit-27dec-desktop">
+/* Navigation : gras couleur, sans soulignement. Vocabulaire .mot-gras gardé à part, en gras cliquable. */
+nav a,.rubriques a,.liens-jour a,.retours a{text-decoration:none!important;font-weight:800}
+.mot-gras{font-weight:bold!important;cursor:pointer}
+@media (min-width:1024px){
+ nav a,.rubriques a,.liens-jour a,.retours a,.menu-bas a,.menu-bas-fixe a{font-size:14px!important;min-height:38px!important;padding:6px 12px!important}
+ button:not(.mot-gras){font-size:15px!important}
+}
+</style><style id="homepage-carree-27dec">
+main{box-sizing:border-box} main>*{box-sizing:border-box;width:100%}
+section,figure,.langues,.ephemeride{text-align:center;margin-left:auto;margin-right:auto}
+.rubriques{align-items:center;text-align:center}
+.rubriques a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 14px;border-radius:999px;background:#ffd76a;color:#0b5fa5}
+@media (min-width:760px){main{max-width:720px}.rubriques{display:grid;grid-template-columns:1fr 1fr;gap:10px}.rubriques a{width:100%}}
+</style></head>
 <body>
 
 <header class="bandeau">
@@ -332,9 +346,9 @@ footer .mention{color:#000!important;font-size:13px!important}
 
   <section aria-labelledby="horoscope-portail-titre" style="text-align:center;padding:14px 10px">
     <h2 id="horoscope-portail-titre" style="font-size:24px;margin:10px 0 6px">⭐ Horoscope</h2>
-    <p style="font-size:19px;line-height:1.45;margin:6px auto;max-width:560px">Les planètes et les signes sont les amis de Théo et Mete dans les Éthers. Aujourd'hui, de belles choses arrivent : trier tes trésors en jeu, câliner ta peluche, arroser ta plante, caresser ton chat, masser ton gros orteil, créer un petit gâteau, et une blague qui fait pouffer. Mille et une belles actions à la Villa Notilus ! C'est un jeu pour rire !</p>
-    <p style="font-size:26px;letter-spacing:.18em;margin:8px 0" aria-label="Les signes amis des Éthers">♈🦊 ♉🐚 ♊👬 ♋🦀 ♌🦁 ♍🌾 ♎⚖️ ♏🦂 ♐🏹 ♑🐐 ♒💧 ♓🐟</p>
-    <p><a href="almanach.html#carte-horoscope" style="color:#0b5fa5;font-weight:900;text-decoration:none;font-size:19px;padding:10px 16px;border-radius:999px;background:#ffd76a;display:inline-block">⭐ Choisir mon signe ami</a></p>
+    <p style="font-size:17px;line-height:1.4;margin:6px auto;max-width:560px">Les planètes et les signes sont les amis de Théo et Mete dans les Éthers. Aujourd'hui, de belles choses arrivent : trier tes trésors en jeu, câliner ta peluche, arroser ta plante, caresser ton chat, masser ton gros orteil, créer un petit gâteau, et une blague qui fait pouffer. Mille et une belles actions à la Villa Notilus ! C'est un jeu pour rire !</p>
+    <p style="font-size:22px;letter-spacing:.14em;margin:8px 0" aria-label="Les signes amis des Éthers">♈🦊 ♉🐚 ♊👬 ♋🦀 ♌🦁 ♍🌾 ♎⚖️ ♏🦂 ♐🏹 ♑🐐 ♒💧 ♓🐟</p>
+    <p><a href="almanach.html#carte-horoscope" style="color:#0b5fa5;font-weight:900;text-decoration:none;font-size:16px;padding:8px 14px;border-radius:999px;background:#ffd76a;display:inline-block">⭐ Choisir mon signe ami</a></p>
   </section>
   <figure>
     <img src="images/accueil.jpg" alt="Théo et Mete devant la Villa Notilus, dans les Éthers">
