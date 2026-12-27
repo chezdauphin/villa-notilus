@@ -167,6 +167,7 @@ Ton dessin reste sous tes yeux, il grandit en direct avec tes mots.</p>
 </p>
 <div class="barre-voix">
 <button class="micro" id="btn-micro" type="button" aria-label="Dire mes mots pour dessiner">🎤 Dire mes mots</button>
+<button class="micro" id="btn-ecoute-dessin" type="button" aria-label="Écoute ton dessin : Vesper te décrit ton dessin à voix haute" style="background:#8a6fd1">👂 Écoute ton dessin</button>
 <button class="petit" id="btn-effacer" type="button">🧽 Recommencer</button>
 </div>
 <div class="positions" id="positions" aria-label="Où poser, agrandir, rétrécir">
@@ -689,6 +690,44 @@ document.addEventListener("keydown",e=>{
     }else{const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="mon-dessin-villa-notilus.png";a.click();
       etatG.textContent="Ton dessin est gardé dans le téléphone, tu pourras le montrer. 📷";}});
   document.getElementById("btn-imprimer").onclick=()=>{etatG.textContent="Demande à ta maman ou à ton papa de t'imprimer ton dessin. 🖨️";window.print();};
+})();
+
+// ecoute-ton-dessin-js : Vesper décrit le dessin, question-réponse
+(function(){
+  const SENSATIONS={"#3d9be9":"bleu, eau fraîche","#e56aa0":"rose, douceur de pétale","#e14b4b":"rouge, chaleur du cœur",
+  "#f2c14e":"jaune, soleil du matin","#4fae62":"vert, herbe fraîche","#8a6fd1":"violet, rêve du soir",
+  "#f08a3c":"orange, goûter chaud","#3fc1c9":"turquoise, mer claire","#8a5a33":"marron, bois doux",
+  "#e9b949":"doré, lumière qui brille","#ffffff":"blanc, nacre douce","#333a4d":"noir, nuit étoilée"};
+  function positionMot(rec){
+    const horiz=rec.x<220?"à gauche":rec.x>380?"à droite":"au milieu";
+    const vert=rec.y<150?"en haut du dessin":rec.y>290?"en bas du dessin":"au centre";
+    return vert+", "+horiz;
+  }
+  function tailleMot(rec){return rec.s<0.8?"petit":rec.s>1.25?"grand":"moyen";}
+  function decrire(){
+    if(!elements.length)return "Ton dessin est encore tout vide, comme une plage de nacre au matin. Dis un mot, par exemple une grande fleur rose, et je vais le poser pour toi.";
+    const morceaux=elements.map(rec=>{
+      const coul=SENSATIONS[rec.c]||"couleur douce";
+      if(rec.texte)return "le mot écrit « "+rec.texte+" », en "+coul+", "+tailleMot(rec)+", "+positionMot(rec);
+      return rec.nom+", "+coul+", "+tailleMot(rec)+", "+positionMot(rec);
+    });
+    return "Écoute ton dessin. Il y a "+elements.length+(elements.length>1?" trésors":" trésor")+" : "+
+      morceaux.join(" ; ")+". C'est ton dessin, il te ressemble. "+
+      "Veux-tu agrandir quelque chose, le déplacer, changer une couleur, ou écrire un mot doux ? Dis-le-moi, ou touche les grands boutons.";
+  }
+  document.getElementById("btn-ecoute-dessin").onclick=()=>{
+    const texte=decrire();
+    description.textContent=texte; entendu.textContent="👂 Vesper te décrit ton dessin…";
+    try{
+      speechSynthesis.cancel();
+      const voix=new SpeechSynthesisUtterance(texte);
+      voix.lang="fr-FR"; voix.rate=0.92;
+      const fr=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.toLowerCase().startsWith("fr"));
+      if(fr)voix.voice=fr;
+      voix.onend=()=>{entendu.textContent="À toi : dis agrandis, déplace, une couleur, ou écris un mot doux.";};
+      speechSynthesis.speak(voix);
+    }catch(e){ entendu.textContent=texte; }
+  };
 })();
 </script>
 </body>
