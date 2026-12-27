@@ -597,7 +597,7 @@ function construireSignes(d,n){
     var b=document.createElement("button"); b.type="button"; b.textContent=s[0]+" "+s[1];
     if(i===signeChoisi)b.className="choisi";
     b.setAttribute("aria-pressed",i===signeChoisi?"true":"false");
-    b.addEventListener("click",function(){signeChoisi=i;try{localStorage.setItem("vesper-signe",String(i));}catch(e){} construireSignes(choisi,jourAnnee(choisi));});
+    b.addEventListener("click",function(){signeChoisi=i;try{localStorage.setItem("vesper-signe",String(i));}catch(e){} construireSignes(choisi,jourAnnee(choisi));window.__retour&&__retour("Ton signe : "+SIGNES[i][1]+".");});
     boite.appendChild(b);
   });
   document.getElementById("horoscope-texte").textContent=texteHoroscope(d,n);
@@ -833,7 +833,7 @@ function construireFiches(){
     var b=document.createElement("button"); b.type="button";
     b.textContent=f[1]+" ("+nb+")";
     b.setAttribute("aria-pressed",familleChoisie===f[0]?"true":"false");
-    b.addEventListener("click",function(){familleChoisie=f[0];construireFiches();});
+    b.addEventListener("click",function(){familleChoisie=f[0];construireFiches();window.__retour&&__retour(f[1]+" : "+nb+" fiches.");});
     boite.appendChild(b);
   });
   var visibles=familleChoisie==="toutes"?fiches:fiches.filter(function(x){return x.famille===familleChoisie;});
@@ -915,14 +915,14 @@ function construireCalendrier(){
       b.setAttribute("aria-label","Ouvrir la page du "+jour+" "+MOIS[choisi.getMonth()]);
       if(jour===choisi.getDate())b.className="choisi";
       if(choisi.getMonth()===aujourdhui.getMonth()&&choisi.getFullYear()===aujourdhui.getFullYear()&&jour===aujourdhui.getDate())b.classList.add("aujourdhui");
-      b.addEventListener("click",function(){choisi=new Date(choisi.getFullYear(),choisi.getMonth(),jour,12);afficher();});
+      b.addEventListener("click",function(){choisi=new Date(choisi.getFullYear(),choisi.getMonth(),jour,12);afficher();window.__retour&&__retour(dateLongue(choisi)+".");});
       cal.appendChild(b);
     })(j);
   }
 }
 document.getElementById("jour-avant").addEventListener("click",function(){choisi.setDate(choisi.getDate()-1);afficher();});
 document.getElementById("jour-apres").addEventListener("click",function(){choisi.setDate(choisi.getDate()+1);afficher();});
-document.getElementById("jour-aujourdhui").addEventListener("click",function(){choisi=new Date(aujourdhui);afficher();});
+document.getElementById("jour-aujourdhui").addEventListener("click",function(){choisi=new Date(aujourdhui);afficher();window.__retour&&__retour("Aujourd'hui : "+dateLongue(choisi)+".");});
 // --- Navigation : activité à droite, grand écran, retour exactement au même endroit ---
 var dernierBouton=null, positions=null;
 function memoriserPositions(){
@@ -992,13 +992,13 @@ document.querySelectorAll("[data-ecouter]").forEach(function(b){
     var el=document.getElementById(b.getAttribute("data-ecouter"));
     if(!el)return;
     var texte=el.textContent.trim(); if(!texte)return;
-    if(!("speechSynthesis" in window)){alert("La lecture à voix haute n'est pas possible sur cet appareil.");return;}
+    if(!("speechSynthesis" in window)||typeof SpeechSynthesisUtterance==="undefined"){window.__retour&&__retour("La voix ne peut pas lire ici, le texte est sous tes yeux.");return;}
     window.speechSynthesis.cancel();
     var voix=new SpeechSynthesisUtterance(texte);
     voix.lang="fr-FR"; voix.rate=0.92; voix.pitch=1.05;
     var fr=window.speechSynthesis.getVoices().filter(function(v){return v.lang&&v.lang.indexOf("fr")===0;});
     if(fr.length)voix.voice=fr[0];
-    window.speechSynthesis.speak(voix);
+    var _b=document.activeElement,_t=_b&&_b.textContent;if(_b&&_b.tagName==="BUTTON")_b.textContent="👂 Je te lis…";voix.onend=voix.onerror=function(){if(_b&&_t)_b.textContent=_t;};window.__retour&&__retour("Vesper te lit à voix haute…");window.speechSynthesis.speak(voix);
   });
 });
 afficher();
@@ -1027,5 +1027,8 @@ if(location.hash){var cible=location.hash.slice(1);setTimeout(function(){allerCa
 <div class="pied-notilus" role="contentinfo" style="text-align:center;font-size:12px;line-height:1.5;opacity:.85;padding:14px 12px 92px">© 2026 Villa Notilus™ · « Savoir, c’est voir »<br><span style="font-size:11px">Autrice : Nathalie Dauphin</span><br><a href="mailto:vesper.villanotilus@gmail.com" aria-label="Écrire à Vesper" style="color:inherit">✦ Villa Notilus, Impasse des 7 piliers — cap sur les Éthers, cap sur Vesper, l’étoile de sel qui dirige la Villa ✦</a><br><span style="font-size:11px">Adresse imaginaire, pour rêver — le lien ouvre la boîte aux lettres de Vesper.</span></div>
 <nav class="menu-bas-fixe" aria-label="Menu fixe du bas"><a href="index.html"><span class="icone" aria-hidden="true">🏠</span><span>Accueil</span></a><a href="episodes.html#sommaire"><span class="icone" aria-hidden="true">📖</span><span>Épisodes</span></a><a href="almanach.html" class="actif" aria-current="page"><span class="icone" aria-hidden="true">📅</span><span>Éphéméride</span></a><a href="renseignements.html"><span class="icone" aria-hidden="true">ℹ️</span><span>Infos</span></a><a class="contact-mail" href="mailto:vesper.villanotilus@gmail.com" aria-label="Écrire à Vesper : vesper.villanotilus@gmail.com" title="Écrire à Vesper"><span class="icone" aria-hidden="true">📬</span><span>Écrire</span></a></nav>
 <script src="pwa.js"></script>
+<script>
+window.__retour=function(msg){var e=document.getElementById("retour-visible");if(!e){e=document.createElement("p");e.id="retour-visible";e.setAttribute("aria-live","polite");e.style.cssText="position:fixed;left:50%;transform:translateX(-50%);bottom:92px;z-index:9999;background:#fff3d6;color:#24304d;font-weight:bold;padding:10px 18px;border-radius:999px;border:2px solid #e8c87a;box-shadow:0 6px 20px rgba(0,0,0,.25);max-width:92vw;text-align:center";document.body.appendChild(e);}e.textContent=msg;e.style.display="block";clearTimeout(e._t);e._t=setTimeout(function(){e.style.display="none";},2800);};
+</script>
 </body>
 </html>
