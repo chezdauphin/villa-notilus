@@ -234,7 +234,7 @@ render();
    Ordinateur et tablette (760 px et plus) : le menu quitte le bas, où il
    formait deux bandeaux avec le pied, et devient une frame sobre et séparée
    juste sous le bandeau du haut. En bas, un seul bandeau simple : les
-   mentions, le contact, la naissance du site, © et ™ en petits signes.
+   mentions, le contact, la naissance du site, © en petit signe.
    Téléphone (< 760 px) : rien ne change, menu en bas comme avant. */
 (function(){
 "use strict";
@@ -272,7 +272,7 @@ var pied=document.createElement("div");
 pied.className="pied-legal";
 pied.setAttribute("role","contentinfo");
 pied.innerHTML="<span>© 2026 Villa Notilus</span><span aria-hidden=\"true\">·</span>"
-+"<span><span class=\"signe\">™</span> Vesper</span><span aria-hidden=\"true\">·</span>"
++"<span>Vesper</span><span aria-hidden=\"true\">·</span>"
 +"<a href=\"renseignements.html\">Mentions légales</a>";
 if(!document.querySelector(".pied-legal"))document.body.appendChild(pied);
 
