@@ -2,11 +2,13 @@
    Hors-ligne doux : les pages et les images déjà vues restent
    disponibles sans connexion. Les audios ne sont gardés qu'après
    écoute (55 Mo en tout : on n'impose rien au téléphone). */
-const CACHE = 'villa-notilus-v1';
+const CACHE = 'villa-notilus-v2-27dec-soir';
 const COQUILLE = [
   './', './index.html', './portail.html', './accueil.html',
   './episodes.html', './almanach.html', './malvoyants.html',
-  './renseignements.html', './vesper.js', './i18n.js', './pwa.js',
+  './renseignements.html', './ephemeride-27-decembre.html',
+  './proto-jeu-image-episode1.html', './dessine-avec-ta-voix.html',
+  './retrouve-le-bon-vesper.html', './vesper.js', './i18n.js', './pwa.js',
   './manifest.webmanifest',
   './icons/icon-192.png', './icons/icon-512.png',
   './icons/icon-maskable-512.png', './icons/apple-touch-icon.png',
@@ -36,7 +38,7 @@ self.addEventListener('fetch', (e) => {
   if (url.origin !== self.location.origin) return; // polices Google etc. : réseau direct
 
   // Pages : réseau d'abord (toujours la dernière version), cache en secours hors-ligne.
-  if (req.mode === 'navigate') {
+  if (req.mode === 'navigate' || /\.(?:html|js|css|webmanifest)$/.test(url.pathname)) {
     e.respondWith(
       fetch(req)
         .then((rep) => {

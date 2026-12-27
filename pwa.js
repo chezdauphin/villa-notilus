@@ -8,7 +8,19 @@
 
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {
-      navigator.serviceWorker.register('sw.js').catch(function () { /* hors-ligne indisponible, le site marche quand même */ });
+      navigator.serviceWorker.register('sw.js').then(function (reg) {
+        reg.update(); // chercher doucement la dernière version à chaque ouverture
+        var recharge = false;
+        navigator.serviceWorker.addEventListener('controllerchange', function () {
+          if (recharge) return; recharge = true;
+          try {
+            if (!sessionStorage.getItem('villa-maj')) {
+              sessionStorage.setItem('villa-maj', '1');
+              window.location.reload(); // une seule fois, pour voir la nouvelle version
+            }
+          } catch (e) { /* le site marche quand même */ }
+        });
+      }).catch(function () { /* hors-ligne indisponible, le site marche quand même */ });
     });
   }
 
