@@ -14,7 +14,7 @@ body{margin:0;font-family:Georgia,'Times New Roman',serif;color:var(--ink);backg
 body.contraste{background:#000;color:#ffe600}
 body.contraste a,body.contraste button{color:#ffe600!important;background:#000!important;border-color:#ffe600!important}
 body.contraste .carte{background:#000;border-color:#ffe600}
-main{max-width:860px;margin:0 auto;padding:14px 16px 40px;text-align:center}
+main{max-width:1180px;margin:0 auto;padding:14px 16px 40px;text-align:center}
 h1{font-size:calc(34px*var(--scale));margin:10px 0 4px;line-height:1.15}
 h2{font-size:calc(24px*var(--scale));margin:26px 0 10px}
 .sous{font-style:italic;margin:0 0 8px}
@@ -32,7 +32,7 @@ a:hover,a:focus,button:hover,button:focus{filter:brightness(1.12);transform:tran
 .petit{font:inherit;font-weight:bold;color:var(--ink);background:#fff3d6;border:2px solid #e8c87a;border-radius:999px;padding:8px 16px;cursor:pointer;margin:4px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:760px;margin:0 auto}
 .chip{font:inherit;font-weight:bold;border-radius:999px;padding:10px 16px;cursor:pointer;border:2px solid #d9c9a8;background:#fff;color:var(--ink);font-size:calc(17px*var(--scale))}
-#dessin{width:100%;max-width:640px;height:auto;border-radius:22px;background:linear-gradient(180deg,#eaf5ff,#fff4e6);border:2px solid #e8c87a}
+#dessin{width:100%;max-width:720px;max-height:44vh;height:auto;display:block;margin:0 auto;touch-action:pan-y;border-radius:22px;background:linear-gradient(180deg,#eaf5ff,#fff4e6);border:2px solid #e8c87a}
 body.contraste #dessin{background:#111}
 #etat{font-weight:bold;min-height:1.5em}
 #entendu{font-style:italic;min-height:1.5em}
@@ -41,8 +41,22 @@ body.contraste #dessin{background:#111}
 .reglages{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center}
 input[type=range]{width:160px;height:32px}
 footer{font-size:15px;padding:14px;text-align:center}
-.forme{transform-origin:center;animation:apparait 1.1s ease both}
-@keyframes apparait{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:scale(1)}}
+.forme{animation:apparait .7s ease both;cursor:grab;touch-action:none}
+.forme:active{cursor:grabbing}
+.forme.choisi{filter:drop-shadow(0 0 7px #f2c14e)}
+@keyframes apparait{from{opacity:0}to{opacity:1}}
+.atelier{display:block}
+.plage{position:sticky;top:6px;z-index:30;background:linear-gradient(180deg,#fffaf0,#fff3e2);border:2px solid #e8c87a;border-radius:22px;padding:10px 12px 12px;margin:12px 0;box-shadow:0 10px 28px rgba(90,60,10,.20)}
+body.contraste .plage{background:#000;border-color:#ffe600}
+.plage h2{margin:2px 0 8px}
+.barre-voix{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;margin-top:8px}
+.barre-voix .micro{margin:0;padding:12px 22px;font-size:calc(20px*var(--scale))}
+.positions{display:flex;gap:6px;justify-content:flex-start;overflow-x:auto;padding:8px 2px 2px;-webkit-overflow-scrolling:touch}
+.positions button{flex:0 0 auto;font:inherit;font-weight:bold;font-size:calc(16px*var(--scale));color:var(--ink);background:#fff;border:2px solid #e8c87a;border-radius:999px;padding:9px 14px;cursor:pointer}
+.positions button.attente{background:#ffe9b8;border-color:var(--gold)}
+#description{margin:6px 0 0;font-weight:bold}
+@media(min-width:900px){.atelier{display:grid;grid-template-columns:minmax(430px,1.15fr) minmax(330px,.85fr);gap:18px;align-items:start}.plage{top:12px;margin:0}#dessin{max-height:56vh}.controles .carte{margin-top:0}}
+@media(max-width:640px){h1{font-size:calc(28px*var(--scale))}.plage{top:4px;padding:8px}#dessin{max-height:40vh}}
 @media(min-width:1024px){body{font-size:calc(18px*var(--scale))}.retours a,.retours button{font-size:16px;padding:7px 13px}.chip{font-size:16px;padding:8px 13px}}
 </style>
 </head>
@@ -59,32 +73,12 @@ footer{font-size:15px;padding:14px;text-align:center}
 <p class="sous">Villa Notilus — « Savoir, c'est voir »</p>
 <p>Bonjour, je suis Vesper, ton guide pour la Villa Notilus.<br>
 Choisis un dessin, écoute ma phrase, puis dis tes mots.<br>
-Ton dessin apparaîtra petit à petit.</p>
+Ton dessin reste sous tes yeux, il grandit en direct avec tes mots.</p>
 <p><button class="ecouter" id="btn-intro" type="button">👂 Écouter Vesper</button></p>
-<p id="etat" aria-live="polite"></p>
-<p>
-<button class="petit" id="btn-pause" type="button" hidden>⏸️ Pause</button>
-<button class="petit" id="btn-stop" type="button" hidden>⏹️ Arrêter</button>
-</p>
 
-<section class="carte" aria-labelledby="t-choisis">
-<h2 id="t-choisis">⭐ Choisis ton dessin</h2>
-<div class="grille" id="sujets"></div>
-</section>
-
-<section class="carte" aria-labelledby="t-parle">
-<h2 id="t-parle">🎤 À toi de parler</h2>
-<p>Un parent ou un accompagnateur reste près de toi.<br>
-Rien n'est enregistré, rien n'est envoyé, tout reste sur ton appareil.</p>
-<p><button class="micro" id="btn-micro" type="button" aria-label="Dire mes mots pour dessiner">🎤 Dire mes mots</button></p>
-<p id="entendu" aria-live="polite"></p>
-<p>Tu peux aussi toucher des mots, ça dessine aussi :</p>
-<div class="chips" id="chips" aria-label="Mots à toucher pour dessiner"></div>
-<p><button class="petit" id="btn-effacer" type="button">🧽 Recommencer le dessin</button></p>
-</section>
-
-<section aria-labelledby="t-dessin">
-<h2 id="t-dessin">🎨 Ton dessin grandit</h2>
+<div class="atelier">
+<section class="plage" aria-labelledby="t-dessin">
+<h2 id="t-dessin">🎨 Ton dessin, en direct</h2>
 <svg id="dessin" viewBox="0 0 600 420" role="img" aria-label="Ton dessin, il grandit avec tes mots">
 <defs>
 <linearGradient id="nacre" x1="0" y1="0" x2="1" y2="1">
@@ -100,7 +94,50 @@ Rien n'est enregistré, rien n'est envoyé, tout reste sur ton appareil.</p>
 <text id="vide" x="300" y="215" text-anchor="middle" font-size="24" fill="#6b7a99" font-family="Georgia,serif">Dis un mot, ton dessin va apparaître…</text>
 </svg>
 <p id="description" aria-live="polite"></p>
+<p id="entendu" aria-live="polite"></p>
+<p id="etat" aria-live="polite"></p>
+<p>
+<button class="petit" id="btn-pause" type="button" hidden>⏸️ Pause</button>
+<button class="petit" id="btn-stop" type="button" hidden>⏹️ Arrêter</button>
+</p>
+<div class="barre-voix">
+<button class="micro" id="btn-micro" type="button" aria-label="Dire mes mots pour dessiner">🎤 Dire mes mots</button>
+<button class="petit" id="btn-effacer" type="button">🧽 Recommencer</button>
+</div>
+<div class="positions" id="positions" aria-label="Où poser, agrandir, rétrécir">
+<button type="button" data-pos="gauche">⬅️ À gauche</button>
+<button type="button" data-pos="droite">➡️ À droite</button>
+<button type="button" data-pos="haut">⬆️ En haut</button>
+<button type="button" data-pos="bas">⬇️ En bas</button>
+<button type="button" data-pos="milieu">⏺️ Au milieu</button>
+<button type="button" data-pos="diagonale">↗️ En diagonale</button>
+<button type="button" data-pos="horizontale">↔️ À l'horizontale</button>
+<button type="button" data-pos="verticale">↕️ À la verticale</button>
+<button type="button" data-pos="coin-haut-gauche">↖️ Coin en haut à gauche</button>
+<button type="button" data-pos="coin-haut-droite">↗️ Coin en haut à droite</button>
+<button type="button" data-pos="coin-bas-gauche">↙️ Coin en bas à gauche</button>
+<button type="button" data-pos="coin-bas-droite">↘️ Coin en bas à droite</button>
+<button type="button" data-act="agrandis">🔺 Agrandis</button>
+<button type="button" data-act="retrecis">🤏 Rétrécis</button>
+<button type="button" data-act="encore">➕ Encore un</button>
+<button type="button" data-act="enleve">🧽 Enlève</button>
+</div>
+<p style="margin:6px 0 0">Dis par exemple : « une grande fleur rose », puis « agrandis la fleur », « déplace le nuage à gauche », « en diagonale », « dans le coin en haut ». Tu peux aussi glisser les formes avec ton doigt.</p>
 </section>
+<div class="controles">
+<section class="carte" aria-labelledby="t-choisis">
+<h2 id="t-choisis">⭐ Choisis ton dessin</h2>
+<div class="grille" id="sujets"></div>
+</section>
+
+<section class="carte" aria-labelledby="t-parle">
+<h2 id="t-parle">🎤 À toi de parler</h2>
+<p>Un parent ou un accompagnateur reste près de toi.<br>
+Rien n'est enregistré, rien n'est envoyé, tout reste sur ton appareil.</p>
+<p>Tu peux aussi toucher des mots, ça dessine aussi :</p>
+<div class="chips" id="chips" aria-label="Mots à toucher pour dessiner"></div>
+</section>
+
 
 <section class="carte" aria-labelledby="t-reglages">
 <h2 id="t-reglages">🔎 À ton rythme</h2>
@@ -125,6 +162,8 @@ un personnage dit un mot, l'autre dessine, puis on échange.
 Ici, on essaie seulement, en famille, rien n'est envoyé.</p>
 </section>
 
+</div>
+</div>
 <nav class="retours" aria-label="Retours">
 <a href="index.html">🏠 Accueil, portail Villa Notilus</a>
 <button type="button" data-avant>⬅️ Page d'avant</button>
@@ -146,7 +185,7 @@ const SUJETS=[
 {id:"nacre",sym:"🌈",nom:"La nacre",phrase:"Décris la nacre avec ta voix et ta sensibilité"}
 ];
 const CHIPS=["🌸 fleur","💧 goutte","🐚 coquillage","☁️ nuage","🦪 perle","⭐ étoile","❤️ cœur","☀️ soleil","🌙 lune","🌳 arbre","⛵ bateau","🦋 papillon","🔵 bleu","🌸 rose","🔴 rouge","🟡 jaune","🟢 vert","🟣 violet","🟠 orange","✨ doré","⭕ rond","🔺 grand","🤏 petit","✨ ça brille"];
-let sujet="fleur", couleur="#e56aa0", echelle=1, compteur=0, motsCompris=[];
+let sujet="fleur", couleur="#e56aa0", echelle=1, compteur=0, motsCompris=[], elements=[], dernier=null;
 const etat=document.getElementById("etat"), entendu=document.getElementById("entendu"),
 description=document.getElementById("description"), toile=document.getElementById("toile");
 let lecteur=new Audio(), enPause=false;
@@ -179,7 +218,7 @@ SUJETS.forEach(s=>{
     sujet=s.id;
     grille.querySelectorAll(".sujet").forEach(x=>x.setAttribute("aria-pressed","false"));
     b.setAttribute("aria-pressed","true");
-    dessinerMot(s.id==="personnages"?"vesper":s.id);
+    const rec=ajouter(s.id==="personnages"?"vesper":s.id,s.nom);demanderOu(rec);
     jouer(s.id,s.phrase+"…");
   };
   grille.appendChild(b);
@@ -191,7 +230,7 @@ CHIPS.forEach(c=>{
   chips.appendChild(b);
 });
 document.getElementById("btn-effacer").onclick=()=>{
-  toile.innerHTML="";compteur=0;motsCompris=[];
+  toile.innerHTML="";compteur=0;motsCompris=[];elements=[];dernier=null;
   document.getElementById("vide").style.display="";
   description.textContent="";entendu.textContent="On recommence, choisis un dessin.";
 };
@@ -212,75 +251,209 @@ function pos(){
   const places=[[300,210],[170,170],[430,170],[200,300],[410,300],[300,120],[120,260],[490,260],[300,320],[160,90],[450,90]];
   return places[compteur%places.length];
 }
-function ajouter(svg,nom){
-  document.getElementById("vide").style.display="none";
-  const g=document.createElementNS("http://www.w3.org/2000/svg","g");
-  g.setAttribute("class","forme");g.innerHTML=svg;toile.appendChild(g);
-  compteur++;motsCompris.push(nom);
-  description.textContent="Ton dessin : "+motsCompris.join(", ")+".";
+const ZONES={gauche:[135,215],droite:[465,215],haut:[300,105],bas:[300,320],milieu:[300,210],"coin-haut-gauche":[110,100],"coin-haut-droite":[490,100],"coin-bas-gauche":[110,325],"coin-bas-droite":[490,325]};
+function appliquer(rec){
+  rec.g.setAttribute("transform","translate("+rec.x+","+rec.y+") scale("+rec.s+")");
+  elements.forEach(e=>e.g.classList.toggle("choisi",e===dernier));
+  description.textContent="Ton dessin : "+elements.map(e=>e.nom).join(", ")+".";
 }
-function dessinerMot(mot){
-  const [x,y]=pos(), s=echelle, c=couleur;
-  const T=(inner)=>'<g transform="translate('+x+','+y+') scale('+s+')">'+inner+'</g>';
+function ajouter(mot,nom,zone){
+  document.getElementById("vide").style.display="none";
+  const [x,y]=(zone&&ZONES[zone])?ZONES[zone]:pos();
+  const g=document.createElementNS("http://www.w3.org/2000/svg","g");
+  g.setAttribute("class","forme");g.setAttribute("role","button");
+  g.setAttribute("aria-label",nom+", glisse avec ton doigt pour le déplacer");
+  const rec={mot:mot,nom:nom,g:g,x:x,y:y,s:echelle,c:couleur};
+  g.innerHTML=formeSVG(mot,rec.c);
+  toile.appendChild(g);elements.push(rec);dernier=rec;compteur++;
+  appliquer(rec);brancherGlisser(rec);
+  return rec;
+}
+function brancherGlisser(rec){
+  const svg=document.getElementById("dessin");let dx=0,dy=0,bouge=false;
+  function point(e){const pt=svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;
+    return pt.matrixTransform(svg.getScreenCTM().inverse());}
+  rec.g.addEventListener("pointerdown",e=>{e.preventDefault();dernier=rec;appliquer(rec);
+    const p=point(e);dx=rec.x-p.x;dy=rec.y-p.y;bouge=true;
+    try{rec.g.setPointerCapture(e.pointerId);}catch(_){}});
+  rec.g.addEventListener("pointermove",e=>{if(!bouge)return;const p=point(e);
+    rec.x=Math.max(35,Math.min(565,p.x+dx));rec.y=Math.max(35,Math.min(385,p.y+dy));appliquer(rec);});
+  const fin=()=>{if(bouge){bouge=false;entendu.textContent="Bravo, tu as posé "+rec.nom+".";}};
+  rec.g.addEventListener("pointerup",fin);rec.g.addEventListener("pointercancel",fin);
+}
+function demanderOu(rec){
+  document.querySelectorAll("#positions button").forEach(b=>b.classList.add("attente"));
+  entendu.textContent="Bravo, "+rec.nom+" est dans ton dessin. Où je le pose ? Dis à gauche, à droite, en haut, en bas, au milieu, ou glisse-le avec ton doigt.";
+}
+function formeSVG(mot,c){
   const formes={
-    fleur:T('<g fill="'+c+'">'+[0,60,120,180,240,300].map(a=>'<ellipse cx="0" cy="-42" rx="24" ry="42" transform="rotate('+a+')"/>').join("")+'</g><circle r="22" fill="#f2c14e"/><path d="M0 30 Q6 90 -4 130" stroke="#4fae62" stroke-width="9" fill="none" stroke-linecap="round"/><ellipse cx="-26" cy="95" rx="26" ry="13" fill="#4fae62" transform="rotate(-25 -26 95)"/>'),
-    goutte:T('<path d="M0 -85 C35 -35 55 5 55 38 A55 55 0 1 1 -55 38 C-55 5 -35 -35 0 -85Z" fill="'+(c==="#e56aa0"?"#6fc3ef":c)+'"/><circle cx="-18" cy="30" r="7" fill="#24304d"/><circle cx="18" cy="30" r="7" fill="#24304d"/><path d="M-16 52 Q0 66 16 52" stroke="#24304d" stroke-width="5" fill="none" stroke-linecap="round"/><ellipse cx="-30" cy="8" rx="10" ry="20" fill="#ffffff" opacity=".65" transform="rotate(-18 -30 8)"/>'),
-    theo:T('<circle cy="-45" r="42" fill="#ffd9b3"/><path d="M-42 -58 Q-30 -95 0 -92 Q34 -95 42 -58 Q20 -74 0 -70 Q-22 -74 -42 -58Z" fill="#6b4423"/><path d="M-46 -72 Q0 -108 46 -72 L46 -60 Q0 -84 -46 -60Z" fill="#8a5a33"/><circle cx="-15" cy="-42" r="5" fill="#24304d"/><circle cx="15" cy="-42" r="5" fill="#24304d"/><path d="M-12 -24 Q0 -14 12 -24" stroke="#24304d" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M-34 0 L34 0 L44 95 L-44 95Z" fill="#8a5a33"/><path d="M-14 0 L14 0 L18 95 L-18 95Z" fill="#fff3d6"/><circle cx="-30" cy="-78" r="13" fill="none" stroke="#3d9be9" stroke-width="5"/><circle cx="30" cy="-78" r="13" fill="none" stroke="#3d9be9" stroke-width="5"/>'),
-    mete:T('<circle cy="-45" r="42" fill="#ffd9b3"/><path d="M-40 -60 L-28 -98 L-12 -70 L0 -104 L14 -70 L30 -98 L40 -60 Q0 -80 -40 -60Z" fill="#22283a"/><circle cx="-15" cy="-42" r="16" fill="none" stroke="#3d9be9" stroke-width="5"/><circle cx="15" cy="-42" r="16" fill="none" stroke="#3d9be9" stroke-width="5"/><circle cx="-15" cy="-42" r="4" fill="#24304d"/><circle cx="15" cy="-42" r="4" fill="#24304d"/><path d="M-12 -22 Q0 -12 12 -22" stroke="#24304d" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M-36 0 L36 0 L44 95 L-44 95Z" fill="#22283a"/>'),
-    vesper:T('<ellipse rx="48" ry="58" fill="#7a5c3e"/><ellipse cy="14" rx="32" ry="38" fill="#f3e2c2"/><circle cx="-17" cy="-22" r="15" fill="#fff"/><circle cx="17" cy="-22" r="15" fill="#fff"/><circle cx="-17" cy="-22" r="6" fill="#24304d"/><circle cx="17" cy="-22" r="6" fill="#24304d"/><path d="M-8 -4 L8 -4 L0 8Z" fill="#f08a3c"/><path d="M-46 -40 L-20 -62 M46 -40 L20 -62" stroke="#7a5c3e" stroke-width="10" stroke-linecap="round"/><text x="34" y="-58" font-size="30" fill="#e9b949">✦</text>'),
-    albatros:T('<ellipse rx="58" ry="30" fill="#ffffff"/><circle cx="52" cy="-18" r="20" fill="#ffffff"/><path d="M68 -18 L104 -10 L68 -2Z" fill="#f2c14e"/><circle cx="56" cy="-22" r="4" fill="#24304d"/><path d="M-20 -12 Q-95 -70 -130 -34 Q-70 -22 -28 8Z" fill="#eef3fa"/><path d="M-10 14 Q-70 52 -104 34 Q-48 22 -16 -2Z" fill="#dde8f5"/>'),
-    spireon:T('<circle r="52" fill="#d99a4e"/><path d="M0 0 m-38 0 a38 38 0 1 1 38 38 a28 28 0 1 0 -28 -28 a17 17 0 1 1 17 17" fill="none" stroke="#8a5a33" stroke-width="9" stroke-linecap="round"/>'),
-    luméria:T('<path d="M0 -70 L18 -24 L66 -22 L28 8 L40 56 L0 28 L-40 56 L-28 8 L-66 -22 L-18 -24Z" fill="#f2a65a"/><circle cx="-13" cy="-4" r="5" fill="#24304d"/><circle cx="13" cy="-4" r="5" fill="#24304d"/><path d="M-12 12 Q0 22 12 12" stroke="#24304d" stroke-width="4" fill="none" stroke-linecap="round"/>'),
-    pelerine:T('<path d="M0 62 L-62 -30 A72 72 0 0 1 62 -30Z" fill="url(#nacre)" stroke="#d99a4e" stroke-width="4"/>'+[-45,-25,0,25,45].map(a=>'<path d="M0 58 L'+a+' -44" stroke="#d99a4e" stroke-width="4"/>').join("")),
-    coquillage:T('<path d="M0 62 L-62 -30 A72 72 0 0 1 62 -30Z" fill="'+c+'" stroke="#b97e10" stroke-width="4"/>'+[-45,-25,0,25,45].map(a=>'<path d="M0 58 L'+a+' -44" stroke="#ffffff" stroke-width="4" opacity=".7"/>').join("")),
-    nuage:T('<g fill="'+(c==="#e56aa0"?"#ffffff":c)+'"><ellipse cx="-38" cy="14" rx="44" ry="30"/><ellipse cx="8" cy="-12" rx="52" ry="40"/><ellipse cx="48" cy="16" rx="40" ry="27"/></g>'),
-    perle:T('<circle r="46" fill="url(#nacre)" stroke="#e3c8d8" stroke-width="3"/><ellipse cx="-16" cy="-18" rx="14" ry="9" fill="#ffffff" opacity=".9" transform="rotate(-25 -16 -18)"/><text x="38" y="-40" font-size="28" fill="#e9b949">✦</text>'),
-    nacre:T('<path d="M-95 30 Q-60 -70 0 -78 Q70 -70 95 30 Q50 78 0 78 Q-55 78 -95 30Z" fill="url(#nacre)" stroke="#e3c8d8" stroke-width="3"/><path d="M-70 20 Q0 -42 72 18" fill="none" stroke="#f2a9c4" stroke-width="8" opacity=".7"/><path d="M-58 44 Q0 -8 60 42" fill="none" stroke="#9cc8ef" stroke-width="8" opacity=".7"/>'),
-    etoile:T('<path d="M0 -62 L16 -20 L60 -18 L26 8 L38 52 L0 26 L-38 52 L-26 8 L-60 -18 L-16 -20Z" fill="'+(c==="#e56aa0"?"#f2c14e":c)+'"/>'),
-    coeur:T('<path d="M0 52 C-70 6 -58 -52 -24 -52 C-8 -52 0 -40 0 -30 C0 -40 8 -52 24 -52 C58 -52 70 6 0 52Z" fill="'+(c==="#e56aa0"?"#e14b6a":c)+'"/>'),
-    soleil:T('<g stroke="#f2a65a" stroke-width="8" stroke-linecap="round">'+[0,45,90,135,180,225,270,315].map(a=>'<line x1="0" y1="-58" x2="0" y2="-78" transform="rotate('+a+')"/>').join("")+'</g><circle r="48" fill="#ffd94e"/><circle cx="-15" cy="-6" r="5" fill="#24304d"/><circle cx="15" cy="-6" r="5" fill="#24304d"/><path d="M-15 12 Q0 24 15 12" stroke="#24304d" stroke-width="4" fill="none" stroke-linecap="round"/>'),
-    lune:T('<path d="M38 -58 A66 66 0 1 0 38 58 A52 52 0 1 1 38 -58Z" fill="#f2d98c"/>'),
-    arbre:T('<rect x="-10" y="18" width="20" height="72" rx="8" fill="#8a5a33"/><circle cy="-28" r="56" fill="'+(c==="#e56aa0"?"#4fae62":c)+'"/><circle cx="-42" cy="2" r="34" fill="'+(c==="#e56aa0"?"#63c276":c)+'"/><circle cx="42" cy="2" r="34" fill="'+(c==="#e56aa0"?"#63c276":c)+'"/>'),
-    bateau:T('<path d="M-72 28 L72 28 L48 66 L-48 66Z" fill="#b97e4e"/><rect x="-4" y="-66" width="8" height="94" fill="#8a5a33"/><path d="M6 -64 L6 20 L62 20Z" fill="#ffffff"/><path d="M-8 -48 L-8 20 L-48 20Z" fill="url(#nacre)"/>'),
-    papillon:T('<ellipse cx="-34" cy="-18" rx="36" ry="26" fill="'+c+'" transform="rotate(-25 -34 -18)"/><ellipse cx="34" cy="-18" rx="36" ry="26" fill="'+c+'" transform="rotate(25 34 -18)"/><ellipse cx="-28" cy="24" rx="28" ry="20" fill="'+c+'" opacity=".75" transform="rotate(20 -28 24)"/><ellipse cx="28" cy="24" rx="28" ry="20" fill="'+c+'" opacity=".75" transform="rotate(-20 28 24)"/><ellipse rx="9" ry="42" fill="#4a3b5c"/>'),
-    poisson:T('<ellipse rx="58" ry="34" fill="'+(c==="#e56aa0"?"#f08a3c":c)+'"/><path d="M52 0 L92 -34 L92 34Z" fill="'+(c==="#e56aa0"?"#e56aa0":c)+'"/><circle cx="-30" cy="-8" r="6" fill="#24304d"/>'),
-    rond:T('<circle r="46" fill="'+c+'"/>'),
-    brille:T('<g fill="#e9b949"><text x="-52" y="-30" font-size="34">✦</text><text x="28" y="-48" font-size="26">✦</text><text x="8" y="44" font-size="30">✦</text></g>')
+    fleur:('<g fill="'+c+'">'+[0,60,120,180,240,300].map(a=>'<ellipse cx="0" cy="-42" rx="24" ry="42" transform="rotate('+a+')"/>').join("")+'</g><circle r="22" fill="#f2c14e"/><path d="M0 30 Q6 90 -4 130" stroke="#4fae62" stroke-width="9" fill="none" stroke-linecap="round"/><ellipse cx="-26" cy="95" rx="26" ry="13" fill="#4fae62" transform="rotate(-25 -26 95)"/>'),
+    goutte:('<path d="M0 -85 C35 -35 55 5 55 38 A55 55 0 1 1 -55 38 C-55 5 -35 -35 0 -85Z" fill="'+(c==="#e56aa0"?"#6fc3ef":c)+'"/><circle cx="-18" cy="30" r="7" fill="#24304d"/><circle cx="18" cy="30" r="7" fill="#24304d"/><path d="M-16 52 Q0 66 16 52" stroke="#24304d" stroke-width="5" fill="none" stroke-linecap="round"/><ellipse cx="-30" cy="8" rx="10" ry="20" fill="#ffffff" opacity=".65" transform="rotate(-18 -30 8)"/>'),
+    theo:('<circle cy="-45" r="42" fill="#ffd9b3"/><path d="M-42 -58 Q-30 -95 0 -92 Q34 -95 42 -58 Q20 -74 0 -70 Q-22 -74 -42 -58Z" fill="#6b4423"/><path d="M-46 -72 Q0 -108 46 -72 L46 -60 Q0 -84 -46 -60Z" fill="#8a5a33"/><circle cx="-15" cy="-42" r="5" fill="#24304d"/><circle cx="15" cy="-42" r="5" fill="#24304d"/><path d="M-12 -24 Q0 -14 12 -24" stroke="#24304d" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M-34 0 L34 0 L44 95 L-44 95Z" fill="#8a5a33"/><path d="M-14 0 L14 0 L18 95 L-18 95Z" fill="#fff3d6"/><circle cx="-30" cy="-78" r="13" fill="none" stroke="#3d9be9" stroke-width="5"/><circle cx="30" cy="-78" r="13" fill="none" stroke="#3d9be9" stroke-width="5"/>'),
+    mete:('<circle cy="-45" r="42" fill="#ffd9b3"/><path d="M-40 -60 L-28 -98 L-12 -70 L0 -104 L14 -70 L30 -98 L40 -60 Q0 -80 -40 -60Z" fill="#22283a"/><circle cx="-15" cy="-42" r="16" fill="none" stroke="#3d9be9" stroke-width="5"/><circle cx="15" cy="-42" r="16" fill="none" stroke="#3d9be9" stroke-width="5"/><circle cx="-15" cy="-42" r="4" fill="#24304d"/><circle cx="15" cy="-42" r="4" fill="#24304d"/><path d="M-12 -22 Q0 -12 12 -22" stroke="#24304d" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M-36 0 L36 0 L44 95 L-44 95Z" fill="#22283a"/>'),
+    vesper:('<ellipse rx="48" ry="58" fill="#7a5c3e"/><ellipse cy="14" rx="32" ry="38" fill="#f3e2c2"/><circle cx="-17" cy="-22" r="15" fill="#fff"/><circle cx="17" cy="-22" r="15" fill="#fff"/><circle cx="-17" cy="-22" r="6" fill="#24304d"/><circle cx="17" cy="-22" r="6" fill="#24304d"/><path d="M-8 -4 L8 -4 L0 8Z" fill="#f08a3c"/><path d="M-46 -40 L-20 -62 M46 -40 L20 -62" stroke="#7a5c3e" stroke-width="10" stroke-linecap="round"/><text x="34" y="-58" font-size="30" fill="#e9b949">✦</text>'),
+    albatros:('<ellipse rx="58" ry="30" fill="#ffffff"/><circle cx="52" cy="-18" r="20" fill="#ffffff"/><path d="M68 -18 L104 -10 L68 -2Z" fill="#f2c14e"/><circle cx="56" cy="-22" r="4" fill="#24304d"/><path d="M-20 -12 Q-95 -70 -130 -34 Q-70 -22 -28 8Z" fill="#eef3fa"/><path d="M-10 14 Q-70 52 -104 34 Q-48 22 -16 -2Z" fill="#dde8f5"/>'),
+    spireon:('<circle r="52" fill="#d99a4e"/><path d="M0 0 m-38 0 a38 38 0 1 1 38 38 a28 28 0 1 0 -28 -28 a17 17 0 1 1 17 17" fill="none" stroke="#8a5a33" stroke-width="9" stroke-linecap="round"/>'),
+    luméria:('<path d="M0 -70 L18 -24 L66 -22 L28 8 L40 56 L0 28 L-40 56 L-28 8 L-66 -22 L-18 -24Z" fill="#f2a65a"/><circle cx="-13" cy="-4" r="5" fill="#24304d"/><circle cx="13" cy="-4" r="5" fill="#24304d"/><path d="M-12 12 Q0 22 12 12" stroke="#24304d" stroke-width="4" fill="none" stroke-linecap="round"/>'),
+    pelerine:('<path d="M0 62 L-62 -30 A72 72 0 0 1 62 -30Z" fill="url(#nacre)" stroke="#d99a4e" stroke-width="4"/>'+[-45,-25,0,25,45].map(a=>'<path d="M0 58 L'+a+' -44" stroke="#d99a4e" stroke-width="4"/>').join("")),
+    coquillage:('<path d="M0 62 L-62 -30 A72 72 0 0 1 62 -30Z" fill="'+c+'" stroke="#b97e10" stroke-width="4"/>'+[-45,-25,0,25,45].map(a=>'<path d="M0 58 L'+a+' -44" stroke="#ffffff" stroke-width="4" opacity=".7"/>').join("")),
+    nuage:('<g fill="'+(c==="#e56aa0"?"#ffffff":c)+'"><ellipse cx="-38" cy="14" rx="44" ry="30"/><ellipse cx="8" cy="-12" rx="52" ry="40"/><ellipse cx="48" cy="16" rx="40" ry="27"/></g>'),
+    perle:('<circle r="46" fill="url(#nacre)" stroke="#e3c8d8" stroke-width="3"/><ellipse cx="-16" cy="-18" rx="14" ry="9" fill="#ffffff" opacity=".9" transform="rotate(-25 -16 -18)"/><text x="38" y="-40" font-size="28" fill="#e9b949">✦</text>'),
+    nacre:('<path d="M-95 30 Q-60 -70 0 -78 Q70 -70 95 30 Q50 78 0 78 Q-55 78 -95 30Z" fill="url(#nacre)" stroke="#e3c8d8" stroke-width="3"/><path d="M-70 20 Q0 -42 72 18" fill="none" stroke="#f2a9c4" stroke-width="8" opacity=".7"/><path d="M-58 44 Q0 -8 60 42" fill="none" stroke="#9cc8ef" stroke-width="8" opacity=".7"/>'),
+    etoile:('<path d="M0 -62 L16 -20 L60 -18 L26 8 L38 52 L0 26 L-38 52 L-26 8 L-60 -18 L-16 -20Z" fill="'+(c==="#e56aa0"?"#f2c14e":c)+'"/>'),
+    coeur:('<path d="M0 52 C-70 6 -58 -52 -24 -52 C-8 -52 0 -40 0 -30 C0 -40 8 -52 24 -52 C58 -52 70 6 0 52Z" fill="'+(c==="#e56aa0"?"#e14b6a":c)+'"/>'),
+    soleil:('<g stroke="#f2a65a" stroke-width="8" stroke-linecap="round">'+[0,45,90,135,180,225,270,315].map(a=>'<line x1="0" y1="-58" x2="0" y2="-78" transform="rotate('+a+')"/>').join("")+'</g><circle r="48" fill="#ffd94e"/><circle cx="-15" cy="-6" r="5" fill="#24304d"/><circle cx="15" cy="-6" r="5" fill="#24304d"/><path d="M-15 12 Q0 24 15 12" stroke="#24304d" stroke-width="4" fill="none" stroke-linecap="round"/>'),
+    lune:('<path d="M38 -58 A66 66 0 1 0 38 58 A52 52 0 1 1 38 -58Z" fill="#f2d98c"/>'),
+    arbre:('<rect x="-10" y="18" width="20" height="72" rx="8" fill="#8a5a33"/><circle cy="-28" r="56" fill="'+(c==="#e56aa0"?"#4fae62":c)+'"/><circle cx="-42" cy="2" r="34" fill="'+(c==="#e56aa0"?"#63c276":c)+'"/><circle cx="42" cy="2" r="34" fill="'+(c==="#e56aa0"?"#63c276":c)+'"/>'),
+    bateau:('<path d="M-72 28 L72 28 L48 66 L-48 66Z" fill="#b97e4e"/><rect x="-4" y="-66" width="8" height="94" fill="#8a5a33"/><path d="M6 -64 L6 20 L62 20Z" fill="#ffffff"/><path d="M-8 -48 L-8 20 L-48 20Z" fill="url(#nacre)"/>'),
+    papillon:('<ellipse cx="-34" cy="-18" rx="36" ry="26" fill="'+c+'" transform="rotate(-25 -34 -18)"/><ellipse cx="34" cy="-18" rx="36" ry="26" fill="'+c+'" transform="rotate(25 34 -18)"/><ellipse cx="-28" cy="24" rx="28" ry="20" fill="'+c+'" opacity=".75" transform="rotate(20 -28 24)"/><ellipse cx="28" cy="24" rx="28" ry="20" fill="'+c+'" opacity=".75" transform="rotate(-20 28 24)"/><ellipse rx="9" ry="42" fill="#4a3b5c"/>'),
+    poisson:('<ellipse rx="58" ry="34" fill="'+(c==="#e56aa0"?"#f08a3c":c)+'"/><path d="M52 0 L92 -34 L92 34Z" fill="'+(c==="#e56aa0"?"#e56aa0":c)+'"/><circle cx="-30" cy="-8" r="6" fill="#24304d"/>'),
+    rond:('<circle r="46" fill="'+c+'"/>'),
+    brille:('<g fill="#e9b949"><text x="-52" y="-30" font-size="34">✦</text><text x="28" y="-48" font-size="26">✦</text><text x="8" y="44" font-size="30">✦</text></g>')
   };
-  if(formes[mot])ajouter(formes[mot],mot);
+  return formes[mot]||"";
 }
 function normaliser(t){
   return t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z ]/g," ");
 }
-function traiter(texte){
-  const t=" "+normaliser(texte)+" ";
-  let compris=[];
-  for(const nom in COULEURS){
-    if(t.includes(" "+nom)){couleur=COULEURS[nom];compris.push(nom);}
-  }
-  if(t.includes(" grand")||t.includes(" grande")||t.includes(" enorme")){echelle=1.35;compris.push("grand");}
-  if(t.includes(" petit")||t.includes(" petite")){echelle=.65;compris.push("petit");}
-  const mots={fleur:"fleur",goutte:"goutte",lueur:"goutte",theo:"theo",mete:"mete",
-  vesper:"vesper",hibou:"vesper",albatros:"albatros",spireon:"spireon",bigorneau:"spireon",
-  luméria:"luméria",lumeria:"luméria","etoile de mer":"luméria",pelerine:"pelerine",
-  "coquille saint jacques":"pelerine",coquillage:"coquillage",nuage:"nuage",perle:"perle",
-  nacre:"nacre",etoile:"etoile",coeur:"coeur",soleil:"soleil",lune:"lune",arbre:"arbre",
-  bateau:"bateau",papillon:"papillon",poisson:"poisson",rond:"rond",brille:"brille",brillant:"brille"};
-  let dessines=0;
-  for(const cle in mots){
-    if(t.includes(cle)){dessinerMot(mots[cle]);compris.push(cle);dessines++;}
-  }
-  if(dessines===0 && compris.length>0){
-    dessinerMot(sujet==="personnages"?"vesper":sujet);compris.push("ton dessin");
-  }
-  if(compris.length===0){
-    entendu.textContent="Je n'ai pas bien compris, ce n'est pas grave. Redis un mot simple, ou touche un grand bouton.";
-    jouer("redemande","Vesper redemande doucement…");
-    return;
-  }
-  entendu.textContent="Bravo, j'ai entendu : "+texte.trim()+" — "+compris.join(", ")+".";
+const MOTS={fleur:"fleur",goutte:"goutte",lueur:"goutte",theo:"theo",mete:"mete",
+vesper:"vesper",hibou:"vesper",albatros:"albatros",spireon:"spireon",bigorneau:"spireon",
+"luméria":"luméria",lumeria:"luméria","etoile de mer":"luméria",pelerine:"pelerine",
+"coquille saint jacques":"pelerine",coquillage:"coquillage",nuage:"nuage",perle:"perle",
+nacre:"nacre",etoile:"etoile",coeur:"coeur",soleil:"soleil",lune:"lune",arbre:"arbre",
+bateau:"bateau",papillon:"papillon",poisson:"poisson",rond:"rond",brille:"brille",brillant:"brille",
+personnage:"vesper",personnages:"vesper"};
+const NOMS={fleur:"la fleur",goutte:"la goutte Lueur",theo:"Théo",mete:"Mete",vesper:"Vesper",
+albatros:"le grand albatros",spireon:"Spiréon le bigorneau","luméria":"Luméria l'étoile de mer",
+pelerine:"Pèlerine la coquille Saint-Jacques",coquillage:"le coquillage",nuage:"le nuage",
+perle:"la perle",nacre:"la nacre",etoile:"l'étoile",coeur:"le cœur",soleil:"le soleil",
+lune:"la lune",arbre:"l'arbre",bateau:"le bateau",papillon:"le papillon",poisson:"le poisson",
+rond:"le rond",brille:"les étoiles qui brillent"};
+function trouverElement(t){
+  let trouve=null;
+  for(const cle in MOTS){if(t.includes(cle)){
+    const mot=MOTS[cle];
+    for(let i=elements.length-1;i>=0;i--)if(elements[i].mot===mot){trouve=elements[i];break;}
+    if(trouve)break;
+  }}
+  return trouve||dernier;
+}
+function poserZone(rec,zone){
+  if(zone==="diagonale"){rec.x=Math.min(520,rec.x+110);rec.y=Math.min(340,rec.y+80);}
+  else if(zone==="horizontale"){rec.y=210;}
+  else if(zone==="verticale"){rec.x=300;}
+  else if(ZONES[zone]){rec.x=ZONES[zone][0];rec.y=ZONES[zone][1];}
+}
+function confirmer(message){
+  entendu.textContent=message;
+  document.querySelectorAll("#positions button").forEach(b=>b.classList.remove("attente"));
   jouer("bravo","Bravo !");
 }
+function traiter(texte){
+  const t=" "+normaliser(texte)+" ";
+  // recommence
+  if(t.includes(" recommence")||t.includes(" efface tout")||t.includes(" tout effacer")){
+    document.getElementById("btn-effacer").click();
+    confirmer("On recommence, la plage est toute neuve. Choisis un dessin.");return;
+  }
+  // zone demandée
+  let zone=null;
+  const coin=t.includes(" coin");
+  if(t.includes(" diagonale"))zone="diagonale";
+  else if(t.includes(" horizontale")||t.includes(" horizontal"))zone="horizontale";
+  else if(t.includes(" verticale")||t.includes(" vertical"))zone="verticale";
+  else if(coin&&t.includes(" haut")&&t.includes(" gauche"))zone="coin-haut-gauche";
+  else if(coin&&t.includes(" haut")&&t.includes(" droite"))zone="coin-haut-droite";
+  else if(coin&&t.includes(" bas")&&t.includes(" gauche"))zone="coin-bas-gauche";
+  else if(coin&&t.includes(" bas")&&t.includes(" droite"))zone="coin-bas-droite";
+  else if(coin&&t.includes(" haut"))zone="coin-haut-gauche";
+  else if(coin&&t.includes(" bas"))zone="coin-bas-droite";
+  else if(t.includes(" gauche"))zone="gauche";
+  else if(t.includes(" droite"))zone="droite";
+  else if(t.includes(" en haut")||t.includes(" haut du dessin")||t.includes(" dessus"))zone="haut";
+  else if(t.includes(" en bas")||t.includes(" bas du dessin")||t.includes(" dessous"))zone="bas";
+  else if(t.includes(" milieu")||t.includes(" centre"))zone="milieu";
+  // couleur demandée
+  let nouvelleCouleur=null,nomCouleur=null;
+  for(const nom in COULEURS)if(t.includes(" "+nom)){nouvelleCouleur=COULEURS[nom];nomCouleur=nom;}
+  const autreCouleur=t.includes(" autre couleur")||t.includes(" change de couleur")||t.includes(" change la couleur");
+  // actions sur un élément déjà posé
+  const agrandis=t.includes(" agrandis")||t.includes(" plus grand")||t.includes(" plus grande");
+  const retrecis=t.includes(" retrecis")||t.includes(" plus petit")||t.includes(" plus petite")||t.includes(" rapetisse");
+  const deplace=t.includes(" deplace")||t.includes(" mets ")||t.includes(" met ")||t.includes(" pose ")||t.includes(" bouge");
+  const enleve=t.includes(" enleve")||t.includes(" retire")||t.includes(" supprime");
+  const encore=t.includes(" encore un")||t.includes(" encore une")||t.includes(" un autre")||t.includes(" une autre");
+  const action=agrandis||retrecis||deplace||enleve||encore||autreCouleur;
+  // éléments nommés à déposer (pas si simple action sur existant sans "encore")
+  const aDeposer=[];
+  for(const cle in MOTS)if(t.includes(cle)&&!aDeposer.includes(MOTS[cle]))aDeposer.push(MOTS[cle]);
+  if(action&&!(encore&&aDeposer.length===0&&!dernier)){
+    const rec=trouverElement(t);
+    if(rec){
+      dernier=rec;
+      if(enleve){
+        elements=elements.filter(e=>e!==rec);rec.g.remove();
+        dernier=elements[elements.length-1]||null;
+        if(!elements.length)document.getElementById("vide").style.display="";
+        description.textContent=elements.length?"Ton dessin : "+elements.map(e=>e.nom).join(", ")+".":"";
+        confirmer("Voilà, j'ai enlevé "+rec.nom+".");return;
+      }
+      if(encore){
+        const copie=ajouter(rec.mot,rec.nom,zone);
+        copie.s=rec.s;copie.c=rec.c;copie.g.innerHTML=formeSVG(copie.mot,copie.c);appliquer(copie);
+        confirmer("Bravo, encore "+rec.nom+" dans ton dessin. Où je le pose ?");demanderOu(copie);return;
+      }
+      if(agrandis)rec.s=Math.min(2.2,rec.s*1.35);
+      if(retrecis)rec.s=Math.max(.3,rec.s/1.35);
+      if(zone)poserZone(rec,zone);
+      if(nouvelleCouleur){rec.c=nouvelleCouleur;rec.g.innerHTML=formeSVG(rec.mot,rec.c);}
+      if(autreCouleur&&!nouvelleCouleur){
+        const palette=Object.values(COULEURS);
+        rec.c=palette[(palette.indexOf(rec.c)+1)%palette.length];
+        rec.g.innerHTML=formeSVG(rec.mot,rec.c);
+      }
+      appliquer(rec);
+      confirmer("Bravo, "+rec.nom+(agrandis?" est plus grand":retrecis?" est plus petit":
+        zone?" est posé":" a changé de couleur")+".");
+      return;
+    }
+  }
+  // taille / couleur pour le prochain dépôt
+  if(t.includes(" grand")||t.includes(" grande")||t.includes(" enorme"))echelle=1.35;
+  else if(t.includes(" petit")||t.includes(" petite"))echelle=.65;
+  else echelle=1;
+  if(nouvelleCouleur)couleur=nouvelleCouleur;
+  if(aDeposer.length===0){
+    if((t.includes(" grand")||t.includes(" petit"))&&dernier&&!zone){
+      dernier.s=t.includes(" grand")?Math.min(2.2,dernier.s*1.35):Math.max(.3,dernier.s/1.35);
+      appliquer(dernier);
+      confirmer("Bravo, "+dernier.nom+(t.includes(" grand")?" est plus grand":" est plus petit")+".");return;
+    }
+    if((zone||nouvelleCouleur)&&dernier){ // simple placement/couleur du dernier
+      if(zone)poserZone(dernier,zone);
+      if(nouvelleCouleur){dernier.c=nouvelleCouleur;dernier.g.innerHTML=formeSVG(dernier.mot,dernier.c);}
+      appliquer(dernier);
+      confirmer("Bravo, "+dernier.nom+(zone?" est posé":" est "+nomCouleur)+".");return;
+    }
+    if(nouvelleCouleur||t.includes(" grand")||t.includes(" petit")){
+      const mot=sujet==="personnages"?"vesper":sujet;
+      const rec=ajouter(mot,NOMS[mot]||mot,zone);
+      confirmer("Bravo, "+rec.nom+" est dans ton dessin.");demanderOu(rec);return;
+    }
+    entendu.textContent="Je n'ai pas bien compris, ce n'est pas grave. Redis un mot simple, ou touche un grand bouton.";
+    jouer("redemande","Vesper redemande doucement…");return;
+  }
+  let dernierPose=null;
+  aDeposer.forEach(mot=>{dernierPose=ajouter(mot,NOMS[mot]||mot,zone);});
+  if(zone)confirmer("Bravo, "+dernierPose.nom+" est dans ton dessin, bien posé.");
+  else{confirmer("Bravo, "+dernierPose.nom+" est dans ton dessin.");demanderOu(dernierPose);}
+}
+document.querySelectorAll("#positions button").forEach(b=>{
+  b.onclick=()=>{
+    if(b.dataset.pos)traiter("déplace-le "+({gauche:"à gauche",droite:"à droite",haut:"en haut du dessin",bas:"en bas du dessin",milieu:"au centre",diagonale:"en diagonale",horizontale:"à l'horizontale",verticale:"à la verticale","coin-haut-gauche":"dans le coin en haut à gauche","coin-haut-droite":"dans le coin en haut à droite","coin-bas-gauche":"dans le coin en bas à gauche","coin-bas-droite":"dans le coin en bas à droite"})[b.dataset.pos]);
+    else traiter({agrandis:"agrandis",retrecis:"rétrécis",encore:"encore un",enleve:"enlève"}[b.dataset.act]);
+  };
+});
 const btnMicro=document.getElementById("btn-micro");
 btnMicro.onclick=()=>{
   const Reco=window.SpeechRecognition||window.webkitSpeechRecognition;
