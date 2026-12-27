@@ -294,7 +294,7 @@ function enluminer(){
 if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',enluminer);}else{enluminer();}
 })();
 </script>
-<nav class="nav-bas-vesper" aria-label="Navigation"><a href="index.html">🏠 Homepage Villa Notilus</a><a href="#" onclick="if(history.length>1){history.back()}else{location.href='index.html'}return false;">⬅️ Page d’avant</a><a href="almanach.html">📖 Almanach</a><a href="episodes.html">📚 Épisodes</a><a href="dessine-avec-ta-voix.html">🎤 Dessine avec ta voix</a><a href="malvoyants.html">👂 Écouter tout</a></nav><script src="pwa.js" defer></script>
+<nav class="nav-bas-vesper" aria-label="Navigation"><a href="index.html">🏠 Homepage Villa Notilus</a><a href="#" onclick="if(history.length>1){history.back()}else{location.href='index.html'}return false;">⬅️ Page d’avant</a><a href="almanach.html">📖 Almanach</a><a href="episodes.html">📚 Épisodes</a><a href="dessine-avec-ta-voix.html">🎤 Dessine avec ta voix</a><a href="malvoyants.html">👂 Écouter tout</a><a href="almanach.html#carte-horoscope">⭐ Horoscope</a></nav><script src="pwa.js" defer></script>
 
 <!-- Consolidation boutons 28 dec : chaque bouton annonce repond, rien retire -->
 <style id="consolidation-boutons-css">
@@ -375,4 +375,25 @@ document.querySelectorAll('button:not([type])').forEach(function(b){b.type='butt
 window.__vesperBulle=bulle;
 })();
 </script>
+
+<style id="horoscope-navigation-css">
+/* Souris, clavier, toucher : on voit toujours ou on est */
+a:hover,button:hover{filter:brightness(1.06);transform:translateY(-1px)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:4px solid #e8a33d!important;outline-offset:3px;border-radius:10px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+html{scroll-behavior:smooth}
+.nav-bas-vesper{grid-template-columns:repeat(4,1fr)!important}
+.nav-bas-vesper a{min-height:44px!important;font-size:13px!important;padding:6px 3px!important}
+@media(min-width:760px){.nav-bas-vesper{grid-template-columns:repeat(7,minmax(0,150px))!important;justify-content:center!important}}
+body{padding-bottom:calc(150px + env(safe-area-inset-bottom,0px))!important}
+.horoscope-depart{max-width:760px;margin:14px auto;padding:14px 16px;background:#fff8ec;color:#111;border:2px solid #b08440;border-radius:20px;text-align:center;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.horoscope-depart h2{margin:4px 0 6px;font-size:24px;color:#111}
+.horoscope-depart p{margin:6px 0;color:#111}
+.horoscope-depart .signes-depart{font-size:22px;letter-spacing:4px;line-height:1.5}
+.horoscope-depart a{display:inline-flex;align-items:center;min-height:48px;padding:10px 18px;border-radius:999px;background:#ffd76a;color:#111!important;font-weight:900;text-decoration:none;border:2px solid #b08440}
+.fleche-suite{display:flex;justify-content:center;margin:10px auto 4px}
+.fleche-suite a{display:inline-flex;flex-direction:column;align-items:center;gap:0;min-width:120px;min-height:56px;padding:8px 18px;border-radius:999px;background:#fff;color:#111!important;font-weight:900;text-decoration:none;border:2px solid #b08440;font-size:16px}
+.fleche-suite .fleche{font-size:26px;line-height:1;animation:fleche-descend 1.8s ease-in-out infinite}
+@keyframes fleche-descend{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+</style>
 </body></html>
