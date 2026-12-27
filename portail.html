@@ -371,6 +371,20 @@ body.contraste main>section,body.contraste main>article,body.contraste .carte,bo
 @media (max-width:480px){.cases-couleurs{gap:10px}.cases-couleurs .case{font-size:15px;min-height:54px;padding:10px 8px}}
 @media (min-width:1024px){.cases-couleurs{grid-template-columns:1fr 1fr 1fr}.cases-couleurs .case{font-size:16px;min-height:54px}}
 </style>
+<style id="ludique-cartoon">
+/* Ludique, esprit cartoon : aplats doux, formes rondes, peu de texte aligné */
+main>section:nth-of-type(odd),main>article:nth-of-type(odd){background:linear-gradient(180deg,rgba(255,250,238,.94),rgba(255,238,214,.86))}
+main>section:nth-of-type(even),main>article:nth-of-type(even){background:linear-gradient(180deg,rgba(244,250,255,.94),rgba(226,240,255,.84))}
+main h2{display:inline-block;padding:6px 18px;border-radius:999px;background:rgba(255,215,106,.55);border:1px solid rgba(176,132,64,.35);border-bottom:3px solid rgba(176,132,64,.55)}
+main button,main .case,main a[class*="btn"],main a[class*="lien"]{border-radius:999px}
+main p{max-width:62ch;margin-left:auto;margin-right:auto}
+.personnages-bande{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin:6px 0 14px;font-size:15px;font-weight:900;color:#24304d}
+.personnages-bande span{display:inline-flex;flex-direction:column;align-items:center;gap:2px;padding:10px 14px;border-radius:20px;border:1px solid rgba(90,70,40,.25);border-bottom:4px solid rgba(90,70,40,.5);min-width:86px}
+.personnages-bande b{font-size:34px;line-height:1}
+.pb-spireon{background:#ffe3a3}.pb-lumeria{background:#ffd6e7}.pb-pelerine{background:#e2d4ff}.pb-vesper{background:#cfe8ff}
+body.contraste main h2{background:#000!important;color:#ffe600!important;border-color:#ffe600!important}
+body.contraste main>section,body.contraste main>article{background:#000!important}
+</style>
 </head>
 <body>
 
@@ -395,17 +409,12 @@ body.contraste main>section,body.contraste main>article,body.contraste .carte,bo
     <p class="jour" id="ephemeride-titre">🐚 L'éphéméride de Vesper · <span id="jour-date">aujourd'hui</span></p>
     <p class="phrase" id="phrase-jour">« Savoir, c’est voir. »</p>
     <a class="plus" href="almanach.html">Savoir plus sur aujourd'hui →</a>
-    <p class="liens-fiches" style="margin:10px 0 0;font-size:13px;line-height:2">
-      <a href="almanach.html#carte-jeu">🎲 Jeu du jour</a> ·
-      <a href="almanach.html#carte-recette">🍪 Recette du jour</a> ·
-      <a href="almanach.html#carte-planter">🌱 Planter ou pas planter</a> ·
-      <a href="almanach.html#fiches-toutes">📚 Toutes les fiches</a> ·
-      <a href="ephemeride-27-decembre.html">⭐ Page du jour : dimanche 27 décembre</a> · <a href="ephemeride-27-decembre.html#musique-fetes">🎄 Musique des fêtes</a>
-    </p>
+    <p class="liens-fiches" style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0 0"><a href="almanach.html#carte-jeu" style="background:#cdeed3;padding:8px 14px;border-radius:999px;border-bottom:3px solid rgba(90,70,40,.5);font-weight:900;text-decoration:none;color:#24304d">🎲 Jeu</a><a href="almanach.html#carte-recette" style="background:#ffd6e7;padding:8px 14px;border-radius:999px;border-bottom:3px solid rgba(90,70,40,.5);font-weight:900;text-decoration:none;color:#24304d">🍪 Recette</a><a href="almanach.html#carte-planter" style="background:#d2f2df;padding:8px 14px;border-radius:999px;border-bottom:3px solid rgba(90,70,40,.5);font-weight:900;text-decoration:none;color:#24304d">🌱 Planter</a><a href="almanach.html#fiches-toutes" style="background:#e2d4ff;padding:8px 14px;border-radius:999px;border-bottom:3px solid rgba(90,70,40,.5);font-weight:900;text-decoration:none;color:#24304d">📚 Fiches</a></p>
   </section>
 
   <section class="toutes-possibilites" aria-labelledby="possibilites-titre">
     <h2 id="possibilites-titre">🐚 Toutes les possibilités, directement</h2>
+    <div class="personnages-bande" aria-label="Spiréon le bigorneau, Luméria l'étoile de mer, Pèlerine la coquille Saint-Jacques, Vesper le petit hibou à plumes"><span class="pb-spireon"><b aria-hidden="true">🐚</b>Spiréon</span><span class="pb-lumeria"><b aria-hidden="true">⭐</b>Luméria</span><span class="pb-pelerine"><b aria-hidden="true">🦪</b>Pèlerine</span><span class="pb-vesper"><b aria-hidden="true">🦉</b>Vesper</span></div>
     <div class="cases-couleurs">
       <a class="case case-bleu" href="episodes.html#sommaire">📖 Les épisodes de l'Odyssée</a>
       <a class="case case-dore" href="almanach.html">⭐ L'éphéméride de Vesper</a>
@@ -422,7 +431,7 @@ body.contraste main>section,body.contraste main>article,body.contraste .carte,bo
 
   <section aria-labelledby="horoscope-portail-titre" style="text-align:center;padding:14px 10px">
     <h2 id="horoscope-portail-titre" style="font-size:24px;margin:10px 0 6px">⭐ Horoscope</h2>
-    <p style="font-size:17px;line-height:1.4;margin:6px auto;max-width:560px">Les planètes et les signes sont les amis de Théo et Mete dans les Éthers. Aujourd'hui, de belles choses arrivent : trier tes trésors en jeu, câliner ta peluche, arroser ta plante, caresser ton chat si tu en as un, faire pousser des lentilles, faire des petits gâteaux, des pompons et des petits bateaux, et une blague qui fait pouffer. Mille et une belles actions à la Villa Notilus ! C'est un jeu pour rire !</p>
+    <p style="font-size:17px;line-height:1.4;margin:6px auto;max-width:560px">Les signes sont les amis de Théo et Mete ! 🌟 Belles choses, blague qui fait pouffer, mille et une belles actions. C'est un jeu pour rire !</p>
     <p style="font-size:22px;letter-spacing:.14em;margin:8px 0" aria-label="Les signes amis des Éthers">♈🦊 ♉🐚 ♊👬 ♋🦀 ♌🦁 ♍🌾 ♎⚖️ ♏🦂 ♐🏹 ♑🐐 ♒💧 ♓🐟</p>
     <p><a href="almanach.html#carte-horoscope" style="color:#0b5fa5;font-weight:900;text-decoration:none;font-size:16px;padding:8px 14px;border-radius:999px;background:#ffd76a;display:inline-block">⭐ Choisir mon signe ami</a></p>
   </section>
@@ -453,7 +462,7 @@ body.contraste main>section,body.contraste main>article,body.contraste .carte,bo
   </section>
 
   <section class="miroir" aria-labelledby="miroir-titre">
-    <p id="miroir-titre">🔊 Une autre façon de découvrir la Villa, avec descriptions racontées et jeux d'écoute :</p>
+    <p id="miroir-titre">👂 Écouter la Villa, jeux d'écoute :</p>
     <a href="malvoyants.html">Version pour les personnes non-voyantes et malvoyantes</a>
     <a href="proto-jeu-image-episode1.html">⭐ Jouer : le jeu dans l'image, en équipe</a>
   </section>
