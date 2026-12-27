@@ -120,6 +120,9 @@ main p{max-width:62ch;margin-left:auto;margin-right:auto}
 body.contraste main h2{background:#000!important;color:#ffe600!important;border-color:#ffe600!important}
 body.contraste main>section,body.contraste main>article{background:#000!important}
 </style>
+<style id="impression-dessin">
+@media print{body *{visibility:hidden}.plage,.plage *{visibility:visible}.plage{position:absolute;inset:0;border:none;box-shadow:none}.plage button,.plage .positions,.plage p{display:none!important}.plage h2{display:block!important}}
+</style>
 </head>
 <body>
 <main>
@@ -184,6 +187,12 @@ Ton dessin reste sous tes yeux, il grandit en direct avec tes mots.</p>
 <button type="button" data-act="encore">➕ Encore un</button>
 <button type="button" data-act="enleve">🧽 Enlève</button>
 </div>
+<div class="positions" aria-label="Agrandir ou réduire avec les doigts ou les boutons">
+<button type="button" id="btn-plus">➕ Plus grand</button>
+<button type="button" id="btn-moins">➖ Plus petit</button>
+</div>
+<p style="margin:6px 0 0;font-weight:900">🎨 Les couleurs, dis-les ou touche-les :</p>
+<div class="positions" id="palette" aria-label="Palette de couleurs"></div>
 <p style="margin:6px 0 0">Dis par exemple : « Théo sur le navire-coquillage Notilus, en haut à gauche », « Mete à la bibliothèque », « Elif chante au musée », « Pèlerine à la plage », puis « agrandis Théo », « déplace le navire en diagonale ». Tu peux aussi glisser les formes avec ton doigt.</p>
 </section>
 <div class="controles">
@@ -211,6 +220,25 @@ Rien n'est enregistré, rien n'est envoyé, tout reste sur ton appareil.</p>
 <p id="reglage-etat" aria-live="polite" style="font-weight:bold;margin:6px 0 0"></p>
 </div>
 
+</section>
+
+<section class="carte" aria-labelledby="t-ecris">
+<h2 id="t-ecris">✏️ Écris un mot sur ton dessin</h2>
+<p>Dis « écris maman je t'aime », ou écris ton prénom, puis touche le bouton.</p>
+<p><input id="mot-ecrit" type="text" maxlength="40" placeholder="Ton prénom, un petit mot doux…" aria-label="Le mot à écrire sur ton dessin" style="font-size:20px;padding:12px 16px;border-radius:999px;border:2px solid #b08440;width:min(92%,420px);text-align:center"></p>
+<p><button class="petit" id="btn-ecris" type="button">✏️ Poser le mot</button></p>
+<div class="chips" id="mots-doux" aria-label="Petits mots doux à toucher"></div>
+</section>
+
+<section class="carte" aria-labelledby="t-garder">
+<h2 id="t-garder">💌 Garde ton dessin</h2>
+<p>Demande à ta maman ou à ton papa de t'imprimer ton dessin.</p>
+<p>
+<button class="petit" id="btn-garder" type="button">📷 Garder dans le téléphone</button>
+<button class="petit" id="btn-partager" type="button">💌 Partager</button>
+<button class="petit" id="btn-imprimer" type="button">🖨️ Imprimer</button>
+</p>
+<p id="garder-etat" aria-live="polite" style="font-weight:bold"></p>
 </section>
 
 <section class="carte">
@@ -248,7 +276,7 @@ const SUJETS=[
 {id:"musee",sym:"🏛️",nom:"Le musée",phrase:"Décris le musée des Éthers, avec des coquillages et des cristaux"},
 {id:"plage",sym:"🏖️",nom:"La plage de nacre",phrase:"Décris la plage de nacre, à la mer, en maillot de bain, avec Pèlerine et Luméria"}
 ];
-const CHIPS=["🧢 Théo","📚 Mete","🦉 Vesper","🎼 Elif","🐚 Pèlerine","🌀 Spiréon","⭐ Luméria","🪽 albatros","💧 Lueur","⛵ navire-coquillage","🐠 poisson brillant","📖 bibliothèque","🏛️ musée","🏖️ plage","🌊 mer","🔨 ferronnier","🧮 mathématicien","💭 philosophe","🎶 chante","😊 sourit","🏊 maillot de bain","📚 livre","🗝️ clé","⭐ étoile","🔵 bleu","🌸 rose","🔴 rouge","🟡 jaune","🟢 vert","🟣 violet","✨ doré","🔺 grand","🤏 petit","✨ ça brille"];
+const CHIPS=["🚀 fusée","🪐 planète","🚗 voiture","🎈 ballon","🌳 arbre","☀️ soleil","🏠 maison","⛵ bateau","✈️ avion","🚂 train","🚲 vélo","🐱 chat","🐶 chien","🐦 oiseau","🐠 poisson","🌸 fleur","⭐ étoile","🌙 lune","❤️ cœur","🍎 pomme","🍌 banane","🎂 gâteau","🐷 petit cochon","🐄 vache","🐔 poule","💧 arrosoir","☁️ nuage","🌈 arc-en-ciel","🏫 école","📖 bibliothèque","🏛️ musée","🏖️ plage","🌊 mer","🧢 Théo","📚 Mete","🦉 Vesper","🎼 Elif","🐚 Pèlerine","🌀 Spiréon","⭐ Luméria","🪽 albatros","💧 Lueur","⛵ navire-coquillage","🔨 ferronnier","🔺 grand","🤏 petit"];
 let sujet="theo", couleur="#e56aa0", echelle=1, compteur=0, motsCompris=[], elements=[], dernier=null;
 const etat=document.getElementById("etat"), entendu=document.getElementById("entendu"),
 description=document.getElementById("description"), toile=document.getElementById("toile");
@@ -303,9 +331,7 @@ document.getElementById("btn-contraste").onclick=e=>{const actif=document.body.c
 function appliquerTaille(){const v=document.getElementById("taille").value;document.documentElement.style.setProperty("--scale",v/100);const e=document.getElementById("reglage-etat");if(e)e.textContent="Taille des lettres : "+v+" %.";}
 document.getElementById("taille").oninput=appliquerTaille;
 
-const COULEURS={bleu:"#3d9be9",rose:"#e56aa0",rouge:"#e14b4b",jaune:"#f2c14e",vert:"#4fae62",
-violet:"#8a6fd1",orange:"#f08a3c",blanc:"#ffffff",dore:"#e9b949",turquoise:"#3fc1c9",
-marron:"#8a5a33",noir:"#333a4d",gris:"#9aa7bd",argente:"#c9d4e4"};
+const COULEURS={rouge:"#e14b4b",jaune:"#f2c14e",bleu:"#3d9be9",orange:"#f08a3c",vert:"#4fae62",violet:"#8a6fd1",rose:"#e56aa0",turquoise:"#3fc1c9",marron:"#8a5a33",gris:"#9aa7bd",dore:"#e9b949",argente:"#c9d4e4",noir:"#333a4d",blanc:"#ffffff","bleu clair":"#8fd0ff","bleu fonce":"#2456a6","vert clair":"#9fe0a8","rose bonbon":"#ff9ecb"};
 function pos(){
   const places=[[300,210],[170,170],[430,170],[200,300],[410,300],[300,120],[120,260],[490,260],[300,320],[160,90],[450,90]];
   return places[compteur%places.length];
@@ -344,7 +370,9 @@ function demanderOu(rec){
   document.querySelectorAll("#positions button").forEach(b=>b.classList.add("attente"));
   entendu.textContent="Bravo, "+rec.nom+" est dans ton dessin. Où je le pose ? Dis à gauche, à droite, en haut, en bas, au milieu, ou glisse-le avec ton doigt.";
 }
+const EMOJIS_FORMES={fusee:"🚀",planete:"🪐",voiture:"🚗",ballon:"🎈",arrosoir:"🪴",cochon:"🐷",vache:"🐄",poule:"🐔",maison:"🏠",avion:"✈️",train:"🚂",velo:"🚲",chat:"🐱",chien:"🐶",oiseau:"🐦",pomme:"🍎",banane:"🍌",gateau:"🎂",ecole:"🏫",nuage:"☁️",arcenciel:"🌈",escargot:"🐌",tortue:"🐢",grenouille:"🐸",canard:"🦆",cheval:"🐴",lapin:"🐰",ours:"🐻",girafe:"🦒",elephant:"🐘",lion:"🦁",singe:"🐵",pingouin:"🐧",montagne:"⛰️",phare:"🗼",chateau:"🏰",parapluie:"☂️",chapeau:"🎩"};
 function formeSVG(mot,c){
+  if(EMOJIS_FORMES[mot])return '<text x="0" y="42" text-anchor="middle" font-size="104">'+EMOJIS_FORMES[mot]+'</text>';
   const formes={
     fleur:('<g fill="'+c+'">'+[0,60,120,180,240,300].map(a=>'<ellipse cx="0" cy="-42" rx="24" ry="42" transform="rotate('+a+')"/>').join("")+'</g><circle r="22" fill="#f2c14e"/><path d="M0 30 Q6 90 -4 130" stroke="#4fae62" stroke-width="9" fill="none" stroke-linecap="round"/><ellipse cx="-26" cy="95" rx="26" ry="13" fill="#4fae62" transform="rotate(-25 -26 95)"/>'),
     goutte:('<path d="M0 -85 C35 -35 55 5 55 38 A55 55 0 1 1 -55 38 C-55 5 -35 -35 0 -85Z" fill="'+(c==="#e56aa0"?"#6fc3ef":c)+'"/><circle cx="-18" cy="30" r="7" fill="#24304d"/><circle cx="18" cy="30" r="7" fill="#24304d"/><path d="M-16 52 Q0 66 16 52" stroke="#24304d" stroke-width="5" fill="none" stroke-linecap="round"/><ellipse cx="-30" cy="8" rx="10" ry="20" fill="#ffffff" opacity=".65" transform="rotate(-18 -30 8)"/>'),
@@ -399,7 +427,13 @@ philosophe:"philosophe",livre:"livre",cle:"cle",chante:"chante",chanter:"chante"
 sourit:"sourit",sourire:"sourit","maillot de bain":"maillot",maillot:"maillot",nager:"maillot",
 coquillage:"coquillage",perle:"perle",nacre:"nacre",fleur:"fleur",etoile:"etoile",coeur:"coeur",
 soleil:"soleil",lune:"lune",arbre:"arbre",bateau:"navire",papillon:"papillon",rond:"rond",
-brille:"brille",brillant:"brille",personnage:"vesper",personnages:"vesper"};
+brille:"brille",brillant:"brille",personnage:"vesper",personnages:"vesper",fusee:"fusee",planete:"planete",voiture:"voiture",ballon:"ballon",arrosoir:"arrosoir",
+cochon:"cochon",vache:"vache",poule:"poule",maison:"maison",avion:"avion",train:"train",velo:"velo",
+chat:"chat",chien:"chien",oiseau:"oiseau",pomme:"pomme",banane:"banane",gateau:"gateau",ecole:"ecole",
+nuage:"nuage","arc en ciel":"arcenciel",escargot:"escargot",tortue:"tortue",grenouille:"grenouille",
+canard:"canard",cheval:"cheval",lapin:"lapin",ours:"ours",girafe:"girafe",elephant:"elephant",
+lion:"lion",singe:"singe",pingouin:"pingouin",montagne:"montagne",phare:"phare",chateau:"chateau",
+parapluie:"parapluie",chapeau:"chapeau",fusée:"fusee",};
 const NOMS={theo:"Théo",mete:"Mete",vesper:"Vesper, l'étoile de sel",elif:"Elif, la clé de sol",
 pelerine:"Pèlerine, la coquille Saint-Jacques",spireon:"Spiréon, le bigorneau",
 "luméria":"Luméria, l'étoile de mer",albatros:"le grand albatros",goutte:"Lueur, la goutte qui parle",
@@ -409,10 +443,16 @@ ferronnier:"le ferronnier",mathematicien:"le mathématicien",philosophe:"le phil
 cle:"la clé",chante:"les notes de musique",sourit:"le sourire",maillot:"le maillot de bain",
 coquillage:"le coquillage",perle:"la perle",nacre:"la nacre",fleur:"la fleur",etoile:"l'étoile",
 coeur:"le cœur",soleil:"le soleil",lune:"la lune",arbre:"l'arbre",papillon:"le papillon",
-rond:"le rond",brille:"les étoiles qui brillent"};
+rond:"le rond",brille:"les étoiles qui brillent",fusee:"la fusée",planete:"la planète",voiture:"la voiture",ballon:"le ballon",arrosoir:"l'arrosoir",
+cochon:"le petit cochon",vache:"la vache",poule:"la poule",maison:"la maison",avion:"l'avion",train:"le train",
+velo:"le vélo",chat:"le chat",chien:"le chien",oiseau:"l'oiseau",pomme:"la pomme",banane:"la banane",
+gateau:"le gâteau",ecole:"l'école",nuage:"le nuage",arcenciel:"l'arc-en-ciel",escargot:"l'escargot",
+tortue:"la tortue",grenouille:"la grenouille",canard:"le canard",cheval:"le cheval",lapin:"le lapin",
+ours:"l'ours",girafe:"la girafe",elephant:"l'éléphant",lion:"le lion",singe:"le singe",pingouin:"le pingouin",
+montagne:"la montagne",phare:"le phare",chateau:"le château",parapluie:"le parapluie",chapeau:"le chapeau",};
 function trouverElement(t){
   let trouve=null;
-  for(const cle in MOTS){if(t.includes(cle)){
+  for(const cle in MOTS){if(t.includes(" "+cle+" ")||t.includes(" "+cle+"s ")){
     const mot=MOTS[cle];
     for(let i=elements.length-1;i>=0;i--)if(elements[i].mot===mot){trouve=elements[i];break;}
     if(trouve)break;
@@ -430,7 +470,25 @@ function confirmer(message){
   document.querySelectorAll("#positions button").forEach(b=>b.classList.remove("attente"));
   jouer("bravo","Bravo !");
 }
+function poserTexte(motEcrit){
+  const propre=(motEcrit||"").trim().slice(0,40);if(!propre)return;
+  document.getElementById("vide").style.display="none";
+  const g=document.createElementNS("http://www.w3.org/2000/svg","g");
+  g.setAttribute("class","forme");g.setAttribute("role","button");
+  g.setAttribute("aria-label","Le mot "+propre+", glisse avec ton doigt pour le déplacer");
+  const rec={mot:"texte",nom:"le mot « "+propre+" »",g:g,x:300,y:352,s:1,c:couleur,texte:propre};
+  const txt=document.createElementNS("http://www.w3.org/2000/svg","text");
+  txt.setAttribute("text-anchor","middle");txt.setAttribute("font-size","44");
+  txt.setAttribute("font-weight","900");txt.setAttribute("font-family","Georgia,serif");
+  txt.setAttribute("fill",rec.c==="#ffffff"?"#e56aa0":rec.c);txt.textContent=propre;
+  g.appendChild(txt);toile.appendChild(g);elements.push(rec);dernier=rec;compteur++;
+  appliquer(rec);brancherGlisser(rec);
+  confirmer("Bravo, « "+propre+" » est écrit sur ton dessin. Où je le pose ?");demanderOu(rec);
+}
 function traiter(texte){
+  const brut=(texte||"").trim();
+  const mEcris=brut.match(/^(?:é|e)cris(?:-moi)?\s+(.+)$/i)||brut.match(/^(?:é|e)crire\s+(.+)$/i);
+  if(mEcris){poserTexte(mEcris[1]);return;}
   const t=" "+normaliser(texte)+" ";
   // recommence
   if(t.includes(" recommence")||t.includes(" efface tout")||t.includes(" tout effacer")){
@@ -459,15 +517,15 @@ function traiter(texte){
   for(const nom in COULEURS)if(t.includes(" "+nom)){nouvelleCouleur=COULEURS[nom];nomCouleur=nom;}
   const autreCouleur=t.includes(" autre couleur")||t.includes(" change de couleur")||t.includes(" change la couleur");
   // actions sur un élément déjà posé
-  const agrandis=t.includes(" agrandis")||t.includes(" plus grand")||t.includes(" plus grande");
-  const retrecis=t.includes(" retrecis")||t.includes(" plus petit")||t.includes(" plus petite")||t.includes(" rapetisse");
-  const deplace=t.includes(" deplace")||t.includes(" mets ")||t.includes(" met ")||t.includes(" pose ")||t.includes(" bouge");
+  const agrandis=/ (agrandis|agrandir|grossis|grossir|plus grand|plus grande|plus gros|plus grosse|enorme|geante?) /.test(t);
+  const retrecis=/ (retrecis|retrecir|reduis|reduire|diminue|diminuer|rapetisse|rapetissir|plus petit|plus petite|mini) /.test(t);
+  const deplace=/ (deplace|deplacer|mets|met|pose|poser|bouge|bouger|va|envoie) /.test(t);
   const enleve=t.includes(" enleve")||t.includes(" retire")||t.includes(" supprime");
   const encore=t.includes(" encore un")||t.includes(" encore une")||t.includes(" un autre")||t.includes(" une autre");
   const action=agrandis||retrecis||deplace||enleve||encore||autreCouleur;
   // éléments nommés à déposer (pas si simple action sur existant sans "encore")
   const aDeposer=[];
-  for(const cle in MOTS)if(t.includes(cle)&&!aDeposer.includes(MOTS[cle]))aDeposer.push(MOTS[cle]);
+  for(const cle in MOTS)if((t.includes(" "+cle+" ")||t.includes(" "+cle+"s "))&&!aDeposer.includes(MOTS[cle]))aDeposer.push(MOTS[cle]);
   if(action&&!(encore&&aDeposer.length===0&&!dernier)){
     const rec=trouverElement(t);
     if(rec){
@@ -487,7 +545,7 @@ function traiter(texte){
       if(agrandis)rec.s=Math.min(2.2,rec.s*1.35);
       if(retrecis)rec.s=Math.max(.3,rec.s/1.35);
       if(zone)poserZone(rec,zone);
-      if(nouvelleCouleur){rec.c=nouvelleCouleur;rec.g.innerHTML=formeSVG(rec.mot,rec.c);}
+      if(nouvelleCouleur){rec.c=nouvelleCouleur;if(rec.texte){rec.g.querySelector("text").setAttribute("fill",rec.c);}else rec.g.innerHTML=formeSVG(rec.mot,rec.c);}
       if(autreCouleur&&!nouvelleCouleur){
         const palette=Object.values(COULEURS);
         rec.c=palette[(palette.indexOf(rec.c)+1)%palette.length];
@@ -574,6 +632,64 @@ document.addEventListener("keydown",e=>{
     document.getElementById("btn-intro").focus();
   }
 },{once:true});
+
+// palette-couleurs-js : primaires, secondaires, tertiaires pour petits malins
+(function(){
+  const noms=[["rouge","🔴"],["jaune","🟡"],["bleu","🔵"],["orange","🟠"],["vert","🟢"],["violet","🟣"],["rose","🌸"],["turquoise","🩵"],["marron","🟤"],["gris","⚪"],["dore","✨ doré"],["argente","✨ argenté"],["noir","⚫"],["blanc","🤍"],["bleu clair","🩵 bleu clair"],["rose bonbon","🍬 rose bonbon"]];
+  const pal=document.getElementById("palette");
+  noms.forEach(([nom,sym])=>{
+    const b=document.createElement("button");b.type="button";b.textContent=sym+" "+nom;
+    b.style.background=COULEURS[nom]||"#fff";b.style.color=(nom==="jaune"||nom==="blanc"||nom==="argente"||nom==="bleu clair")?"#24304d":"#fff";
+    b.style.fontWeight="900";b.style.borderBottom="4px solid rgba(90,70,40,.55)";
+    b.onclick=()=>traiter(nom);pal.appendChild(b);
+  });
+  document.getElementById("btn-plus").onclick=()=>traiter("agrandis");
+  document.getElementById("btn-moins").onclick=()=>traiter("réduis");
+  // pincement deux doigts sur la plage : agrandit/réduit le dernier élément touché
+  const svg=document.getElementById("dessin"),pointers=new Map();let dist0=0,s0=1;
+  svg.style.touchAction="none";
+  svg.addEventListener("pointerdown",e=>{pointers.set(e.pointerId,[e.clientX,e.clientY]);
+    if(pointers.size===2&&dernier){const p=[...pointers.values()];dist0=Math.hypot(p[0][0]-p[1][0],p[0][1]-p[1][1]);s0=dernier.s;}});
+  svg.addEventListener("pointermove",e=>{if(!pointers.has(e.pointerId))return;pointers.set(e.pointerId,[e.clientX,e.clientY]);
+    if(pointers.size===2&&dernier&&dist0>0){const p=[...pointers.values()];const d=Math.hypot(p[0][0]-p[1][0],p[0][1]-p[1][1]);
+      dernier.s=Math.max(.3,Math.min(2.6,s0*d/dist0));appliquer(dernier);
+      entendu.textContent="Bravo, "+dernier.nom+" change de taille avec tes doigts.";}});
+  const finP=e=>{pointers.delete(e.pointerId);if(pointers.size<2)dist0=0;};
+  svg.addEventListener("pointerup",finP);svg.addEventListener("pointercancel",finP);
+  // écrire un mot : bouton et petits mots doux
+  document.getElementById("btn-ecris").onclick=()=>{const v=document.getElementById("mot-ecrit").value;if(v.trim())poserTexte(v);else entendu.textContent="Écris ton prénom ou un petit mot doux, puis touche Poser le mot.";};
+  const doux=["maman je t'aime","papa je t'aime","papounet","copine","Stéphanie","Arthur"];
+  const zone=document.getElementById("mots-doux");
+  doux.forEach(m=>{const b=document.createElement("button");b.type="button";b.className="chip";b.textContent="💌 "+m;
+    b.onclick=()=>{document.getElementById("mot-ecrit").value=m;poserTexte(m);};zone.appendChild(b);});
+  // garder / partager / imprimer, rien envoyé par nous
+  function imageDessin(cb){
+    const svg2=document.getElementById("dessin").cloneNode(true);
+    svg2.setAttribute("xmlns","http://www.w3.org/2000/svg");svg2.setAttribute("width","1200");svg2.setAttribute("height","840");
+    const fond=document.createElementNS("http://www.w3.org/2000/svg","rect");
+    fond.setAttribute("width","600");fond.setAttribute("height","420");fond.setAttribute("fill","url(#nacre)");
+    svg2.insertBefore(fond,svg2.children[1]||null);
+    const blob=new Blob([new XMLSerializer().serializeToString(svg2)],{type:"image/svg+xml;charset=utf-8"});
+    const url=URL.createObjectURL(blob),img=new Image();
+    img.onload=()=>{const cv=document.createElement("canvas");cv.width=1200;cv.height=840;
+      cv.getContext("2d").drawImage(img,0,0,1200,840);URL.revokeObjectURL(url);
+      cv.toBlob(b=>cb(b),"image/png");};
+    img.onerror=()=>cb(null);img.src=url;
+  }
+  const etatG=document.getElementById("garder-etat");
+  document.getElementById("btn-garder").onclick=()=>imageDessin(b=>{
+    if(!b){etatG.textContent="Oups, réessaie avec un parent près de toi.";return;}
+    const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="mon-dessin-villa-notilus.png";a.click();
+    etatG.textContent="Bravo, ton dessin est gardé dans le téléphone. 📷";});
+  document.getElementById("btn-partager").onclick=()=>imageDessin(async b=>{
+    if(!b){etatG.textContent="Oups, réessaie avec un parent près de toi.";return;}
+    const fichier=new File([b],"mon-dessin-villa-notilus.png",{type:"image/png"});
+    if(navigator.canShare&&navigator.canShare({files:[fichier]})){
+      try{await navigator.share({files:[fichier],title:"Mon dessin Villa Notilus"});etatG.textContent="Bravo, ton dessin est partagé. 💌";}catch(e){}
+    }else{const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="mon-dessin-villa-notilus.png";a.click();
+      etatG.textContent="Ton dessin est gardé dans le téléphone, tu pourras le montrer. 📷";}});
+  document.getElementById("btn-imprimer").onclick=()=>{etatG.textContent="Demande à ta maman ou à ton papa de t'imprimer ton dessin. 🖨️";window.print();};
+})();
 </script>
 </body>
 </html>
