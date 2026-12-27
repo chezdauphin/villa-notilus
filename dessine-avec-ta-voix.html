@@ -284,6 +284,39 @@ Ton dessin reste sous tes yeux, il grandit en direct avec tes mots.</p>
 <button class="petit" id="btn-pause" type="button" hidden>⏸️ Pause</button>
 <button class="petit" id="btn-stop" type="button" hidden>⏹️ Arrêter</button>
 </p>
+
+<section class="carte" id="echange-guide" aria-labelledby="echange-guide-titre" style="background:#fff8ec;color:#111;border:2px solid #b08440;border-radius:20px;padding:16px;margin:14px auto;max-width:820px;text-align:center">
+<h2 id="echange-guide-titre">🦉 On dessine ensemble, pas à pas</h2>
+<p><button type="button" id="btn-que-faire" style="min-height:56px;padding:12px 22px;border-radius:999px;border:2px solid #b08440;background:#ffd76a;color:#111;font-weight:900;font-size:18px">❓ Que dois-je faire ?</button></p>
+<p id="guide-texte" aria-live="polite" style="font-size:18px;line-height:1.5">Touche « Que dois-je faire ? », Vesper te guide. Ici, on parle seulement du dessin et de la Villa Notilus, en sécurité, avec un parent près de toi.</p>
+<p>
+<button type="button" class="guide-choix" data-guide="personnage" style="min-height:52px;padding:10px 16px;border-radius:999px;border:2px solid #b08440;background:#fff;color:#111;font-weight:800;margin:4px">1️⃣ Un personnage</button>
+<button type="button" class="guide-choix" data-guide="lieu" style="min-height:52px;padding:10px 16px;border-radius:999px;border:2px solid #b08440;background:#fff;color:#111;font-weight:800;margin:4px">2️⃣ Un lieu</button>
+<button type="button" class="guide-choix" data-guide="couleur" style="min-height:52px;padding:10px 16px;border-radius:999px;border:2px solid #b08440;background:#fff;color:#111;font-weight:800;margin:4px">3️⃣ Une couleur</button>
+</p>
+</section>
+<script id="echange-guide-js">
+(function(){
+var texte=document.getElementById('guide-texte');if(!texte)return;
+function dire(t){texte.textContent=t;if(window.__vesperBulle)window.__vesperBulle('🦉 Vesper te guide : '+t);
+ try{var u=new SpeechSynthesisUtterance(t);u.lang='fr-FR';u.rate=.92;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}}
+var etape=0;
+document.getElementById('btn-que-faire').addEventListener('click',function(){
+ etape++;
+ if(etape===1)dire('Allons-y, pas à pas. D\u2019abord, choisis : un, un personnage, comme Théo, Mete ou Vesper. Deux, un lieu, comme la plage ou la bibliothèque. Trois, une couleur. Touche un, deux ou trois, ou dis-le à voix haute avec le micro.');
+ else if(etape===2)dire('Ensuite, dis tes mots avec le micro, par exemple : Théo sur le navire-coquillage, en haut à gauche. Ou touche les grands mots, ça dessine aussi. Où je le pose ? À gauche, à droite, en haut, en bas ?');
+ else dire('Après, tu peux dire : agrandis, rétrécis, déplace à gauche, change de couleur, encore un. Et quand tu veux, touche Écoute ton dessin, je te le décris. On reste dans le dessin et la Villa Notilus, en sécurité.');
+});
+document.querySelectorAll('.guide-choix').forEach(function(b){b.addEventListener('click',function(){
+ var c=b.dataset.guide;
+ if(c==='personnage')dire('Bravo, un personnage ! Choisis Théo, Mete, Vesper, Lueur, Elif, Spiréon, Luméria ou Pèlerine, touche son nom ou dis-le au micro. Ensuite, dis où il va : à gauche, à droite, en haut, en bas ?');
+ else if(c==='lieu')dire('Bravo, un lieu ! La plage, la bibliothèque, le musée, l\u2019atelier, le navire-coquillage Notilus. Touche un lieu ou dis-le au micro. Ensuite, qui va dans ce lieu ?');
+ else dire('Bravo, une couleur ! Rouge, jaune, bleu, vert, violet, rose, turquoise, doré. Touche une couleur dans la palette, ou dis-la au micro. Ensuite, on dessine quoi avec cette couleur ?');
+ var cible=document.getElementById('sujets')||document.getElementById('chips');
+ if(cible)cible.scrollIntoView({behavior:'smooth',block:'center'});
+});});
+})();
+</script>
 <div class="barre-voix">
 <button class="micro" id="btn-micro" type="button" aria-label="Dire mes mots pour dessiner">🎤 Dire mes mots</button>
 <button class="micro" id="btn-ecoute-dessin" type="button" aria-label="Écoute ton dessin : Vesper te décrit ton dessin à voix haute" style="background:#8a6fd1">👂 Écoute ton dessin</button>
