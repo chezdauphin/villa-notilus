@@ -808,7 +808,7 @@ document.querySelectorAll('audio').forEach(function(a){a.addEventListener('play'
    }
   }catch(err){}
   try{
-   if("speechSynthesis" in window){
+   if("speechSynthesis" in window&&typeof SpeechSynthesisUtterance!=="undefined"){
     window.speechSynthesis.cancel();
     var voix=new SpeechSynthesisUtterance("Bravo ! Tu as trouvé "+objet+" !");
     voix.lang="fr-FR";voix.rate=.95;voix.pitch=1.08;
@@ -866,12 +866,12 @@ document.querySelectorAll('audio').forEach(function(a){a.addEventListener('play'
     if(dy>10)sens.push("plus haut");else if(dy<-10)sens.push("plus bas");
     if(dx>10)sens.push("plus à gauche");else if(dx<-10)sens.push("plus à droite");
     retour.classList.remove("bravo");
-    retour.textContent="Presque ! Cherche "+(sens.length?sens.join(" et "):"tout près d’ici")+". L’étoile attend encore… ☆";
+    retour.textContent="Presque ! Cherche "+(sens.length?sens.join(" et "):"tout près d’ici")+". L’étoile attend encore… ☆ (essai "+essais+")";
     if(essais>=3)retour.textContent+=" Indice : regarde "+region(enigme)+" de l’image. 💡";
    }
   }
   zone.addEventListener("click",function(e){
-   if(e.detail===0)return;
+   if(e.detail===0){verifier(clavierX,clavierY);return;}
    var r=cadre.getBoundingClientRect();
    verifier((e.clientX-r.left)/r.width*100,(e.clientY-r.top)/r.height*100);
   });
