@@ -7,21 +7,40 @@
   'use strict';
 
   if ('serviceWorker' in navigator) {
-    window.addEventListener('load', function () {
-      navigator.serviceWorker.register('sw.js').then(function (reg) {
-        reg.update(); // chercher doucement la dernière version à chaque ouverture
-        var recharge = false;
-        navigator.serviceWorker.addEventListener('controllerchange', function () {
-          if (recharge) return; recharge = true;
-          try {
-            if (!sessionStorage.getItem('villa-maj')) {
-              sessionStorage.setItem('villa-maj', '1');
-              window.location.reload(); // une seule fois, pour voir la nouvelle version
-            }
-          } catch (e) { /* le site marche quand même */ }
-        });
-      }).catch(function () { /* hors-ligne indisponible, le site marche quand même */ });
+    // Enregistrement tout de suite, sans attendre le chargement complet
+    // des grosses illustrations et des audios (incident 27 déc. au soir :
+    // l'application semblait en veille et ne se mettait plus à jour).
+    var recharge = false;
+    navigator.serviceWorker.addEventListener('controllerchange', function () {
+      if (recharge) return; recharge = true;
+      try {
+        var dernier = Number(sessionStorage.getItem('villa-maj') || 0);
+        if (Date.now() - dernier > 60000) {
+          sessionStorage.setItem('villa-maj', String(Date.now()));
+          window.location.reload(); // une fois, pour voir la nouvelle version
+        }
+      } catch (e) { /* le site marche quand même */ }
     });
+    navigator.serviceWorker.register('sw.js').then(function (reg) {
+      function reveiller() {
+        reg.update().catch(function () {});
+        if (reg.waiting) reg.waiting.postMessage('villa-reveil');
+      }
+      reveiller(); // chercher la dernière version à chaque ouverture
+      document.addEventListener('visibilitychange', function () {
+        if (!document.hidden) reveiller(); // et à chaque retour dans l'application
+      });
+      window.addEventListener('focus', reveiller);
+      reg.addEventListener('updatefound', function () {
+        var nouveau = reg.installing;
+        if (!nouveau) return;
+        nouveau.addEventListener('statechange', function () {
+          if (nouveau.state === 'installed' && navigator.serviceWorker.controller) {
+            nouveau.postMessage('villa-reveil');
+          }
+        });
+      });
+    }).catch(function () { /* hors-ligne indisponible, le site marche quand même */ });
   }
 
   var dejaInstallee = window.matchMedia('(display-mode: standalone)').matches ||
