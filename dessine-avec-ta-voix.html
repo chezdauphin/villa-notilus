@@ -294,6 +294,36 @@ Ton dessin reste sous tes yeux, il grandit en direct avec tes mots.</p>
 <button type="button" class="guide-choix" data-guide="lieu" style="min-height:52px;padding:10px 16px;border-radius:999px;border:2px solid #b08440;background:#fff;color:#111;font-weight:800;margin:4px">2️⃣ Un lieu</button>
 <button type="button" class="guide-choix" data-guide="couleur" style="min-height:52px;padding:10px 16px;border-radius:999px;border:2px solid #b08440;background:#fff;color:#111;font-weight:800;margin:4px">3️⃣ Une couleur</button>
 </p>
+
+<p aria-label="Questions de l'enfant">
+<button type="button" class="guide-question" data-q="puis-je" style="min-height:52px;padding:10px 16px;border-radius:999px;border:2px solid #b08440;background:#fff;color:#111;font-weight:800;margin:4px">🎨 Puis-je dessiner ?</button>
+<button type="button" class="guide-question" data-q="quoi" style="min-height:52px;padding:10px 16px;border-radius:999px;border:2px solid #b08440;background:#fff;color:#111;font-weight:800;margin:4px">🤔 Que dois-je dessiner ?</button>
+<button type="button" class="guide-question" data-q="limites" style="min-height:52px;padding:10px 16px;border-radius:999px;border:2px solid #b08440;background:#fff;color:#111;font-weight:800;margin:4px">🛡️ Quelles sont les limites ?</button>
+<button type="button" class="guide-question" data-q="compris" style="min-height:52px;padding:10px 16px;border-radius:999px;border:2px solid #b08440;background:#fff;color:#111;font-weight:800;margin:4px">🐚 J'ai pas compris</button>
+<button type="button" class="guide-question" data-q="repete" style="min-height:52px;padding:10px 16px;border-radius:999px;border:2px solid #b08440;background:#fff;color:#111;font-weight:800;margin:4px">🔁 Répète, s'il te plaît</button>
+</p>
+<script id="guide-questions-js">
+(function(){
+var texte=document.getElementById('guide-texte');if(!texte)return;
+var dernier='Touche « Que dois-je faire ? », je te guide pas à pas.';
+function dire(t){dernier=t;texte.textContent=t;if(window.__vesperBulle)window.__vesperBulle('🦉 Vesper te guide : '+t);
+ try{var u=new SpeechSynthesisUtterance(t);u.lang='fr-FR';u.rate=.92;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}}
+var REPONSES={
+ 'puis-je':'Oui, bien sûr, tu peux dessiner ! C\u2019est ton dessin. Dis un mot au micro, ou touche un grand mot, et il apparaît dans la plage de dessin. Un parent reste près de toi, et rien n\u2019est enregistré ni envoyé.',
+ 'quoi':'Tu peux dessiner ce que tu aimes dans la Villa Notilus : Théo, Mete, Vesper, Lueur, un coquillage, une étoile de mer, le navire-coquillage, une fleur, un arc-en-ciel, ton prénom. Choisis un personnage, un lieu ou une couleur, je te guide.',
+ 'limites':'Les limites sont douces et simples : on parle seulement du dessin et de la Villa Notilus. On dessine des choses gentilles, sans faire mal à personne. Un parent reste près de toi pour le micro et le partage. Si tu dis autre chose, je te ramènerai doucement au dessin.',
+ 'compris':'Ce n\u2019est pas grave, on recommence tout doucement. Un : choisis un personnage, un lieu ou une couleur. Deux : dis ton mot au micro ou touche un grand mot. Trois : dis où le poser, à gauche, à droite, en haut ou en bas. Tu veux essayer avec Vesper ?',
+ 'repete':null
+};
+document.querySelectorAll('.guide-question').forEach(function(b){b.addEventListener('click',function(){
+ var q=b.dataset.q;
+ if(q==='repete')dire('Je répète doucement : '+dernier);
+ else dire(REPONSES[q]);
+});});
+var btn=document.getElementById('btn-que-faire');
+if(btn)btn.addEventListener('click',function(){setTimeout(function(){dernier=texte.textContent;},50);});
+})();
+</script>
 </section>
 <script id="echange-guide-js">
 (function(){
