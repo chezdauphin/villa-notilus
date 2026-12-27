@@ -226,6 +226,24 @@ main .carte,main section.carte{color:#111}
 canvas#ardoise,.planche{width:100%!important;max-width:100%!important;height:auto}
 .vesper .portrait{width:min(76vw,360px)!important;height:auto!important;max-height:52vh!important;object-fit:cover!important;border-radius:24px!important}
 </style>
+<style id="villa-reveil-27dec">
+/* Réveil application 27 déc. : défilement libre jour et nuit, aucun voile sur les boutons */
+html{overflow-y:auto!important;scroll-behavior:auto}
+body{overflow-y:auto!important;overflow-x:hidden!important;height:auto!important;min-height:100dvh;touch-action:pan-y pinch-zoom;-webkit-overflow-scrolling:touch}
+.decor-ethers,.etoiles,.coquillages-promenade{pointer-events:none!important;z-index:0!important}
+header,main,footer{position:relative;z-index:1}
+.nav-bas-vesper,.menu-bas,.menu-bas-fixe{z-index:120!important}
+.nav-bas-vesper a,.menu-bas a,.menu-bas-fixe a{pointer-events:auto!important}
+@media(max-width:900px){
+ body{display:block!important}
+ .milieu,.centre{display:block!important;overflow:visible!important;height:auto!important;min-height:0!important}
+ aside,.ephemeride,.histoire{overflow:visible!important;height:auto!important;max-height:none!important}
+}
+.menu-bas,.menu-bas-fixe{display:none!important}
+.nav-bas-vesper{gap:6px!important;padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px))!important}
+.nav-bas-vesper a{min-height:46px!important;padding:6px 4px!important;font-size:14px!important}
+body{padding-bottom:128px!important}
+</style><link rel="manifest" href="manifest.webmanifest">
 </head>
 <body><div class="decor-ethers" aria-hidden="true"><span style="left:4%;top:10%">✦</span><span style="left:88%;top:16%">🐚</span><span style="left:10%;top:64%">⭐</span><span style="left:92%;top:70%">🏮</span><span style="left:48%;top:6%">#</span><span style="left:70%;top:44%">🧬</span><span style="left:22%;top:38%">✧</span><span style="left:82%;top:88%">✦</span></div><nav class="retours-lisible" aria-label="Retours"><button type="button" onclick="if(history.length>1){history.back()}else{location.href='index.html'}">⬅️ Page d’avant</button><a class="maison" href="index.html">🏠 Homepage Villa Notilus</a></nav>
 <header>
@@ -771,5 +789,6 @@ function enluminer(){
 if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',enluminer);}else{enluminer();}
 })();
 </script>
-<nav class="nav-bas-vesper" aria-label="Navigation"><a href="index.html">🏠 Homepage Villa Notilus</a><a href="#" onclick="history.back();return false;">⬅️ Page d’avant</a><a href="almanach.html">📖 Almanach</a><a href="episodes.html">📚 Épisodes</a><a href="dessine-avec-ta-voix.html">🎤 Dessine avec ta voix</a><a href="malvoyants.html">👂 Écouter tout</a></nav></body>
+<nav class="nav-bas-vesper" aria-label="Navigation"><a href="index.html">🏠 Homepage Villa Notilus</a><a href="#" onclick="if(history.length>1){history.back()}else{location.href='index.html'}return false;">⬅️ Page d’avant</a><a href="almanach.html">📖 Almanach</a><a href="episodes.html">📚 Épisodes</a><a href="dessine-avec-ta-voix.html">🎤 Dessine avec ta voix</a><a href="malvoyants.html">👂 Écouter tout</a></nav><script src="pwa.js" defer></script>
+</body>
 </html>
