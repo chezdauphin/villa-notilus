@@ -525,5 +525,85 @@ function enluminer(){
 if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',enluminer);}else{enluminer();}
 })();
 </script>
-<nav class="nav-bas-vesper" aria-label="Navigation"><a href="index.html">🏠 Homepage Villa Notilus</a><a href="#" onclick="if(history.length>1){history.back()}else{location.href='index.html'}return false;">⬅️ Page d’avant</a><a href="almanach.html">📖 Almanach</a><a href="episodes.html">📚 Épisodes</a><a href="dessine-avec-ta-voix.html">🎤 Dessine avec ta voix</a><a href="malvoyants.html">👂 Écouter tout</a></nav></body>
+<nav class="nav-bas-vesper" aria-label="Navigation"><a href="index.html">🏠 Homepage Villa Notilus</a><a href="#" onclick="if(history.length>1){history.back()}else{location.href='index.html'}return false;">⬅️ Page d’avant</a><a href="almanach.html">📖 Almanach</a><a href="episodes.html">📚 Épisodes</a><a href="dessine-avec-ta-voix.html">🎤 Dessine avec ta voix</a><a href="malvoyants.html">👂 Écouter tout</a></nav>
+<!-- Consolidation boutons 28 dec : chaque bouton annonce repond, rien retire -->
+<style id="consolidation-boutons-css">
+#vesper-bulle{position:fixed;left:12px;right:12px;bottom:calc(132px + env(safe-area-inset-bottom,0px));z-index:300;max-width:560px;margin:0 auto;background:#fff8ec;color:#111;border:2px solid #b08440;border-radius:18px;padding:12px 14px;box-shadow:0 8px 24px rgba(0,0,0,.35);font-size:16px;line-height:1.45;display:none}
+#vesper-bulle.ouverte{display:block}
+#vesper-bulle p{margin:0 0 8px;max-height:38vh;overflow:auto}
+#vesper-bulle button{min-height:44px;padding:8px 14px;border-radius:12px;border:2px solid #b08440;background:#fff;color:#111;font-weight:700;cursor:pointer}
+button.touche-vesper{outline:3px solid #e8a33d!important;outline-offset:2px}
+.carte,.carte-jour{cursor:pointer}
+.carte a,.carte button,.carte input,.carte select,.carte textarea,.carte audio,.carte-jour a,.carte-jour button,.carte-jour input,.carte-jour select,.carte-jour textarea,.carte-jour audio{cursor:pointer}
+</style>
+<script id="consolidation-boutons-js">
+(function(){
+if(window.__consolidationBoutons)return;window.__consolidationBoutons=true;
+function bulle(texte){
+ var b=document.getElementById('vesper-bulle');
+ if(!b){b=document.createElement('div');b.id='vesper-bulle';b.setAttribute('role','status');b.setAttribute('aria-live','polite');
+  b.innerHTML='<p id="vesper-bulle-texte"></p><button type="button" id="vesper-bulle-fermer">✖ Fermer</button> <button type="button" id="vesper-bulle-stop">⏹️ Arrêter la voix</button>';
+  document.body.appendChild(b);
+  b.querySelector('#vesper-bulle-fermer').addEventListener('click',function(){b.classList.remove('ouverte');});
+  b.querySelector('#vesper-bulle-stop').addEventListener('click',function(){try{speechSynthesis.cancel();}catch(e){}document.querySelectorAll('audio').forEach(function(a){try{a.pause();}catch(e){}});b.querySelector('#vesper-bulle-texte').textContent='⏹️ Voix et musique arrêtées. Touche un bouton quand tu veux recommencer.';});
+ }
+ b.querySelector('#vesper-bulle-texte').textContent=texte;
+ b.classList.add('ouverte');
+ clearTimeout(b._t);b._t=setTimeout(function(){b.classList.remove('ouverte');},30000);
+}
+/* Voix du telephone parfois muette : le texte lu s'affiche aussi en toutes lettres */
+try{
+ if(window.speechSynthesis&&speechSynthesis.speak&&!speechSynthesis.__vesperEmballe){
+  var parle=speechSynthesis.speak.bind(speechSynthesis);
+  speechSynthesis.speak=function(u){try{if(u&&u.text)bulle('👂 Vesper dit : '+u.text);}catch(e){}return parle(u);};
+  speechSynthesis.__vesperEmballe=true;
+ }
+}catch(e){}
+/* Chaque bouton repond au toucher, visuellement */
+document.addEventListener('click',function(ev){
+ var el=ev.target.closest?ev.target.closest('button,a,[role="button"]'):null;
+ if(el){el.classList.add('touche-vesper');setTimeout(function(){el.classList.remove('touche-vesper');},900);}
+ /* Carte entiere touchable : ouvre sa loupe ou son encart */
+ var carte=ev.target.closest?ev.target.closest('.carte,.carte-jour'):null;
+ if(carte&&!ev.target.closest('a,button,input,select,textarea,audio,summary,label')){
+  var action=carte.querySelector('.btn-loupe,.ouvrir');
+  if(action){action.click();}
+  else{var h=carte.querySelector('h2,h3');bulle('🦉 '+(h?h.textContent.trim():'Cet encart')+' — tout est écrit ici, touche « Voir en grand » ou « Écouter » quand ils sont là.');}
+ }
+ /* Quiz : repondre toujours, meme apres la bonne reponse */
+ var rep=ev.target.closest?ev.target.closest('.quiz-reponse'):null;
+ if(rep){
+  var q=rep.closest('[data-question]');
+  if(q&&q.dataset.trouve){var r=rep.closest('.quiz');var retour=r?r.querySelector('.quiz-retour'):null;
+   if(retour){retour.textContent='⭐ Tu as déjà trouvé cette réponse, bravo ! '+(rep.dataset.bonne==='true'?'C\u2019était bien celle-ci.':'La bonne réponse a une étoile.');}}
+  setTimeout(function(){if(rep.disabled&&rep.dataset.bonne!=='true')rep.disabled=false;},50);
+ }
+ /* Musique : etat ecrit, meme en pause ou a l'arret */
+ var btn=ev.target.closest?ev.target.closest('button'):null;
+ if(btn){
+  var t=(btn.textContent||'').trim();
+  if(/^⏸️?\s*Pause/.test(t))bulle('⏸️ Musique en pause. Touche « Écouter » pour la remettre.');
+  else if(/^⏹️?\s*Arrêter$/.test(t))bulle('⏹️ Musique arrêtée. Touche « Écouter » quand tu veux la réentendre.');
+  else if(/Écouter Jingle Bells/.test(t))bulle('🎄 Jingle Bells joue en boîte à musique. Pause et Arrêter sont juste à côté.');
+  else if(btn.id==='effacer-ardoise')bulle('🧽 Ardoise effacée, à toi d\u2019écrire ton prénom !');
+  else if(btn.id==='btn-garder')bulle('📷 Je prépare ton dessin pour le garder dans le téléphone, avec un parent près de toi.');
+  else if(btn.id==='btn-partager')bulle('💌 Je prépare ton dessin à partager, avec un parent près de toi.');
+
+  else if(btn.classList.contains('quiz-reponse')&&btn.dataset.bonne!=='true')bulle('🐚 Presque ! « '+(btn.textContent||'').trim()+' » n\u2019est pas la bonne réponse. Essaie encore, tu vas trouver.');
+  else if(btn.classList.contains('enigme-indice'))bulle('💡 Indice de Vesper : regarde doucement chaque coin de l\u2019image, l\u2019objet caché n\u2019est pas loin.');
+  else if(btn.classList.contains('mot-gras'))bulle('📖 Mot à découvrir : « '+(btn.textContent||'').trim()+' » — sa définition s\u2019affiche, touche encore pour la refermer.');
+  else if(btn.classList.contains('mini-pn'))bulle('🎅 Petit Père Noël touché ! Vesper déguisé se cache parmi eux, chaud ou froid te guide.');
+  else if(btn.closest('.fiche-liste'))bulle('🎲 Fiche ouverte : '+(btn.textContent||'').trim()+' — elle s\u2019affiche dans la carte du jeu du jour.');
+  else if(btn.id==='loupe-fermer')bulle('🐚 Encart fermé. Tu peux en ouvrir un autre en touchant une carte.');
+ }
+ /* Contact : adresse montree en toutes lettres si aucune boite mail ne s'ouvre */
+ var lien=ev.target.closest?ev.target.closest('a[href^="mailto:"]'):null;
+ if(lien)bulle('📬 Pour écrire à Vesper : '+lien.getAttribute('href').replace('mailto:','')+' — si ta boîte mail ne s\u2019ouvre pas, un parent peut écrire à cette adresse.');
+},true);
+/* Boutons sans type : jamais de rechargement surprise */
+document.querySelectorAll('button:not([type])').forEach(function(b){b.type='button';});
+window.__vesperBulle=bulle;
+})();
+</script>
+</body>
 </html>
