@@ -6,7 +6,7 @@
    l'application répond toujours. Les audios en lecture partielle
    (demandes Range) passent en direct, sans passer par le cache,
    pour que la lecture et l'avance fonctionnent sur le téléphone. */
-const CACHE = 'villa-notilus-v5-boutons-centre-29dec-08h12';
+const CACHE = 'villa-notilus-v6-navigation-restauree-29dec-14h';
 const COQUILLE = [
   './', './index.html', './portail.html', './accueil.html',
   './episodes.html', './almanach.html', './almanach-7-jours.html',
