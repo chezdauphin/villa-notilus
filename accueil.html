@@ -705,5 +705,41 @@ body{padding-bottom:76px!important}
  setTimeout(reparer,800);
 })();
 </script>
+<style id="vesper-accompagne-conseils-2janv">
+/* Vesper qui accompagne, retrouvé des premières versions : visible partout,
+   conseils en blanc sur fond foncé, noir sur fond clair ou jaune. */
+.vesper-espace .vesper-owl{width:6.4em!important;height:6.4em!important;flex:0 0 auto}
+.vesper-espace.vesper-ouvert .vesper-owl{width:9.5em!important;height:9.5em!important}
+.vesper-espace .vesper-owl img,.vesper-espace .vesper-owl img.portrait{width:100%!important;height:100%!important;max-height:none!important;object-fit:cover!important;object-position:center!important;border-radius:50%!important;display:block!important}
+.vesper-espace .vesper-qui,.vesper-espace .vesper-tenue{color:#111!important}
+.vesper-bulle{background:#171d42!important;color:#ffffff!important;border:2px solid #f5c86b!important}
+.vesper-bulle p,.vesper-bulle .vesper-texte{color:#ffffff!important}
+#carte-conseil,#carte-question,.carte[data-theme="conseil"],.carte[data-theme="question"]{background:linear-gradient(180deg,#232a5e,#171d42)!important;color:#ffffff!important;border:3px double #f5c86b!important}
+#carte-conseil h3,#carte-question h3,.carte[data-theme="conseil"] h3,.carte[data-theme="question"] h3{color:#ffffff!important;border-bottom-color:#f5c86b!important}
+#carte-conseil p,#carte-question p,.carte[data-theme="conseil"] p,.carte[data-theme="question"] p,#carte-conseil li,#carte-question li{color:#ffffff!important}
+#carte-conseil .ouvrir,#carte-question .ouvrir{background:#f5c86b!important;color:#111111!important;border-color:#111111!important;font-weight:900}
+#carte-conseil .btn-ecouter,#carte-question .btn-ecouter{background:#ffffff!important;color:#111111!important;border:2px solid #111111!important;font-weight:900}
+.acces-rapide-vesper a{background:#ffd76a!important;color:#111111!important}
+.nav-bas-vesper a{background:#ffffff!important;color:#111111!important}
+</style>
+<script id="vesper-accompagne-conseils-2janv-js">
+(function(){
+ function reparerImages(){
+  document.querySelectorAll('img').forEach(function(img){
+   if(img.dataset.repliVesper)return; img.dataset.repliVesper='1';
+   img.addEventListener('error',function(){
+     if(img.classList.contains('enluminure')||img.classList.contains('enluminure-complete')){img.style.display='none';return;}
+     if(!/vesper-soleil\.jpg/.test(img.src)){img.src='images/vesper-soleil.jpg';}
+   });
+   if(img.complete&&img.naturalWidth===0&&img.src&&!/^data:/.test(img.src)){
+     if(img.classList.contains('enluminure')||img.classList.contains('enluminure-complete'))img.style.display='none';
+     else img.src='images/vesper-soleil.jpg';
+   }
+  });
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',reparerImages);else reparerImages();
+ setTimeout(reparerImages,900);
+})();
+</script>
 </body>
 </html>

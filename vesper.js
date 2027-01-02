@@ -155,7 +155,7 @@ var css=".vesper-espace{display:flex;flex-direction:column;align-items:center;ga
 +"@media (prefers-reduced-motion:reduce){.vesper-espace .vesper-owl{animation:none}}"
 +".vesper-espace .vesper-qui{margin:0;font-weight:700}"
 +".vesper-espace .vesper-tenue{margin:0;font-size:.85em;opacity:.85}"
-+".vesper-bulle{max-width:min(24em,calc(100vw - 2.5em));background:#171d42f2;border:2px solid #f5c86b;border-radius:1em;padding:1em 1.1em;color:#fff7e8;font-size:1em;line-height:1.55;box-shadow:0 14px 36px #00000066;text-align:left}"
++".vesper-bulle{max-width:min(24em,calc(100vw - 2.5em));background:#171d42f2;border:2px solid #f5c86b;border-radius:1em;padding:1em 1.1em;color:#ffffff;font-size:1em;line-height:1.55;box-shadow:0 14px 36px #00000066;text-align:left}"
 +".vesper-bulle p{margin:0 0 .8em}"
 +".vesper-actions{display:flex;gap:.6em;flex-wrap:wrap}"
 +".vesper-btn{font-family:'Fredoka','Nunito',system-ui,sans-serif;min-height:3em;padding:.7em 1.2em;border-radius:999px;border:none;background:#f5c86b;color:#241a05;font-size:.95em;font-weight:bold;cursor:pointer}"
